@@ -127,7 +127,7 @@ if (L.en) {
 
 const business = Lg => {
   const t = Lg.t;
-  const b = { "@type": "Electrician", "@id": base + "/#bedrijf", name: cfg.handelsnaam, url: base + t.pre, description: Lg.homeDesc,
+  const b = { "@type": "Electrician", "@id": base + "/#bedrijf", name: cfg.handelsnaam, url: base + "/", description: Lg.homeDesc,
     logo: base + "/assets/logo.jpg", image: base + "/assets/og.png", email: cfg.email,
     areaServed: [{ "@type": "AdministrativeArea", name: t.regio }].concat(cfg.steden.map(c => ({ "@type": "City", name: c }))),
     knowsAbout: Lg.diensten.map(d => d.service).concat(Lg.lang === "en" ? ["Distribution boards", "Commercial buildings", "NEN 1010", "NEN 3140"] : ["Verdeelinrichtingen", "Utiliteitsbouw", "NEN 1010", "NEN 3140"]) };
@@ -258,6 +258,16 @@ function footer(p, Lg) {
 
 const today = new Date().toISOString().slice(0, 10);
 const urls = [];
+// lastmod per pagina: datum wijzigt alleen als title, description of pagina-inhoud wijzigt (header/footer tellen niet mee).
+const lmFile = path.join(root, "content/lastmod.json");
+const lmOud = fs.existsSync(lmFile) ? JSON.parse(fs.readFileSync(lmFile, "utf8")) : {};
+const lmNieuw = {};
+const lastmod = (url, p) => {
+  const hash = require("crypto").createHash("sha256").update([p.title, p.desc, p.body].join("\n")).digest("hex").slice(0, 16);
+  const oud = lmOud[url];
+  lmNieuw[url] = oud && oud.hash === hash ? oud : { hash, datum: today };
+  return lmNieuw[url].datum;
+};
 let aantal = 0;
 for (const lang of TALEN) {
   const Lg = L[lang]; S = { lang, t: Lg.t };
@@ -271,7 +281,7 @@ for (const lang of TALEN) {
     const out = path.join(root, p.file || path.join(p.path, "index.html"));
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html);
-    if (!p.noindex) urls.push(url);
+    if (!p.noindex) urls.push({ url, href: p.href, lastmod: lastmod(url, p) });
     aantal++;
   }
 }
@@ -286,11 +296,16 @@ for (const [van, naar] of Object.entries(redirects)) {
 </head><body><p>Deze pagina is verplaatst naar <a href="${naar}">${base}${naar}</a>.</p></body></html>
 `);
 }
+// Sitemap met taalalternatieven (nl, en, x-default = nl) per url.
+const alts = u => { const alt = paar[u.href]; if (!alt) return "";
+  const nlU = u.href.startsWith("/en/") ? alt : u.href, enU = u.href.startsWith("/en/") ? u.href : alt;
+  return `<xhtml:link rel="alternate" hreflang="nl" href="${base}${nlU}"/><xhtml:link rel="alternate" hreflang="en" href="${base}${enU}"/><xhtml:link rel="alternate" hreflang="x-default" href="${base}${nlU}"/>`; };
 fs.writeFileSync(path.join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `<url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.map(u => `<url><loc>${u.url}</loc><lastmod>${u.lastmod}</lastmod>${alts(u)}</url>`).join("\n")}
 </urlset>
 `);
+fs.writeFileSync(lmFile, JSON.stringify(Object.fromEntries(Object.keys(lmNieuw).sort().map(k => [k, lmNieuw[k]])), null, 1) + "\n");
 fs.writeFileSync(path.join(root, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
 fs.writeFileSync(path.join(root, "CNAME"), cfg.domein);
 
