@@ -41,6 +41,24 @@ for(const p of pages){const h=html[p],lang=(h.match(/<html lang="(\w+)"/)||[])[1
   const m=z.match(NL_IN_EN);if(m){bad++;console.log("  NEDERLANDS OP EN-PAGINA",p,JSON.stringify(m[0]))}
   if(/\bcertified\b|Qualified Person|we are an? (NEN 3140 )?Skilled Person/i.test(z)){bad++;console.log("  VERBODEN FORMULERING (EN)",p)}
   if(/breakdown service/i.test(z)&&!p.startsWith("en/knowledge-base/")){bad++;console.log("  STORINGSDIENST BUITEN KENNISBANK",p)}}}
+// SEO fase 2: lengte title (≤ 60) en description (≤ 155) op indexeerbare pagina's; sitemap bevat precies de indexeerbare pagina's met taalalternatieven.
+const ont=s=>s.replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">");
+const indexeerbaar=new Set();
+for(const p of pages){const h=html[p];if(/noindex/.test(h)||/http-equiv="refresh"/.test(h)||p==="404.html")continue;
+ indexeerbaar.add("/"+p.replace(/index\.html$/,""));
+ const title=ont((h.match(/<title>(.*?)<\/title>/)||[])[1]||""),desc=ont((h.match(/name="description" content="([^"]*)"/)||[])[1]||"");
+ if(title.length>60){bad++;console.log("  TITLE TE LANG",title.length,p,JSON.stringify(title))}
+ if(!desc||desc.length>155){bad++;console.log("  DESCRIPTION",desc.length,p)}}
+const sm=fs.readFileSync(path.join(root,"sitemap.xml"),"utf8");
+if(!/^<\?xml[^>]*\?>\s*<urlset [^>]*xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"[^>]*>[\s\S]*<\/urlset>\s*$/.test(sm)){bad++;console.log("  SITEMAP structuur")}
+const smUrls=[...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>m[1]);
+const smLocs=new Set();
+for(const u of smUrls){const loc=(u.match(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/)||[])[1];smLocs.add(loc);
+ if(!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(u)){bad++;console.log("  SITEMAP lastmod",loc)}
+ if(!indexeerbaar.has(loc)){bad++;console.log("  SITEMAP bevat niet-indexeerbare url",loc)}
+ const al={};for(const m of u.matchAll(/hreflang="([\w-]+)" href="https:\/\/[^/]+([^"]*)"/g))al[m[1]]=m[2];
+ if(!al.nl||!al.en||!al["x-default"]||(al.nl!==loc&&al.en!==loc)||!indexeerbaar.has(al.nl)||!indexeerbaar.has(al.en)){bad++;console.log("  SITEMAP alternates",loc,JSON.stringify(al))}}
+for(const u of indexeerbaar)if(!smLocs.has(u)){bad++;console.log("  NIET IN SITEMAP",u)}
 const lic=JSON.parse(fs.readFileSync(path.join(root,"content/fotos.json"),"utf8")),lg=JSON.parse(fs.readFileSync(path.join(root,"content/logos.json"),"utf8"));
 for(const f of lic)if(!f.bron||!f.licentie||!f.alt){bad++;console.log("  FOTO zonder bron/licentie/alt",f.naam)}
 for(const l of lg)if(!l.bron){bad++;console.log("  LOGO zonder bron",l.naam)}
