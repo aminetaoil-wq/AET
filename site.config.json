@@ -9,7 +9,7 @@
   "adres": "",
   "telefoon": "",
   "whatsapp": false,
-  "email": "AET-Works@hotmail.com",
+  "email": "info@aet-solutions.nl",
   "regio": "Midden-Nederland",
   "steden": [
     "Utrecht",
@@ -33,7 +33,7 @@
     "naam": "",
     "tonen": false
   },
-  "garantieArbeid": "12 maanden",
+  "garantieArbeid": "24 maanden",
   "beschikbaarheidZakelijk": "",
   "eigenGereedschap": false,
   "vanafPrijs": {
@@ -42,8 +42,9 @@
     "meterkast": ""
   },
   "bewaartermijn": "12 maanden",
-  "formulierEndpoint": "",
-  "formulierdienst": "",
+  "formulierEndpoint": "https://formspree.io/f/mvkrdada",
+  "formulierdienst": "Formspree",
+  "formulierUpload": false,
   "erkendLeerbedrijf": true,
   "googleProfiel": "",
   "profielen": []

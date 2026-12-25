@@ -204,7 +204,7 @@ function form(p, Lg) {
   const t = Lg.t, F = t.form;
   const opts = Lg.groepen.map(g => `<optgroup label="${esc(g.label)}">${g.items.map(d => `<option${d.a ? ' data-a="1"' : ""}${d.z ? ' data-z="1"' : ""}>${esc(d.formOptie)}</option>`).join("")}</optgroup>`).join("")
     + `<optgroup label="${F.overig}"><option>${F.overigOptie}</option><option data-zk="1">${F.inhuur}</option>${cfg.erkendLeerbedrijf ? `<option data-st="1">${F.stage}</option>` : ""}</optgroup>`;
-  const st = !!p.stage, zk = !!p.zakelijk, up = !!cfg.formulierEndpoint, wa = Lg.wa;
+  const st = !!p.stage, zk = !!p.zakelijk, up = !!(cfg.formulierEndpoint && cfg.formulierUpload), wa = Lg.wa;
   const kop = st ? F.kop.st : zk ? F.kop.zk : F.kop.std;
   const punten = st ? F.punten.st : zk ? F.punten.zk(up) : F.punten.std(up, Lg.c.fotoRoute);
   return `<section class="band" id="offerte"><div class="wrap two">

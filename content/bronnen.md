@@ -14,6 +14,8 @@ Elk getal en elke regel in de artikelen staat hier met een bron. Geraadpleegd op
 | Gewone groep 16 A ≈ 3,7 kW; kookgroep 2×16 A ≈ 7,4 kW; 3-fase ≈ 11 kW | K4, K5 | https://www.bemmelenkroon.nl/advies/inductie-kookplaat-aansluiten/ (3.680, 7.360 en 11.040 W) |
 | Krachtige inductiekookplaat laten aansluiten door een deskundige | K4 | https://www.consumentenbond.nl/inductiekookplaat/inductiekookplaat-aansluiten |
 | Nationaal Storingsnummer gas en stroom: 0800-9009 | K1, K2 | Gezamenlijke netbeheerders (gasenstroomstoringen.nl) – door de eigenaar te bevestigen |
+| Salderen stopt op 1 januari 2027 | /thuisbatterij/ | https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen (geraadpleegd 25-12-2026 via zoekresultaat) |
+| Tot 2030 minimaal 50% van het kale leveringstarief | /thuisbatterij/ | https://www.eerstekamer.nl/behandeling/20241111/brief_regering_toezegging_gedaan · https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling (geraadpleegd 25-12-2026 via zoekresultaat) |
 | Laadvermogens 3,7 / 7,4 / 11 kW | K2, K5 | Volgt uit 230 V × 16 A, 230 V × 32 A en 3 × 230 V × 16 A |
 
 Geen bron, daarom zonder getal in de tekst: kosten en doorlooptijd van verzwaren, duur van het plaatsen van een kookgroep.
