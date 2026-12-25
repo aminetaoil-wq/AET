@@ -18,7 +18,7 @@ module.exports = function (c) {
 <ol class="crumbs"><li><a href="/">Home</a></li>${(o.crumbs || [[o.crumb]]).map(k => k[1] ? `<li><a href="${k[1]}">${k[0]}</a></li>` : `<li>${k[0]}</li>`).join("")}</ol>
 <h1>${o.h1}</h1>
 <p class="lead">${o.lead}</p>
-${knop ? `<div class="cta"><a class="btn" href="#offerte">${o.knop || "Offerte aanvragen"}</a>${o.geenTerug ? "" : `<a class="btn ghost" href="/contact/#terugbellen">Bel mij terug</a>`}</div>` : ""}
+${knop ? `<div class="cta"><a class="btn" href="#offerte">${o.knop || "Offerte aanvragen"}</a>${o.geenTerug ? "" : o.uitleg ? `<a class="btn ghost" href="#uitleg">Lees eerst hoe het werkt</a>` : `<a class="btn ghost" href="/contact/#terugbellen">Bel mij terug</a>`}</div>` : ""}
 </div></div>`;
   const { groepen, diensten: DL, byKey } = c.dd;
   const rel = d => `<a class="rel" href="${d.url}"><span class="ic">${ico(d.icon)}</span>${d.menu}<span class="arr">${ico("arrow")}</span></a>`;
@@ -28,7 +28,7 @@ ${knop ? `<div class="cta"><a class="btn" href="#offerte">${o.knop || "Offerte a
 </div></div>`;
   const groepRelated = `<div class="related"><div class="wrap">
 <h2>Onze diensten</h2>
-<div class="grid">${groepen.map(g => `<a class="rel" href="${g.url}"><span class="ic">${ico(g.icon)}</span>${g.label}<span class="arr">${ico("arrow")}</span></a>`).join("")}<a class="rel" href="/thuisbatterij/"><span class="ic">${ico("batterij")}</span>Thuisbatterij<span class="arr">${ico("arrow")}</span></a></div>
+<div class="grid">${groepen.map(g => `<a class="rel" href="${g.url}"><span class="ic">${ico(g.icon)}</span>${g.overzicht ? g.label : "Laadpaal"}<span class="arr">${ico("arrow")}</span></a>`).join("")}<a class="rel" href="/thuisbatterij/"><span class="ic">${ico("batterij")}</span>Thuisbatterij<span class="arr">${ico("arrow")}</span></a></div>
 </div></div>`;
   const side = (kort, knop) => `<aside class="side" aria-label="In het kort">
 <h2>In het kort</h2>
@@ -62,22 +62,23 @@ ${o.body}
 
   /* ---------- Dienstpagina's (data in src/diensten.js) ---------- */
   const dienstPagina = d => {
+    const secties = d.secties.map(([t, x], i) => `<h2 id="s${i + 1}">${t}</h2>\n${x}`).join("\n\n");
+    const inhoud = d.secties.map(([t], i) => [`s${i + 1}`, t]).concat([["prijs", "Waar hangt de prijs van af?"], ["vragen", "Veelgestelde vragen"]]);
     const g = groepen.find(x => x.key === d.groep);
     const ouder = d.key === "zakelijk-verrekenen" ? ["Laadpaal installeren", "/laadpaal/"] : g.overzicht ? [g.label, g.url] : null;
-    const body = `${phead({ crumbs: (ouder ? [ouder] : []).concat([[d.menu]]), h1: d.h1, lead: d.lead, foto: d.foto }, true)}
-<div class="wrap layout"><div class="prose">
-<h2>Wanneer is dit nodig?</h2>
+    const body = `${phead({ crumbs: (ouder ? [ouder] : []).concat([[d.menu]]), h1: d.h1, lead: d.lead, foto: d.foto, uitleg: true }, true)}
+<div class="wrap layout"><div class="prose" id="uitleg">
+<div class="toc" role="navigation" aria-label="Inhoud"><b>Op deze pagina</b><ol>${inhoud.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></div>
+${d.uitlegEerst ? secties + "\n" : ""}<h2>Wanneer is dit nodig?</h2>
 <ul class="checks">${d.wanneer.map(x => `<li>${x}</li>`).join("")}</ul>
 
 <h2>Zo pakken wij het aan</h2>
 <ol class="steps v">${d.stappen.map(([t, x]) => `<li><b>${t}</b><span>${x}</span></li>`).join("")}</ol>
 
-${d.secties.map(([t, x]) => `<h2>${t}</h2>\n${x}`).join("\n\n")}
-
-<h2>Wat is inbegrepen?</h2>
+${d.uitlegEerst ? "" : secties + "\n\n"}<h2>Wat is inbegrepen?</h2>
 <ul class="checks">${d.inbegrepen.map(x => `<li>${x}</li>`).join("")}</ul>
 
-<h2>Waar hangt de prijs van af?</h2>
+<h2 id="prijs">Waar hangt de prijs van af?</h2>
 ${tiles(d.prijs)}
 ${d.prijsKey ? vanaf(d.prijsKey) : ""}<p>U ontvangt vooraf een vrijblijvende offerte met een vaste prijs, waarin deze onderdelen apart staan. Meerwerk alleen na uw akkoord.</p>
 
@@ -88,7 +89,7 @@ ${normen}
 <h2>Waar wij werken</h2>
 <p>Voor particulieren werken wij in ${cfg.steden.slice(0, -1).map(esc).join(", ")} en ${esc(cfg.steden[cfg.steden.length - 1])}, en in de plaatsen daaromheen. Voor bedrijven werken wij landelijk, op projectbasis.</p>
 
-<h2>Veelgestelde vragen</h2>
+<h2 id="vragen">Veelgestelde vragen</h2>
 ${faq(d.vragen)}
 ${meerLezen(d.lezen)}
 </div>
@@ -169,8 +170,8 @@ ${normen}` });
 ${projecten.length > 3 ? `<div class="cta"><a class="btn line" href="/projecten/">Alle projecten</a></div>` : ""}
 </div></section>\n\n` : "";
 
-  const groepBlok = g => `<article class="card groep">${g.foto ? `<div class="kfoto">${foto(g.foto, "kaart")}</div>` : `<span class="ic">${ico(g.icon)}</span>`}<h3><a href="${g.url}">${g.label}</a></h3><p>${g.intro}</p>
-<ul class="links">${g.items.map(d => `<li><a href="${d.url}">${d.menu}${ico("arrow")}</a></li>`).join("")}</ul></article>`;
+  const groepBlok = g => `<article class="card groep">${g.foto ? `<div class="kfoto">${foto(g.foto, "kaart")}</div>` : `<span class="ic">${ico(g.icon)}</span>`}<h3>${g.overzicht ? `<a href="${g.url}">${g.label}</a>` : g.label}</h3><p>${g.intro}</p>
+<ul class="links">${g.items.map(d => `<li><a href="${d.url}"><span>${d.menu}${!g.overzicht ? `<small>${d.kort1}</small>` : ""}</span>${ico("arrow")}</a></li>`).join("")}</ul></article>`;
   const tb = byKey.thuisbatterij;
 
   const home = `
