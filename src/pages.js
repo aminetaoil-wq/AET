@@ -170,8 +170,8 @@ ${normen}` });
 ${projecten.length > 3 ? `<div class="cta"><a class="btn line" href="/projecten/">Alle projecten</a></div>` : ""}
 </div></section>\n\n` : "";
 
-  const groepBlok = g => `<article class="card groep">${g.foto ? `<div class="kfoto">${foto(g.foto, "kaart")}</div>` : `<span class="ic">${ico(g.icon)}</span>`}<h3>${g.overzicht ? `<a href="${g.url}">${g.label}</a>` : g.label}</h3><p>${g.intro}</p>
-<ul class="links">${g.items.map(d => `<li><a href="${d.url}"><span>${d.menu}${!g.overzicht ? `<small>${d.kort1}</small>` : ""}</span>${ico("arrow")}</a></li>`).join("")}</ul></article>`;
+  const groepBlok = g => `<article class="card groep">${g.foto ? `<div class="kfoto">${foto(g.foto, "kaart")}</div>` : `<span class="ic">${ico(g.icon)}</span>`}<h3>${g.label}</h3><p>${g.intro}</p>
+<ul class="links">${g.items.map(d => `<li><a href="${d.url}"><span>${d.menu}<small>${d.kort1}</small></span>${ico("arrow")}</a></li>`).join("")}</ul></article>`;
   const tb = byKey.thuisbatterij;
 
   const home = `
@@ -333,6 +333,7 @@ ${cfg.erkendLeerbedrijf ? `
 <li><b>Uitvoering</b><span>Zelfstandige uitvoering volgens afspraak en volgens NEN 1010. U heeft persoonlijk contact over de voortgang.</span></li>
 <li><b>Oplevering</b><span>De installatie wordt doorgemeten en getest. U ontvangt het meetrapport en de afgesproken opleverdocumentatie.</span></li>
 </ol>
+<p>Op ons installatiewerk krijgt u ${esc(cfg.garantieArbeid)} garantie, tenzij wij in de offerte iets anders afspreken.</p>
 
 <h2>Welke informatie wij minimaal nodig hebben</h2>
 <ul class="checks"><li>Het type werkzaamheden en de aantallen.</li><li>De projectlocatie.</li><li>De gewenste periode en inzet.</li><li>Tekeningen of een omschrijving van de installatie.</li><li>Wie het materiaal levert.</li></ul>

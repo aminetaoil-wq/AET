@@ -9,7 +9,7 @@ module.exports = function (c, h) {
     { key: "elektra", foto: "elektra-lasdoos", label: "Electrical work", url: "/en/electrical-work/", icon: "elektra", overzicht: true,
       intro: "Renovating, switching to induction or looking for new lighting? We install it neatly and safely." },
     { key: "meterkast", foto: "groepenkast-abb", label: "Fuse box", url: "/en/fuse-box/", icon: "meterkast", overzicht: true,
-      intro: "A safe fuse box with room for everything you want to connect, now and in the future." },
+      intro: "Is your fuse box outdated or full? We make it safe, with room for everything you want to connect." },
     { key: "laden", foto: "laadpaal-auto", label: "EV charger & battery", url: "/en/ev-charger/", icon: "laadpaal",
       intro: "An EV charger at home or at work, or a home battery that stores your solar power. Separately or together." }
   ];
@@ -17,6 +17,7 @@ module.exports = function (c, h) {
   const D = [
     /* =================== FUSE BOX =================== */
     { key: "groepenkast-vervangen", foto: "groepenkast-abb", groep: "meterkast", url: "/en/fuse-box/replacement/", menu: "Fuse box replacement", icon: "meterkast",
+      kort1: "From an old fuse box to a modern one",
       formOptie: "Fuse box replacement", a: true, prijsKey: "meterkast",
       kaart: "An outdated fuse box, or one with screw-in fuses, replaced with a modern consumer unit.",
       title: "Fuse box replacement Utrecht & Amersfoort",
@@ -37,6 +38,7 @@ module.exports = function (c, h) {
       verwant: ["groepenkast-uitbreiden", "3-fase", "extra-groep"], lezen: ["wat-zit-er-in-mijn-meterkast", "meterkast-geschikt-laadpaal-thuisbatterij"] },
 
     { key: "groepenkast-uitbreiden", groep: "meterkast", url: "/en/fuse-box/extension/", menu: "Fuse box extension", icon: "grid",
+      kort1: "More room in a sound fuse box",
       formOptie: "Fuse box extension", a: true, prijsKey: "meterkast",
       kaart: "Extra capacity in a fuse box that is still in good condition, without replacing it.",
       title: "Fuse box extension Utrecht & Amersfoort",
@@ -57,6 +59,7 @@ module.exports = function (c, h) {
       verwant: ["extra-groep", "groepenkast-vervangen", "3-fase"], lezen: ["wat-zit-er-in-mijn-meterkast", "meterkast-geschikt-laadpaal-thuisbatterij"] },
 
     { key: "extra-groep", groep: "meterkast", url: "/en/fuse-box/extra-circuit/", menu: "Additional circuit", icon: "plug",
+      kort1: "For an oven, dryer or dishwasher",
       formOptie: "Additional circuit", a: true,
       kaart: "A dedicated circuit for a high-power appliance, including the cable run.",
       title: "Additional circuit installation | Utrecht",
@@ -77,6 +80,7 @@ module.exports = function (c, h) {
       verwant: ["groepenkast-uitbreiden", "keukenvoorbereiding", "inductiekookplaat"], lezen: ["wat-zit-er-in-mijn-meterkast", "inductie-koken-aparte-groep"] },
 
     { key: "3-fase", groep: "meterkast", url: "/en/fuse-box/three-phase/", menu: "Three-phase preparation", icon: "elektra",
+      kort1: "For faster charging or more power",
       formOptie: "Three-phase preparation", a: true, prijsKey: "meterkast",
       kaart: "Getting your fuse box ready for three-phase, for induction, an EV charger or a battery.",
       title: "Three-phase fuse box preparation | Utrecht",
@@ -97,6 +101,7 @@ module.exports = function (c, h) {
 
     /* =================== ELECTRICAL WORK =================== */
     { key: "renovatie", foto: "elektra-lasdoos", groep: "elektra", url: "/en/electrical-work/renovation/", menu: "Electrical renovation", icon: "tool",
+      kort1: "New cabling for your renovation",
       formOptie: "Electrical renovation",
       kaart: "New cabling and connection points for a renovation or extension.",
       title: "Electrical renovation Utrecht & Amsterdam",
@@ -117,6 +122,7 @@ module.exports = function (c, h) {
       verwant: ["keukenvoorbereiding", "verlichting", "groepenkast-uitbreiden"], lezen: ["wat-zit-er-in-mijn-meterkast", "aardlekschakelaar-valt-uit"] },
 
     { key: "keukenvoorbereiding", groep: "elektra", url: "/en/electrical-work/kitchen-preparation/", menu: "Kitchen preparation", icon: "home",
+      kort1: "Everything ready for your new kitchen",
       formOptie: "Kitchen preparation", a: true,
       kaart: "All circuits and connection points ready before your new kitchen arrives.",
       title: "Kitchen electrics preparation | Utrecht",
@@ -137,6 +143,7 @@ module.exports = function (c, h) {
       verwant: ["inductiekookplaat", "extra-groep", "groepenkast-uitbreiden"], lezen: ["inductie-koken-aparte-groep", "wat-zit-er-in-mijn-meterkast"] },
 
     { key: "inductiekookplaat", groep: "elektra", url: "/en/electrical-work/induction-hob/", menu: "Induction hob installation", icon: "elektra",
+      kort1: "With its own cooker circuit",
       formOptie: "Induction hob installation", a: true,
       kaart: "A dedicated cooker circuit with a perilex connector, and your hob connected.",
       title: "Induction hob installation | Utrecht",
@@ -156,6 +163,7 @@ module.exports = function (c, h) {
       verwant: ["keukenvoorbereiding", "extra-groep", "3-fase"], lezen: ["inductie-koken-aparte-groep", "1-fase-of-3-fase"] },
 
     { key: "verlichting", groep: "elektra", url: "/en/electrical-work/lighting/", menu: "Lighting", icon: "sun",
+      kort1: "Light points, downlights and dimmers",
       formOptie: "Lighting",
       kaart: "Light points, downlights, dimmers and switches for your interior.",
       title: "Lighting installation Utrecht & Amersfoort",
@@ -176,6 +184,7 @@ module.exports = function (c, h) {
       verwant: ["tuinverlichting", "renovatie", "keukenvoorbereiding"], lezen: ["wat-zit-er-in-mijn-meterkast", "aardlekschakelaar-valt-uit"] },
 
     { key: "tuinverlichting", groep: "elektra", url: "/en/electrical-work/garden-lighting/", menu: "Garden lighting", icon: "pin",
+      kort1: "Outdoor lights and sockets",
       formOptie: "Garden lighting",
       kaart: "Lighting and sockets in your garden, with cables safely buried.",
       title: "Garden lighting installation | Utrecht",
@@ -197,7 +206,7 @@ module.exports = function (c, h) {
 
     /* =================== CHARGING =================== */
     { key: "laadpaal", foto: "laadpaal-auto", groep: "laden", url: "/en/ev-charger/", menu: "EV charger installation", icon: "laadpaal",
-      kort1: "Charge at home or at work on a dedicated circuit",
+      kort1: "Safe charging at home or at work",
       formOptie: "EV charger installation", a: true, z: true, prijsKey: "laadpaal",
       kaart: "Safe charging at home, on a dedicated circuit with the right protection.",
       title: "EV charger installation Utrecht & Amersfoort",
@@ -219,7 +228,7 @@ module.exports = function (c, h) {
       verwant: ["zakelijk-verrekenen", "thuisbatterij", "3-fase"], lezen: ["meterkast-geschikt-laadpaal-thuisbatterij", "1-fase-of-3-fase"] },
 
     { key: "zakelijk-verrekenen", foto: "laadpaal-auto", groep: "laden", url: "/en/ev-charger/business-reimbursement/", menu: "Company car charging", uitlegEerst: true, volgorde: 1, icon: "tag",
-      kort1: "Charge your company car at home and have the electricity reimbursed",
+      kort1: "Charge your company car at home",
       formOptie: "Company car charging", a: true,
       kaart: "Charging your company car at home, with every kWh recorded.",
       title: "Company car home charging | Utrecht",
@@ -239,7 +248,7 @@ module.exports = function (c, h) {
       verwant: ["laadpaal", "3-fase", "thuisbatterij"], lezen: ["meterkast-geschikt-laadpaal-thuisbatterij", "1-fase-of-3-fase"] },
 
     { key: "thuisbatterij", groep: "laden", url: "/en/home-battery/", menu: "Home battery installation", icon: "batterij",
-      kort1: "Store your solar power and use it in the evening",
+      kort1: "Store solar power for the evening",
       formOptie: "Home battery", a: true, z: true, prijsKey: "thuisbatterij", uitgelicht: true,
       kaart: "From advice and a fuse box check to a working battery, app and registration.",
       title: "Home battery installation Utrecht area",

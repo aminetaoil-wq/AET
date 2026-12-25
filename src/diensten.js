@@ -9,7 +9,7 @@ module.exports = function (c, h) {
     { key: "elektra", foto: "elektra-lasdoos", label: "Elektra aanleggen", url: "/elektra/", icon: "elektra", overzicht: true,
       intro: "Gaat u verbouwen, stapt u over op inductie of wilt u nieuwe verlichting? Wij leggen het netjes en veilig aan." },
     { key: "meterkast", foto: "groepenkast-abb", label: "Meterkast", url: "/meterkast/", icon: "meterkast", overzicht: true,
-      intro: "Een veilige meterkast met ruimte voor wat u nu en straks wilt aansluiten." },
+      intro: "Is uw meterkast verouderd of vol? Wij zorgen voor een veilige kast met ruimte voor wat u wilt aansluiten." },
     { key: "laden", foto: "laadpaal-auto", label: "Laadpaal & thuisbatterij", url: "/laadpaal/", icon: "laadpaal",
       intro: "Een laadpaal bij uw woning of bedrijf, of een thuisbatterij die uw zonnestroom bewaart. Los of samen." }
   ];
@@ -17,6 +17,7 @@ module.exports = function (c, h) {
   const D = [
     /* =================== METERKAST =================== */
     { key: "groepenkast-vervangen", foto: "groepenkast-abb", groep: "meterkast", url: "/meterkast/groepenkast-vervangen/", menu: "Groepenkast vervangen", icon: "meterkast",
+      kort1: "Uw oude kast wordt een moderne kast",
       formOptie: "Groepenkast vervangen", a: true, prijsKey: "meterkast",
       kaart: "Een verouderde kast of stoppenkast vervangen door een moderne groepenkast.",
       title: "Groepenkast vervangen Utrecht en Amersfoort",
@@ -37,6 +38,7 @@ module.exports = function (c, h) {
       verwant: ["groepenkast-uitbreiden", "3-fase", "extra-groep"], lezen: ["wat-zit-er-in-mijn-meterkast", "meterkast-geschikt-laadpaal-thuisbatterij"] },
 
     { key: "groepenkast-uitbreiden", groep: "meterkast", url: "/meterkast/groepenkast-uitbreiden/", menu: "Groepenkast uitbreiden", icon: "grid",
+      kort1: "Meer ruimte in een goede kast",
       formOptie: "Groepenkast uitbreiden", a: true, prijsKey: "meterkast",
       kaart: "Extra ruimte in een kast die nog goed is, zonder alles te vervangen.",
       title: "Groepenkast uitbreiden Utrecht en Amersfoort",
@@ -57,6 +59,7 @@ module.exports = function (c, h) {
       verwant: ["extra-groep", "groepenkast-vervangen", "3-fase"], lezen: ["wat-zit-er-in-mijn-meterkast", "meterkast-geschikt-laadpaal-thuisbatterij"] },
 
     { key: "extra-groep", groep: "meterkast", url: "/meterkast/extra-groep/", menu: "Extra groep aanleggen", icon: "plug",
+      kort1: "Voor een oven, droger of vaatwasser",
       formOptie: "Extra groep aanleggen", a: true,
       kaart: "Een eigen groep voor een zwaar apparaat, inclusief de leiding ernaartoe.",
       title: "Extra groep laten aanleggen Utrecht",
@@ -77,6 +80,7 @@ module.exports = function (c, h) {
       verwant: ["groepenkast-uitbreiden", "keukenvoorbereiding", "inductiekookplaat"], lezen: ["wat-zit-er-in-mijn-meterkast", "inductie-koken-aparte-groep"] },
 
     { key: "3-fase", groep: "meterkast", url: "/meterkast/3-fase/", menu: "3-fase voorbereiding", icon: "elektra",
+      kort1: "Voor sneller laden of meer vermogen",
       formOptie: "3-fase voorbereiding", a: true, prijsKey: "meterkast",
       kaart: "Uw meterkast klaarmaken voor 3-fase, voor inductie, laadpaal of batterij.",
       title: "Meterkast 3-fase voorbereiden Utrecht",
@@ -97,6 +101,7 @@ module.exports = function (c, h) {
 
     /* =================== ELEKTRA =================== */
     { key: "renovatie", foto: "elektra-lasdoos", groep: "elektra", url: "/elektra/renovatie/", menu: "Elektra renovatie", icon: "tool",
+      kort1: "Nieuwe leidingen bij een verbouwing",
       formOptie: "Elektra renovatie",
       kaart: "Nieuwe leidingen en aansluitpunten bij een verbouwing of renovatie.",
       title: "Elektra renovatie Utrecht en Amersfoort",
@@ -117,6 +122,7 @@ module.exports = function (c, h) {
       verwant: ["keukenvoorbereiding", "verlichting", "groepenkast-uitbreiden"], lezen: ["wat-zit-er-in-mijn-meterkast", "aardlekschakelaar-valt-uit"] },
 
     { key: "keukenvoorbereiding", groep: "elektra", url: "/elektra/keukenvoorbereiding/", menu: "Keukenvoorbereiding", icon: "home",
+      kort1: "Alles klaar voor uw nieuwe keuken",
       formOptie: "Keukenvoorbereiding", a: true,
       kaart: "Alle groepen en aansluitpunten klaar voordat uw nieuwe keuken komt.",
       title: "Elektra keuken voorbereiden Utrecht",
@@ -137,6 +143,7 @@ module.exports = function (c, h) {
       verwant: ["inductiekookplaat", "extra-groep", "groepenkast-uitbreiden"], lezen: ["inductie-koken-aparte-groep", "wat-zit-er-in-mijn-meterkast"] },
 
     { key: "inductiekookplaat", groep: "elektra", url: "/elektra/inductiekookplaat/", menu: "Inductiekookplaat aansluiten", icon: "elektra",
+      kort1: "Met een eigen kookgroep",
       formOptie: "Inductiekookplaat aansluiten", a: true,
       kaart: "Een eigen kookgroep met perilex-aansluiting en de kookplaat aangesloten.",
       title: "Inductiekookplaat laten aansluiten Utrecht",
@@ -156,6 +163,7 @@ module.exports = function (c, h) {
       verwant: ["keukenvoorbereiding", "extra-groep", "3-fase"], lezen: ["inductie-koken-aparte-groep", "1-fase-of-3-fase"] },
 
     { key: "verlichting", groep: "elektra", url: "/elektra/verlichting/", menu: "Verlichting", icon: "sun",
+      kort1: "Lichtpunten, spots en dimmers",
       formOptie: "Verlichting",
       kaart: "Lichtpunten, inbouwspots, dimmers en schakelaars binnen.",
       title: "Verlichting laten aanleggen Utrecht",
@@ -176,6 +184,7 @@ module.exports = function (c, h) {
       verwant: ["tuinverlichting", "renovatie", "keukenvoorbereiding"], lezen: ["wat-zit-er-in-mijn-meterkast", "aardlekschakelaar-valt-uit"] },
 
     { key: "tuinverlichting", groep: "elektra", url: "/elektra/tuinverlichting/", menu: "Tuinverlichting", icon: "pin",
+      kort1: "Licht en stopcontacten buiten",
       formOptie: "Tuinverlichting",
       kaart: "Verlichting en stopcontacten in de tuin, veilig in de grond gelegd.",
       title: "Tuinverlichting laten aanleggen Utrecht",
@@ -197,7 +206,7 @@ module.exports = function (c, h) {
 
     /* =================== LADEN =================== */
     { key: "laadpaal", foto: "laadpaal-auto", groep: "laden", url: "/laadpaal/", menu: "Laadpaal installeren", icon: "laadpaal",
-      kort1: "Thuis of bij uw bedrijf laden op een eigen groep",
+      kort1: "Veilig laden thuis of bij uw bedrijf",
       formOptie: "Laadpaal", a: true, z: true, prijsKey: "laadpaal",
       kaart: "Veilig laden bij uw woning, op een eigen groep met de juiste beveiliging.",
       title: "Laadpaal installateur Utrecht en Amersfoort",
@@ -219,7 +228,7 @@ module.exports = function (c, h) {
       verwant: ["zakelijk-verrekenen", "thuisbatterij", "3-fase"], lezen: ["meterkast-geschikt-laadpaal-thuisbatterij", "1-fase-of-3-fase"] },
 
     { key: "zakelijk-verrekenen", foto: "laadpaal-auto", groep: "laden", url: "/laadpaal/zakelijk-verrekenen/", menu: "Zakelijk laden verrekenen", uitlegEerst: true, volgorde: 1, icon: "tag",
-      kort1: "Thuis laden met de auto van de zaak en de stroom vergoed krijgen",
+      kort1: "Thuis laden met de auto van de zaak",
       formOptie: "Laadpaal zakelijk verrekenen", a: true,
       kaart: "Thuis laden voor de zaak, met registratie van elke kWh.",
       title: "Laadpaal zakelijk verrekenen Utrecht",
@@ -239,7 +248,7 @@ module.exports = function (c, h) {
       verwant: ["laadpaal", "3-fase", "thuisbatterij"], lezen: ["meterkast-geschikt-laadpaal-thuisbatterij", "1-fase-of-3-fase"] },
 
     { key: "thuisbatterij", groep: "laden", url: "/thuisbatterij/", menu: "Thuisbatterij installeren", icon: "batterij",
-      kort1: "Uw zonnestroom bewaren en 's avonds zelf gebruiken",
+      kort1: "Zonnestroom bewaren voor 's avonds",
       formOptie: "Thuisbatterij", a: true, z: true, prijsKey: "thuisbatterij", uitgelicht: true,
       kaart: "Van advies en meterkastcheck tot werkende batterij, app en registratie.",
       title: "Thuisbatterij installateur Utrecht",
