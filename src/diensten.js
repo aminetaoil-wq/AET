@@ -11,7 +11,7 @@ module.exports = function (c, h) {
     { key: "meterkast", foto: "groepenkast-abb", label: "Meterkast", url: "/meterkast/", icon: "meterkast", overzicht: true,
       intro: "Een veilige meterkast met ruimte voor wat u nu en straks wilt aansluiten." },
     { key: "laden", foto: "laadpaal-auto", label: "Laadpaal & thuisbatterij", url: "/laadpaal/", icon: "laadpaal",
-      intro: "Laden bij uw woning of bedrijf en uw zonnestroom zelf gebruiken." }
+      intro: "Een laadpaal bij uw woning of bedrijf, of een thuisbatterij die uw zonnestroom bewaart. Los of samen." }
   ];
 
   const D = [
@@ -197,6 +197,7 @@ module.exports = function (c, h) {
 
     /* =================== LADEN =================== */
     { key: "laadpaal", foto: "laadpaal-auto", groep: "laden", url: "/laadpaal/", menu: "Laadpaal installeren", icon: "laadpaal",
+      kort1: "Thuis of bij uw bedrijf laden op een eigen groep",
       formOptie: "Laadpaal", a: true, z: true, prijsKey: "laadpaal",
       kaart: "Veilig laden bij uw woning, op een eigen groep met de juiste beveiliging.",
       title: "Laadpaal installateur Utrecht en Amersfoort",
@@ -209,6 +210,7 @@ module.exports = function (c, h) {
       stappen: [["Beoordelen", "Wij bekijken uw aansluiting, de ruimte in de groepenkast en de route naar de laadplek."], ["Groep en kabel", "Wij leggen een eigen groep aan met de bijbehorende beveiliging en trekken de kabel naar de laadplek."], ["Monteren", "Wij monteren de laadpaal, stellen hem in en controleren de aansluiting met een meting."], ["Uitleg", "U krijgt uitleg over het laden, de app en de bediening."]],
       secties: [["1-fase of 3-fase: hoe snel laadt u?", `<ul class="spec"><li><b>1-fase, 16 A</b><span>ca. 3,7 kW</span></li><li><b>1-fase, 32 A</b><span>ca. 7,4 kW</span></li><li><b>3-fase, 16 A</b><span>ca. 11 kW</span></li></ul><p>De werkelijke snelheid hangt ook af van de lader in uw auto. Wilt u op 11 kW laden en heeft u 1-fase, lees dan <a href="/meterkast/3-fase/">3-fase voorbereiding</a>.</p>`],
         ["Load balancing", `<p>Een meter in uw meterkast houdt het totale verbruik bij. Wordt het te veel, dan verlaagt de laadpaal automatisch de laadstroom. Zo voorkomt u een uitgevallen hoofdzekering en vaak ook een verzwaring.</p>`],
+        ["Laadpaal en thuisbatterij samen", `<p>Een laadpaal en een <a href="/thuisbatterij/">thuisbatterij</a> krijgen elk een eigen groep in de meterkast. Overweegt u allebei, zet dat dan in uw aanvraag. Wij kijken dan in één keer of uw aansluiting en meterkast geschikt zijn voor beide.</p>`],
         ["Appartement of huurwoning", `<p>Dan heeft u toestemming nodig van de VvE of de verhuurder. Regel die vooraf, dan loopt de installatie geen vertraging op.</p>`]],
       inbegrepen: ["Eigen groep met installatieautomaat en passende aardlekbeveiliging", "Kabel van meterkast naar laadplek", "Montage en instellen van de laadpaal", "Meting, test en uitleg bij de oplevering"],
       prijs: [["laadpaal", "De laadpaal zelf, als u die via ons afneemt"], ["cable", "De lengte en route van de kabel, inclusief graafwerk"], ["meterkast", "Aanpassingen aan de meterkast"], ["gauge", "Load balancing"]],
@@ -216,14 +218,15 @@ module.exports = function (c, h) {
       vragen: [["Kan ik niet gewoon via een stopcontact laden?", "Af en toe kan dat, op ongeveer 2,3 kW. Een gewoon stopcontact is alleen niet gemaakt om dag in, dag uit urenlang vol belast te worden."], ["Sluit u een laadpaal aan die ik zelf heb gekocht?", "Ja. Geef het merk en type door, dan bepalen wij welke beveiliging en bekabeling daarbij horen."], ["Heb ik 3-fase nodig?", "Alleen als u op 11 kW wilt laden. Wie vooral 's nachts laadt, heeft aan 1-fase vaak genoeg."], ["Kan de laadpaal op zonnestroom laden?", "Veel laadpalen kunnen laden op het overschot van uw zonnepanelen. Dat hangt af van het model en de meting in uw meterkast."], ["Kan mijn werkgever de stroom vergoeden?", `Ja, met een laadpaal die het verbruik registreert. Lees meer over <a href="/laadpaal/zakelijk-verrekenen/">zakelijk verrekenen</a>.`]],
       verwant: ["zakelijk-verrekenen", "thuisbatterij", "3-fase"], lezen: ["meterkast-geschikt-laadpaal-thuisbatterij", "1-fase-of-3-fase"] },
 
-    { key: "zakelijk-verrekenen", foto: "laadpaal-auto", groep: "laden", url: "/laadpaal/zakelijk-verrekenen/", menu: "Zakelijk laden verrekenen", volgorde: 1, icon: "tag",
+    { key: "zakelijk-verrekenen", foto: "laadpaal-auto", groep: "laden", url: "/laadpaal/zakelijk-verrekenen/", menu: "Zakelijk laden verrekenen", uitlegEerst: true, volgorde: 1, icon: "tag",
+      kort1: "Thuis laden met de auto van de zaak en de stroom vergoed krijgen",
       formOptie: "Laadpaal zakelijk verrekenen", a: true,
       kaart: "Thuis laden voor de zaak, met registratie van elke kWh.",
       title: "Laadpaal zakelijk verrekenen Utrecht",
       desc: "Rijdt u een auto van de zaak? Een laadpaal thuis die elke laadbeurt registreert, zodat uw werkgever de stroom kan vergoeden. Installatie in Utrecht e.o.",
       service: "Laadpaal met zakelijke verrekening installeren",
-      h1: "Laadpaal met zakelijke verrekening in Utrecht en omgeving",
-      lead: "Rijdt u een elektrische auto van de zaak en laadt u thuis? Dan wilt u dat de stroom voor die auto wordt vergoed. Dat kan met een laadpaal die elke laadbeurt nauwkeurig registreert. Wij installeren de laadpaal en de meting, zodat het verbruik voor de zakelijke verrekening klopt.",
+      h1: "Zakelijk laden verrekenen in Utrecht en omgeving",
+      lead: "Rijdt u een elektrische auto van de zaak en laadt u thuis? Een laadpaal met geijkte meter houdt per laadbeurt bij hoeveel stroom de auto gebruikt. Met die gegevens kan uw werkgever de stroom aan u vergoeden.",
       kort: ["Laadpaal met geijkte kWh-registratie", "Laadbeurten per pas of per auto", "Aangelegd op een eigen groep"],
       wanneer: ["U rijdt een elektrische leaseauto of auto van de zaak.", "Uw werkgever vergoedt thuisladen op basis van het werkelijke verbruik.", "U wilt privé- en zakelijk laden van elkaar scheiden.", "U heeft al een laadpaal zonder geijkte meting."],
       stappen: [["Wat vraagt uw werkgever?", "Wij kijken welke registratie uw werkgever of leasemaatschappij vraagt, zodat de laadpaal daarop aansluit."], ["Laadpaal en meting", "Wij plaatsen een laadpaal met een geijkte kWh-meter, op een eigen groep met de juiste beveiliging."], ["Koppelen", "De laadpaal wordt verbonden met internet en met de dienst die de laadbeurten registreert."], ["Testen", "Wij testen een laadbeurt en controleren of deze goed wordt vastgelegd."]],
@@ -236,6 +239,7 @@ module.exports = function (c, h) {
       verwant: ["laadpaal", "3-fase", "thuisbatterij"], lezen: ["meterkast-geschikt-laadpaal-thuisbatterij", "1-fase-of-3-fase"] },
 
     { key: "thuisbatterij", groep: "laden", url: "/thuisbatterij/", menu: "Thuisbatterij installeren", icon: "batterij",
+      kort1: "Uw zonnestroom bewaren en 's avonds zelf gebruiken",
       formOptie: "Thuisbatterij", a: true, z: true, prijsKey: "thuisbatterij", uitgelicht: true,
       kaart: "Van advies en meterkastcheck tot werkende batterij, app en registratie.",
       title: "Thuisbatterij installateur Utrecht",

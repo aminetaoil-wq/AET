@@ -11,7 +11,7 @@ module.exports = function (c, h) {
     { key: "meterkast", foto: "groepenkast-abb", label: "Fuse box", url: "/en/fuse-box/", icon: "meterkast", overzicht: true,
       intro: "A safe fuse box with room for everything you want to connect, now and in the future." },
     { key: "laden", foto: "laadpaal-auto", label: "EV charger & battery", url: "/en/ev-charger/", icon: "laadpaal",
-      intro: "Charging at home or at work, and making the most of your own solar power." }
+      intro: "An EV charger at home or at work, or a home battery that stores your solar power. Separately or together." }
   ];
 
   const D = [
@@ -197,6 +197,7 @@ module.exports = function (c, h) {
 
     /* =================== CHARGING =================== */
     { key: "laadpaal", foto: "laadpaal-auto", groep: "laden", url: "/en/ev-charger/", menu: "EV charger installation", icon: "laadpaal",
+      kort1: "Charge at home or at work on a dedicated circuit",
       formOptie: "EV charger installation", a: true, z: true, prijsKey: "laadpaal",
       kaart: "Safe charging at home, on a dedicated circuit with the right protection.",
       title: "EV charger installation Utrecht & Amersfoort",
@@ -209,6 +210,7 @@ module.exports = function (c, h) {
       stappen: [["Assessment", "We check your supply, the space in the fuse box and the route to the charging point."], ["Circuit and cable", "We install a dedicated circuit with the matching protection and run the cable to the charging point."], ["Installation", "We mount and configure the charger, then verify the connection with a test."], ["Handover", "We show you how to charge, how the app works and how to operate the charger."]],
       secties: [["Single-phase or three-phase: how fast can you charge?", `<ul class="spec"><li><b>Single-phase, 16 A</b><span>approx. 3.7 kW</span></li><li><b>Single-phase, 32 A</b><span>approx. 7.4 kW</span></li><li><b>Three-phase, 16 A</b><span>approx. 11 kW</span></li></ul><p>The actual speed also depends on your car's on-board charger. Want to charge at 11 kW but have a single-phase supply? See <a href="/en/fuse-box/three-phase/">three-phase preparation</a>.</p>`],
         ["Load balancing", `<p>A meter in your meter cupboard monitors your total consumption. If demand gets too high, the charger automatically reduces the charging current. This prevents the main fuse from tripping and often avoids the need for a heavier connection.</p>`],
+        ["An EV charger and a home battery together", `<p>An EV charger and a <a href="/en/home-battery/">home battery</a> each need their own circuit in the fuse box. Considering both? Mention it in your request, and we will check in one go whether your supply and fuse box can handle them.</p>`],
         ["Apartments and rented homes", `<p>You will need permission from your owners' association (VvE) or landlord. Arrange this in advance to avoid delays.</p>`]],
       inbegrepen: ["Dedicated circuit with circuit breaker and suitable RCD protection", "Cable from the meter cupboard to the charging point", "Mounting and configuration of the charger", "Testing and a full explanation on completion"],
       prijs: [["laadpaal", "The charger itself, if you buy it through us"], ["cable", "Length and route of the cable, including any excavation"], ["meterkast", "Changes to the fuse box"], ["gauge", "Load balancing"]],
@@ -216,14 +218,15 @@ module.exports = function (c, h) {
       vragen: [["Can't I just charge from a standard socket?", "Occasionally, at around 2.3 kW. But a standard socket is not designed to run at full load for hours, day after day."], ["Can you install a charger I have bought myself?", "Yes. Let us know the make and model, and we will determine the protection and cabling it needs."], ["Do I need three-phase?", "Only if you want to charge at 11 kW. If you mostly charge overnight, single-phase is often sufficient."], ["Can the charger run on solar power?", "Many chargers can charge from your surplus solar power. Whether that works for you depends on the model and the metering in your meter cupboard."], ["Can my employer reimburse the electricity?", `Yes, with a charger that records your consumption. Read more about <a href="/en/ev-charger/business-reimbursement/">company car home charging</a>.`]],
       verwant: ["zakelijk-verrekenen", "thuisbatterij", "3-fase"], lezen: ["meterkast-geschikt-laadpaal-thuisbatterij", "1-fase-of-3-fase"] },
 
-    { key: "zakelijk-verrekenen", foto: "laadpaal-auto", groep: "laden", url: "/en/ev-charger/business-reimbursement/", menu: "Company car charging", volgorde: 1, icon: "tag",
+    { key: "zakelijk-verrekenen", foto: "laadpaal-auto", groep: "laden", url: "/en/ev-charger/business-reimbursement/", menu: "Company car charging", uitlegEerst: true, volgorde: 1, icon: "tag",
+      kort1: "Charge your company car at home and have the electricity reimbursed",
       formOptie: "Company car charging", a: true,
       kaart: "Charging your company car at home, with every kWh recorded.",
       title: "Company car home charging | Utrecht",
       desc: "Charge your company car at home with a charger that records every session, so your employer can reimburse the electricity. Utrecht, Amersfoort, Amsterdam.",
       service: "Home charger installation with business reimbursement",
-      h1: "Company car home charging in Utrecht and the surrounding area",
-      lead: "Do you drive an electric company car and charge it at home? Then you will want the electricity reimbursed. A charger that accurately records every charging session makes this possible. We install the charger and the metering, so your business mileage is recorded correctly.",
+      h1: "Company car charging at home in Utrecht and the surrounding area",
+      lead: "Do you drive an electric company car and charge it at home? A charger with a calibrated meter records how much electricity the car uses in each session. Your employer can use that data to reimburse you.",
       kort: ["Charger with calibrated kWh metering", "Sessions recorded per card or per car", "Installed on a dedicated circuit"],
       wanneer: ["You drive an electric lease car or company car.", "Your employer reimburses home charging based on actual consumption.", "You want to keep private and business charging separate.", "You already have a charger without calibrated metering."],
       stappen: [["Your employer's requirements", "We check what kind of recording your employer or lease company requires, so the charger meets it."], ["Charger and metering", "We install a charger with a calibrated kWh meter on a dedicated circuit with the correct protection."], ["Connection", "The charger is connected to the internet and to the service that records your charging sessions."], ["Testing", "We run a test session and check that it is recorded correctly."]],
@@ -236,6 +239,7 @@ module.exports = function (c, h) {
       verwant: ["laadpaal", "3-fase", "thuisbatterij"], lezen: ["meterkast-geschikt-laadpaal-thuisbatterij", "1-fase-of-3-fase"] },
 
     { key: "thuisbatterij", groep: "laden", url: "/en/home-battery/", menu: "Home battery installation", icon: "batterij",
+      kort1: "Store your solar power and use it in the evening",
       formOptie: "Home battery", a: true, z: true, prijsKey: "thuisbatterij", uitgelicht: true,
       kaart: "From advice and a fuse box check to a working battery, app and registration.",
       title: "Home battery installation Utrecht area",

@@ -265,7 +265,8 @@ nav>a{padding:10px 11px}
 .groep h3 a{color:var(--text);text-decoration:none}.groep h3 a:hover{color:var(--brand)}
 .groep .links{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
 .groep .links a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-weight:600;text-decoration:none;min-height:44px}
-.groep .links .i{width:16px;height:16px;color:var(--cta-t)}
+.groep .links small{display:block;font-weight:400;font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:2px}
+.groep .links .i{flex:none;width:16px;height:16px;color:var(--cta-t)}
 @media(max-width:640px){.uitgelicht{flex-direction:column;align-items:flex-start;padding:22px}.uitgelicht .more{margin-left:0}}
 /* Contact */
 #tb h2,.contact-list.plain+h3{margin-bottom:8px}.card h3{margin:18px 0 6px}
