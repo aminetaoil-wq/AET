@@ -6,7 +6,7 @@ module.exports = function (cfg) {
     lang: "nl", locale: "nl_NL", pre: "/", home: "Home",
     langNaam: "Nederlands", langAria: "Nederlandse versie",
     skip: "Naar de inhoud", logoAria: "naar de homepage", navAria: "Hoofdmenu", menu: "Menu",
-    nav: { keurmerk: ["Keurmerk", "/keurmerk/"], projecten: ["Projecten", "/projecten/"], zakelijk: ["Zakelijk", "/zakelijk/"],
+    nav: { keurmerk: ["Normen", "/keurmerk/"], projecten: ["Projecten", "/projecten/"], zakelijk: ["Zakelijk", "/zakelijk/"],
       kennisbank: ["Kennisbank", "/kennisbank/"], contact: ["Contact", "/contact/"] },
     allesOver: l => `Alles over ${l.toLowerCase()}`,
     utiliteit: ["Utiliteitsbouw", "/zakelijk/#utiliteitsbouw"],
@@ -49,7 +49,7 @@ module.exports = function (cfg) {
     mbar: { terug: "Bel mij terug", mail: "E-mail", afspraak: "Offerte", aanmelden: "Aanmelden" },
     footer: {
       over: omg => `${cfg.handelsnaam} verzorgt elektrotechnische installaties voor particulieren en levert capaciteit in onderaanneming. Particulier: ${omg}. Zakelijk: landelijk op projectbasis.`,
-      diensten: "Diensten", dienstLinks: [["Laadpaal installeren", "/laadpaal/"], ["Thuisbatterij installeren", "/thuisbatterij/"], ["Zakelijk en utiliteitsbouw", "/zakelijk/"], ["Keurmerk en normen", "/keurmerk/"]],
+      diensten: "Diensten", dienstLinks: [["Laadpaal installeren", "/laadpaal/"], ["Thuisbatterij installeren", "/thuisbatterij/"], ["Zakelijk en utiliteitsbouw", "/zakelijk/"], ["Onze normen", "/keurmerk/"]],
       info: "Informatie", infoLinks: [["Over ons", "/over/"], ["Werkwijze", "/#werkwijze"], ["Veelgestelde vragen", "/#faq"], ["Kennisbank", "/kennisbank/"]],
       stage: ["Stage", "/stage/"], legal: [["Algemene voorwaarden", "/algemene-voorwaarden/"], ["Privacyverklaring", "/privacyverklaring/"]],
       contact: "Contact", contactLinks: [["Bel mij terug", "/contact/#terugbellen"], ["Offerte aanvragen", "/contact/"], ["Werkgebied", "/#werkgebied"]],

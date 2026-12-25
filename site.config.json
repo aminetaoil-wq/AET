@@ -10,6 +10,7 @@
   "telefoon": "",
   "whatsapp": false,
   "email": "info@aet-solutions.nl",
+  "emailprovider": "Microsoft",
   "regio": "Midden-Nederland",
   "steden": [
     "Utrecht",

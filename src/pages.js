@@ -48,7 +48,7 @@ ${o.geenRelated ? "" : groepRelated}`;
 <div class="wrap solo prose">
 ${o.body}
 </div>`;
-  const normen = `<p>Elke installatie wordt aangelegd volgens NEN 1010 en doorgemeten opgeleverd. De werkzaamheden worden uitgevoerd door een gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon. <a href="/keurmerk/">Meer over onze normen en werkwijze</a>.</p>`;
+  const normen = `<p>Elke installatie wordt aangelegd volgens NEN 1010 en doorgemeten opgeleverd. De werkzaamheden worden uitgevoerd door een gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon. Op het installatiewerk krijgt u ${esc(cfg.garantieArbeid)} garantie. <a href="/keurmerk/">Meer over onze normen en werkwijze</a>.</p>`;
   // Merkenblok volgens RONDE3 3a: alleen "Wij werken met", geen relatie met het merk suggereren.
   const merkenBlok = `<section class="merken" aria-labelledby="merken-h"><div class="wrap">
 <h2 id="merken-h">Wij werken met</h2>
@@ -63,7 +63,7 @@ ${o.body}
   /* ---------- Dienstpagina's (data in src/diensten.js) ---------- */
   const dienstPagina = d => {
     const g = groepen.find(x => x.key === d.groep);
-    const ouder = d.key === "zakelijk-verrekenen" ? ["Laadpaal installatie", "/laadpaal/"] : g.overzicht ? [g.label, g.url] : null;
+    const ouder = d.key === "zakelijk-verrekenen" ? ["Laadpaal installeren", "/laadpaal/"] : g.overzicht ? [g.label, g.url] : null;
     const body = `${phead({ crumbs: (ouder ? [ouder] : []).concat([[d.menu]]), h1: d.h1, lead: d.lead, foto: d.foto }, true)}
 <div class="wrap layout"><div class="prose">
 <h2>Wanneer is dit nodig?</h2>
@@ -84,6 +84,9 @@ ${d.prijsKey ? vanaf(d.prijsKey) : ""}<p>U ontvangt vooraf een vrijblijvende off
 <h2>Veiligheid en normen</h2>
 <p>${d.veilig}</p>
 ${normen}
+
+<h2>Waar wij werken</h2>
+<p>Voor particulieren werken wij in ${cfg.steden.slice(0, -1).map(esc).join(", ")} en ${esc(cfg.steden[cfg.steden.length - 1])}, en in de plaatsen daaromheen. Voor bedrijven werken wij landelijk, op projectbasis.</p>
 
 <h2>Veelgestelde vragen</h2>
 ${faq(d.vragen)}
@@ -112,7 +115,7 @@ ${d.groep === "meterkast" ? merkenBlok + "\n" : ""}${related(d.verwant)}`;
 <p>Elektra leg je het liefst aan op het moment dat wanden en vloeren toch open zijn. Achteraf frezen, boren en opnieuw stucen kost meer tijd en geld. Daarom denken wij vooraf mee: waar komen stopcontacten en schakelaars, welke apparaten krijgen een eigen groep en is er in de meterkast ruimte voor wat u later nog wilt, zoals een laadpaal of thuisbatterij.</p>
 
 <h2>Hoe het werk verloopt</h2>
-<ol class="steps v"><li><b>Aanvraag</b><span>U beschrijft wat u wilt en stuurt een tekening, schets of foto's mee.</span></li><li><b>Offerte</b><span>U ontvangt een vrijblijvende offerte met de werkzaamheden, de materialen en een vaste prijs.</span></li><li><b>Aanleg</b><span>Wij leggen de elektra aan op de afgesproken momenten, afgestemd met uw aannemer.</span></li><li><b>Oplevering</b><span>Wij meten de installatie door en lopen het resultaat met u door.</span></li></ol>
+<ol class="steps v"><li><b>Aanvraag</b><span>U beschrijft wat u wilt in het formulier. Een tekening, schets of foto's kunt u ons mailen.</span></li><li><b>Offerte</b><span>U ontvangt een vrijblijvende offerte met de werkzaamheden, de materialen en een vaste prijs.</span></li><li><b>Aanleg</b><span>Wij leggen de elektra aan op de afgesproken momenten, afgestemd met uw aannemer.</span></li><li><b>Oplevering</b><span>Wij meten de installatie door en lopen het resultaat met u door.</span></li></ol>
 
 <h2>Veiligheid en normen</h2>
 ${normen}` });
@@ -136,7 +139,7 @@ ${callout("<strong>Worden onderdelen warm, zijn ze verkleurd of ruikt u een bran
 <p>De netbeheerder is eigenaar van de aansluitkabel, de hoofdzekering en de meter. Een zwaardere aansluiting of 3-fase vraagt u aan via mijnaansluiting.nl. Alles achter de meter is ons werk: hoofdschakelaar, aardlekschakelaars, groepen en bedrading.</p>
 
 <h2>Uw meterkast laten beoordelen</h2>
-<p>Met een foto is veel al op afstand te beoordelen. Stuur bij uw aanvraag een foto van de kast met de deur open, wat u wilt aansluiten en uw postcode.</p>
+<p>Met een foto is veel al op afstand te beoordelen. Mail een foto van de kast met de deur open naar <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>. Zet erbij wat u wilt aansluiten en wat uw postcode is.</p>
 ${normen}` });
 
   /* ---------- Homepage ---------- */
@@ -145,7 +148,7 @@ ${normen}` });
     .concat(cfg.reactietijd ? [["clock", "Reactie " + esc(cfg.reactietijd), "Op elke aanvraag"]] : []);
 
   const homeFaq = [
-    ["Is mijn meterkast geschikt voor een laadpaal, inductiekookplaat of thuisbatterij?", `Dat hangt af van uw aansluiting (1-fase of 3-fase), de waarde van uw hoofdzekering en de vrije ruimte in uw groepenkast. Apparaten met een hoog vermogen krijgen elk een eigen groep. Stuurt u een foto van uw meterkast mee, dan ontvangt u een eerste inschatting. Meer op de pagina <a href="/meterkast/">meterkast</a>.`],
+    ["Is mijn meterkast geschikt voor een laadpaal, inductiekookplaat of thuisbatterij?", `Dat hangt af van uw aansluiting (1-fase of 3-fase), de waarde van uw hoofdzekering en de vrije ruimte in uw groepenkast. Apparaten met een hoog vermogen krijgen elk een eigen groep. Mail een foto van uw meterkast naar <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>, dan krijgt u een eerste inschatting. Meer op de pagina <a href="/meterkast/">meterkast</a>.`],
     ["Wat kost een elektricien?", `Dat verschilt per opdracht. De prijs bestaat uit materiaal, arbeid en eventuele reiskosten. Het aantal groepen of aansluitpunten, de lengte van de leidingen en aanpassingen aan uw meterkast bepalen het grootste deel. U ontvangt vooraf een vrijblijvende offerte met een vaste prijs.`],
     ["Geeft u garantie?", `Ja. Op het uitgevoerde werk geeft ${naam} ${esc(cfg.garantieArbeid)} garantie na oplevering: gebreken die door de uitvoering komen, lossen wij kosteloos op. Op materiaal zoals groepenkasten, automaten, laadpalen en thuisbatterijen geldt de garantie van de fabrikant; wij regelen die voor u als er iets mis is. De volledige voorwaarden staan in onze <a href="/algemene-voorwaarden/">algemene voorwaarden</a>.`],
     ["Wat gebeurt er als er meerwerk nodig is?", `Komt er tijdens het werk iets onverwachts naar voren, dan bespreken wij dat eerst met u. Meerwerk voeren wij alleen uit na uw akkoord.`],
@@ -206,7 +209,7 @@ ${kern.map(t => `<li>${(t[3] && normLogo(t[3], 40)) || `<span class="ic">${ico(t
 <section id="diensten"><div class="wrap">
 <div class="shead"><span class="kicker">Diensten</span><h2>Onze diensten in Utrecht en omgeving</h2>
 <p class="sub">Bij elke dienst leest u wat wij doen, hoe het werk verloopt en waar de prijs van afhangt.</p></div>
-<a class="uitgelicht" href="${tb.url}"><span class="ic">${ico("batterij")}</span><span><span class="kicker">Uitgelicht</span><b>${tb.service}</b><span>${tb.kaart} Eerst rekenen wij door of een batterij bij uw verbruik past. Vanaf 1 januari 2027 kunt u niet meer salderen. Benieuwd wat dat voor u betekent?</span></span><span class="more">Bekijk de thuisbatterij-installatie${ico("arrow")}</span></a>
+<a class="uitgelicht" href="${tb.url}"><span class="ic">${ico("batterij")}</span><span><span class="kicker">Uitgelicht</span><b>Thuisbatterij laten installeren</b><span>${tb.kaart} Eerst rekenen wij door of een batterij bij uw verbruik past. Vanaf 1 januari 2027 kunt u niet meer salderen. Benieuwd wat dat voor u betekent?</span></span><span class="more">Meer over de thuisbatterij${ico("arrow")}</span></a>
 <div class="grid three">
 ${groepen.map(groepBlok).join("\n")}
 </div>
@@ -245,21 +248,27 @@ ${faq(homeFaq)}
 </div></section>
 `;
 
-  /* ---------- Keurmerk ---------- */
-  const keurmerk = tekst({ crumb: "Keurmerk", h1: "Keurmerk en normen: NEN 3140 en NEN 1010",
-    lead: `Een elektrische installatie moet veilig zijn, nu en over twintig jaar. Op deze pagina leest u welke normen ${naam} volgt, wat ze betekenen en wat u daarvan terugziet bij de oplevering.`,
-    body: `<h2 class="metlogo">${normLogo("NEN 3140", 64)}<span>NEN 3140: veilig werken aan elektrische installaties</span></h2>
-<p>NEN 3140 is de norm voor de bedrijfsvoering van elektrische installaties: hoe je veilig aan een installatie werkt, hoe je hem beheert en wie welk werk mag doen. De norm onderscheidt onder meer de Vakbekwaam Persoon (VP): iemand met de opleiding, kennis en ervaring om zelfstandig en veilig aan elektrische installaties te werken.</p>
-<p><strong>Wat dit voor u betekent:</strong> aan uw installatie werkt iemand die weet hoe dat veilig moet, voor u en voor uw woning of bedrijfspand.</p>
-<ul class="checks"><li>De werkzaamheden worden uitgevoerd door een gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon.</li><li>Wij werken spanningsloos waar dat kan, en beveiligen tegen onbedoeld herinschakelen.</li></ul>
+  /* ---------- Normen (url blijft /keurmerk/) ---------- */
+  const keurmerk = tekst({ crumb: "Normen", h1: "NEN 3140 en NEN 1010: zo werken wij veilig",
+    lead: `Twee normen bepalen hoe wij werken. NEN 3140 gaat over veilig werken aan elektra. NEN 1010 gaat over een veilige installatie.`,
+    body: `<h2 class="metlogo">${normLogo("NEN 3140", 64)}<span>NEN 3140: veilig werken aan elektra</span></h2>
+<p>NEN 3140 beschrijft hoe je veilig aan een elektrische installatie werkt en wie dat mag doen. Een Vakbekwaam Persoon heeft de opleiding, kennis en ervaring om dit werk zelfstandig en veilig te doen.</p>
+<ul class="checks"><li>Uw installatie wordt aangelegd door een gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon.</li><li>Waar dat kan, schakelen wij de stroom eerst uit. Wij zorgen dat niemand die per ongeluk weer inschakelt.</li></ul>
 
-<h2 class="metlogo">${normLogo("NEN 1010", 64)}<span>NEN 1010: eisen aan de aanleg van een installatie</span></h2>
-<p>NEN 1010 bevat de veiligheidseisen voor het ontwerpen en aanleggen van laagspanningsinstallaties: de elektra in woningen, bedrijfspanden en utiliteitsgebouwen. De norm beschrijft onder meer hoe groepen worden beveiligd, welke aardlekbeveiliging nodig is, hoe kabels worden gedimensioneerd en welke eisen gelden in badkamers en buiten.</p>
-<p><strong>Wat dit voor u betekent:</strong> uw installatie voldoet aan de geldende veiligheidseisen, en dat is bij de oplevering gemeten.</p>
-<ul class="checks"><li>Elke installatie wordt aangelegd volgens NEN 1010 en doorgemeten opgeleverd, van groepenkast tot laatste stopcontact.</li><li>Kabeldikte en beveiliging kiezen wij op elkaar afgestemd.</li></ul>
+<h2 class="metlogo">${normLogo("NEN 1010", 64)}<span>NEN 1010: een veilige installatie</span></h2>
+<p>NEN 1010 bevat de veiligheidseisen voor elektra in woningen en bedrijfspanden. De norm regelt bijvoorbeeld de beveiliging van groepen, de dikte van kabels en de eisen voor badkamers en buiten.</p>
+<ul class="checks"><li>Wij leggen elke installatie aan volgens NEN 1010.</li><li>Voor de oplevering meten wij alles door, van groepenkast tot stopcontact.</li></ul>
 
 <h2>Wat u terugziet bij de oplevering</h2>
-<ul class="checks"><li>De installatie is doorgemeten en elke aardlekschakelaar is getest.</li><li>Een bijgewerkt groepenoverzicht in de meterkast.</li><li>Uitleg over het gebruik van wat er is aangelegd.</li></ul>
+<ul class="checks"><li>De installatie is doorgemeten en elke aardlekschakelaar is getest.</li><li>Een bijgewerkt groepenoverzicht in de meterkast.</li><li>Uitleg over het gebruik van wat er is aangelegd.</li><li>${esc(cfg.garantieArbeid)} garantie op het installatiewerk.</li></ul>
+<p>Lees ook <a href="/over/">wie wij zijn en hoe wij werken</a>.</p>
+
+<h2>Veelgestelde vragen</h2>
+${faq([
+      ["Is NEN 3140 verplicht?", "De norm zelf staat niet in de wet. Werkgevers moeten volgens het Arbobesluit wel zorgen dat er veilig aan elektra wordt gewerkt. NEN 3140 laat zien hoe dat moet en wordt daarom in de praktijk als maatstaf gebruikt."],
+      ["Is NEN 1010 verplicht?", "De landelijke bouwregels (Bbl) stellen veiligheidseisen aan elektra in gebouwen en verwijzen daarbij naar NEN-normen. Voor een laadpaal staat er dat hij aan NEN 1010 moet voldoen."],
+      ["Wat is het verschil tussen NEN 3140 en NEN 1010?", "NEN 1010 gaat over de installatie: hoe die veilig wordt aangelegd. NEN 3140 gaat over de mensen die eraan werken: hoe zij dat veilig doen."]
+    ])}
 
 ${cfg.erkendLeerbedrijf ? `
 <h2>Erkend leerbedrijf (SBB)</h2>
@@ -267,7 +276,7 @@ ${cfg.erkendLeerbedrijf ? `
 <div class="cta"><a class="btn" href="/contact/">Offerte aanvragen</a><a class="btn line" href="/contact/#terugbellen">Bel mij terug</a></div>` });
 
   /* ---------- Contact ---------- */
-  const contact = `${phead({ crumb: "Contact", h1: "Contact: afspraak maken of teruggebeld worden", lead: `Maak een afspraak of vraag een offerte aan via het formulier. Liever eerst even overleggen? Laat uw telefoonnummer achter, dan bellen wij u terug.` }, false)}
+  const contact = `${phead({ crumb: "Contact", h1: "Contact: offerte aanvragen of teruggebeld worden", lead: `Vraag een vrijblijvende offerte aan via het formulier. Liever eerst even overleggen? Laat uw telefoonnummer achter, dan bellen wij u terug.` }, false)}
 <div class="wrap solo"><div class="grid two">
 <form id="tb" class="card" novalidate>
 <h2 id="terugbellen">Bel mij terug</h2>
@@ -320,7 +329,7 @@ ${cfg.erkendLeerbedrijf ? `
 <ol class="steps v">
 <li><b>Intake</b><span>U deelt de opdracht, de locatie, tekeningen en de gewenste periode. Wij stemmen af wat er moet gebeuren en wie het materiaal levert.</span></li>
 <li><b>Planning</b><span>U ontvangt een voorstel met inzet, planning en tarief. Meerwerk en afwijkingen melden wij altijd vooraf.</span></li>
-<li><b>Uitvoering</b><span>Zelfstandige uitvoering volgens afspraak en volgens NEN 1010, met één vast aanspreekpunt.</span></li>
+<li><b>Uitvoering</b><span>Zelfstandige uitvoering volgens afspraak en volgens NEN 1010. U heeft persoonlijk contact over de voortgang.</span></li>
 <li><b>Oplevering</b><span>De installatie wordt doorgemeten en getest. U ontvangt het meetrapport en de afgesproken opleverdocumentatie.</span></li>
 </ol>
 
@@ -341,11 +350,11 @@ ${cfg.erkendLeerbedrijf ? `
   const over = tekst({ crumb: "Over ons", h1: `Over ${naam}`,
     lead: `${naam} verzorgt elektrotechnische installaties voor particulieren en levert capaciteit in onderaanneming. Hieronder leest u hoe wij werken, wat u bij de oplevering mag verwachten en welke kwalificaties wij hebben.`,
     body: `<h2>Wat wij doen</h2>
-<p>Elektra aanleggen, meterkasten en verdeelinrichtingen, laadpalen en complete thuisbatterij-installaties. Onze specialisatie ligt bij installaties die meer van de aansluiting vragen: laadinfrastructuur, energieopslag en de uitbreiding van verdeelinrichtingen.</p>
+<p>Elektra aanleggen, meterkasten en verdeelinrichtingen, laadpalen en thuisbatterijen. Onze specialisatie ligt bij installaties die meer van de aansluiting vragen: laadinfrastructuur, energieopslag en de uitbreiding van verdeelinrichtingen.</p>
 <p>Voor particulieren verzorgen wij de installatie van advies tot oplevering. Voor installatiebedrijven en leveranciers leveren wij capaciteit in onderaanneming. Meer daarover op de pagina <a href="/zakelijk/">Zakelijk</a>.</p>
 
 <h2>Hoe wij werken</h2>
-<ul class="checks"><li>Vooraf een offerte met een vaste scope en een vaste prijs.</li><li>Meerwerk alleen na overleg en uw akkoord.</li><li>Eén vast aanspreekpunt van aanvraag tot oplevering.</li><li>Werkzaamheden volgens NEN 1010.</li><li>Elke installatie wordt bij de oplevering doorgemeten en getest, met uitleg over het gebruik.</li></ul>
+<ul class="checks"><li>Vooraf een offerte met een vaste scope en een vaste prijs.</li><li>Meerwerk alleen na overleg en uw akkoord.</li><li>Persoonlijk contact van aanvraag tot oplevering.</li><li>${esc(cfg.garantieArbeid)} garantie op het installatiewerk.</li><li>Werkzaamheden volgens NEN 1010.</li><li>Elke installatie wordt bij de oplevering doorgemeten en getest, met uitleg over het gebruik.</li></ul>
 
 <h2>Kwalificaties</h2>
 <ul class="checks"><li>Gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon.</li><li>Werkt volgens NEN 1010.</li>${cfg.erkendLeerbedrijf ? `<li>Erkend leerbedrijf (SBB). Wij leiden studenten elektrotechniek op in de praktijk. <a href="/stage/">Meer over stage lopen</a>.</li>` : ""}</ul>
@@ -434,8 +443,8 @@ ${kb.clusters.map(([key, titel]) => { const lijst = kb.artikelen.filter(a => a.c
 <ul class="checks"><li>Aanvragen zonder opdracht, inclusief meegestuurde foto's: ${esc(cfg.bewaartermijn)} na ons laatste contact.</li><li>Gegevens en foto's van uitgevoerde opdrachten: zolang dat nodig is voor garantie en nazorg.</li><li>Facturen en administratie: 7 jaar, volgens de fiscale bewaarplicht.</li></ul>
 <h2>Met wie delen wij uw gegevens?</h2>
 <p>Wij verkopen uw gegevens niet. Wij maken gebruik van deze dienstverleners:</p>
-<ul class="checks">${/hotmail|outlook|live\./i.test(cfg.email) ? "<li><strong>Microsoft (Outlook):</strong> onze e-mail. Aanvragen en foto's die u mailt, staan in deze mailbox.</li>" : "<li><strong>Onze e-mailprovider:</strong> aanvragen en foto's die u mailt, staan in onze mailbox.</li>"}<li><strong>GitHub (GitHub Pages):</strong> de hosting van deze website. GitHub legt bij elk bezoek technische gegevens vast, zoals uw IP-adres, voor de beveiliging.</li>${cfg.formulierEndpoint && cfg.formulierdienst ? `<li><strong>${esc(cfg.formulierdienst)}:</strong> verstuurt de inhoud van onze formulieren naar onze mailbox en bewaart een kopie in ons account.</li>` : ""}<li><strong>Onze boekhouder:</strong> voor de administratie.</li></ul>
-<p>${/hotmail|outlook|live\./i.test(cfg.email) ? "GitHub en Microsoft zijn Amerikaanse bedrijven" : cfg.formulierEndpoint && cfg.formulierdienst ? `GitHub en ${esc(cfg.formulierdienst)} zijn Amerikaanse bedrijven` : "GitHub is een Amerikaans bedrijf"}; uw gegevens kunnen daardoor buiten de Europese Unie worden verwerkt. Verder delen wij gegevens alleen als de wet dat vereist.</p>
+<ul class="checks">${cfg.emailprovider === "Microsoft" ? "<li><strong>Microsoft 365:</strong> onze e-mail. Aanvragen en foto's die u mailt, staan in deze mailbox.</li>" : "<li><strong>Onze e-mailprovider:</strong> aanvragen en foto's die u mailt, staan in onze mailbox.</li>"}<li><strong>GitHub (GitHub Pages):</strong> de hosting van deze website. GitHub legt bij elk bezoek technische gegevens vast, zoals uw IP-adres, voor de beveiliging.</li>${cfg.formulierEndpoint && cfg.formulierdienst ? `<li><strong>${esc(cfg.formulierdienst)}:</strong> verstuurt de inhoud van onze formulieren naar onze mailbox en bewaart een kopie in ons account.</li>` : ""}<li><strong>Onze boekhouder:</strong> voor de administratie.</li></ul>
+<p>${cfg.emailprovider === "Microsoft" ? `GitHub, Microsoft${cfg.formulierEndpoint && cfg.formulierdienst ? " en " + esc(cfg.formulierdienst) : ""} zijn Amerikaanse bedrijven` : cfg.formulierEndpoint && cfg.formulierdienst ? `GitHub en ${esc(cfg.formulierdienst)} zijn Amerikaanse bedrijven` : "GitHub is een Amerikaans bedrijf"}; uw gegevens kunnen daardoor buiten de Europese Unie worden verwerkt. Verder delen wij gegevens alleen als de wet dat vereist.</p>
 <h2>Cookies</h2>
 <p>Deze website plaatst geen cookies en gebruikt geen tracking of statistieken.</p>
 <h2>Uw rechten</h2>
@@ -468,12 +477,12 @@ ${groepRelated}`;
       title: `Meterkast en groepenkast Utrecht e.o. | ${H}`,
       desc: `Meterkast of groepenkast vervangen, uitbreiden of voorbereiden op 3-fase in Utrecht, Amersfoort of Amsterdam. Volgens NEN 1010, prijs vooraf.` }
   ].concat(DL.map(dienstPagina)).concat([
-    { path: "keurmerk/", crumb: "Keurmerk", body: keurmerk,
-      title: `Keurmerk en normen: NEN 3140 en NEN 1010 | ${H}`,
+    { path: "keurmerk/", crumb: "Normen", body: keurmerk,
+      title: `NEN 3140 en NEN 1010: onze normen | ${H}`,
       desc: `Elke installatie volgens NEN 1010, uitgevoerd door een gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon. Wat dat voor u betekent.` },
     { path: "contact/", form: true, crumb: "Contact", body: contact,
-      title: `Contact: afspraak of terugbelverzoek | ${H}`,
-      desc: `Maak een afspraak, vraag een offerte aan of laat u terugbellen door ${H}. Particulier in Utrecht, Amersfoort en Amsterdam, zakelijk landelijk.` },
+      title: `Contact: offerte of terugbelverzoek | ${H}`,
+      desc: `Vraag een vrijblijvende offerte aan of laat u terugbellen door ${H}. Particulier in Utrecht, Amersfoort en Amsterdam, zakelijk landelijk.` },
     { path: "zakelijk/", form: true, zakelijk: true, dienst: "Zakelijke inhuur", type: "bedrijf", service: "Elektromonteur inhuren als onderaannemer", crumb: "Zakelijk", body: zakelijk,
       title: `Elektromonteur inhuren en utiliteitsbouw | ${H}`,
       desc: `Elektromonteur inhuren of elektra in de utiliteitsbouw? Onderaanneming voor installatiebedrijven en leveranciers, per klus of project, landelijk.` },
