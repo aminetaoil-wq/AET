@@ -85,6 +85,9 @@ ${d.prijsKey ? vanaf(d.prijsKey) : ""}<p>U ontvangt vooraf een vrijblijvende off
 <p>${d.veilig}</p>
 ${normen}
 
+<h2>Waar wij werken</h2>
+<p>Voor particulieren werken wij in ${cfg.steden.slice(0, -1).map(esc).join(", ")} en ${esc(cfg.steden[cfg.steden.length - 1])}, en in de plaatsen daaromheen. Voor bedrijven werken wij landelijk, op projectbasis.</p>
+
 <h2>Veelgestelde vragen</h2>
 ${faq(d.vragen)}
 ${meerLezen(d.lezen)}
@@ -258,6 +261,14 @@ ${faq(homeFaq)}
 
 <h2>Wat u terugziet bij de oplevering</h2>
 <ul class="checks"><li>De installatie is doorgemeten en elke aardlekschakelaar is getest.</li><li>Een bijgewerkt groepenoverzicht in de meterkast.</li><li>Uitleg over het gebruik van wat er is aangelegd.</li><li>${esc(cfg.garantieArbeid)} garantie op het installatiewerk.</li></ul>
+<p>Lees ook <a href="/over/">wie wij zijn en hoe wij werken</a>.</p>
+
+<h2>Veelgestelde vragen</h2>
+${faq([
+      ["Is NEN 3140 verplicht?", "De norm zelf staat niet in de wet. Werkgevers moeten volgens het Arbobesluit wel zorgen dat er veilig aan elektra wordt gewerkt. NEN 3140 laat zien hoe dat moet en wordt daarom in de praktijk als maatstaf gebruikt."],
+      ["Is NEN 1010 verplicht?", "De landelijke bouwregels (Bbl) stellen veiligheidseisen aan elektra in gebouwen en verwijzen daarbij naar NEN-normen. Voor een laadpaal staat er dat hij aan NEN 1010 moet voldoen."],
+      ["Wat is het verschil tussen NEN 3140 en NEN 1010?", "NEN 1010 gaat over de installatie: hoe die veilig wordt aangelegd. NEN 3140 gaat over de mensen die eraan werken: hoe zij dat veilig doen."]
+    ])}
 
 ${cfg.erkendLeerbedrijf ? `
 <h2>Erkend leerbedrijf (SBB)</h2>

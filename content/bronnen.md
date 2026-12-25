@@ -19,3 +19,9 @@ Elk getal en elke regel in de artikelen staat hier met een bron. Geraadpleegd op
 | Laadvermogens 3,7 / 7,4 / 11 kW | K2, K5 | Volgt uit 230 V × 16 A, 230 V × 32 A en 3 × 230 V × 16 A |
 
 Geen bron, daarom zonder getal in de tekst: kosten en doorlooptijd van verzwaren, duur van het plaatsen van een kookgroep.
+
+## NEN 3140 en NEN 1010: verplicht? (gebruikt op /keurmerk/ en /en/standards/, geraadpleegd 25-12-2026)
+- NEN 3140 is niet wettelijk voorgeschreven, wel gebruikt als toetsingsinstrument: KIVI, "Nieuw in NEN 3140", https://www.kivi.nl/uploads/media/5c14e93d53de9/Nieuw in NEN 3140 - KIVI.pdf
+- Invulling van Arbobesluit art. 3.4 en 3.5: V-Kam, e-book NEN 3140-implementatie, https://www.v-kam.nl/wp-content/uploads/2022/12/Gratis-e-book-NEN-3140-implementatie.pdf
+- Elektra en NEN-normen in het Bbl: IPLO, https://iplo.nl/regelgeving/regels-voor-activiteiten/technische-bouwactiviteit/nieuwbouw/rijksregels/installaties-gas-elektra/
+- Laadpunten moeten voldoen aan NEN 1010 (Bbl art. 5.21d jo. 4.199 lid 1): IPLO, https://iplo.nl/regelgeving/regels-voor-activiteiten/technische-bouwactiviteit/verbouw/oplaadpunten/

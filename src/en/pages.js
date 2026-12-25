@@ -85,6 +85,9 @@ ${d.prijsKey ? vanaf(d.prijsKey) : ""}<p>You'll receive a no-obligation quote wi
 <p>${d.veilig}</p>
 ${normen}
 
+<h2>Where we work</h2>
+<p>For private clients, we work in ${cfg.steden.slice(0, -1).map(esc).join(", ")} and ${esc(cfg.steden[cfg.steden.length - 1])}, and in the towns around them. For businesses, we work nationwide on a project basis.</p>
+
 <h2>Frequently asked questions</h2>
 ${faq(d.vragen)}
 ${meerLezen(d.lezen)}
@@ -257,6 +260,14 @@ ${faq(homeFaq)}
 
 <h2>What you can expect on completion</h2>
 <ul class="checks"><li>The installation has been tested and every RCD has been checked.</li><li>An up-to-date circuit chart in your meter cupboard.</li><li>A clear explanation of how to use everything that has been installed.</li><li>${parseInt(cfg.garantieArbeid, 10)}-month guarantee on our installation work.</li></ul>
+<p>Read more <a href="/en/about/">about us and how we work</a>.</p>
+
+<h2>Frequently asked questions</h2>
+${faq([
+      ["Is NEN 3140 mandatory?", "The standard itself is not part of the law. However, Dutch working conditions rules (Arbobesluit) require employers to make sure electrical work is done safely. NEN 3140 shows how to do that, which is why it is used as the benchmark in practice."],
+      ["Is NEN 1010 mandatory?", "The national building rules (Bbl) set safety requirements for electrical installations in buildings and refer to NEN standards. For EV chargers, they state that the charger must comply with NEN 1010."],
+      ["What is the difference between NEN 3140 and NEN 1010?", "NEN 1010 is about the installation: how to build it safely. NEN 3140 is about the people working on it: how they do so safely."]
+    ])}
 
 ${cfg.erkendLeerbedrijf ? `
 <h2>SBB-accredited training company</h2>

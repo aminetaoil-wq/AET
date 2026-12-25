@@ -82,7 +82,7 @@ module.exports = function (c) {
     { slug: "1-fase-of-3-fase", cluster: "meterkast", datum,
       kort_titel: "1-fase of 3-fase?",
       h1: "1-fase of 3-fase: wat heb ik, en wanneer moet ik verzwaren?",
-      title: "1-fase of 3-fase: wat heb ik en wanneer verzwaren?",
+      title: "3-fase meterkast herkennen: heeft u 1-fase of 3-fase?",
       desc: "Zo ziet u of u een 1-fase of 3-fase aansluiting heeft, welke apparaten 3-fase vragen en hoe verzwaren bij de netbeheerder verloopt.",
       lead: "U ziet het aan drie dingen: het opschrift op uw meter, de breedte van de hoofdschakelaar en de aansluitwaarde die uw netbeheerder van u heeft. Verzwaren naar 3-fase is pas nodig als wat u wilt aansluiten niet meer op 1-fase past. Dat is minder vaak het geval dan veel mensen denken.",
       kort: ["Het opschrift op de meter en de hoofdschakelaar laten zien wat u heeft.", "Veel past op 1-fase. Laden op 11 kW en grote batterijen vragen 3-fase.", "De aansluiting verzwaart de netbeheerder, de groepenkast past een installateur aan."],
@@ -90,9 +90,9 @@ module.exports = function (c) {
       zin: "Twijfelt u wat u heeft? Op een foto van uw meterkast is het meestal direct te zien.",
       verwant: ["meterkast-geschikt-laadpaal-thuisbatterij", "inductie-koken-aparte-groep"],
       secties: [
-        ["herkennen", "Hoe ziet u wat u heeft?", `<ul class="checks"><li><strong>Het opschrift op de meter.</strong> Staat er 3x230/400 V, dan is het een 3-fasemeter. Staat er alleen 230 V, dan heeft u 1-fase. Let op: soms hangt er een 3-fasemeter aan een 1-fase aansluiting. De meter alleen geeft dus geen zekerheid.</li><li><strong>De hoofdschakelaar.</strong> Bij 1-fase is hij smal, met twee aansluitingen. Bij 3-fase is hij ongeveer twee keer zo breed.</li><li><strong>De aansluitwaarde.</strong> Uw netbeheerder weet precies wat u heeft, bijvoorbeeld 1x35 A of 3x25 A. Het eerste getal is het aantal fasen, het tweede de sterkte van de hoofdzekering in ampère.</li></ul>
+        ["herkennen", "Hoe herkent u een 3-fase meterkast?", `<ul class="checks"><li><strong>Het opschrift op de meter.</strong> Staat er 3x230/400 V, dan is het een 3-fasemeter. Staat er alleen 230 V, dan heeft u 1-fase. Let op: soms hangt er een 3-fasemeter aan een 1-fase aansluiting. De meter alleen geeft dus geen zekerheid.</li><li><strong>De hoofdschakelaar.</strong> Bij 1-fase is hij smal, met twee aansluitingen. Bij 3-fase is hij ongeveer twee keer zo breed.</li><li><strong>De aansluitwaarde.</strong> Uw netbeheerder weet precies wat u heeft, bijvoorbeeld 1x35 A of 3x25 A. Het eerste getal is het aantal fasen, het tweede de sterkte van de hoofdzekering in ampère.</li></ul>
 <p>Twijfelt u? Maak een foto van de meter en de kast. Een installateur ziet het vrijwel altijd direct.</p>`],
-        ["verschil", "Wat is het verschil?", `<p>Bij 1-fase komt de stroom over één draad uw woning binnen, bij 3-fase over drie. Met drie fasen kan uw woning in totaal meer vermogen tegelijk afnemen. Een gangbare 1-fase aansluiting van 1x35 A levert ongeveer 8 kilowatt. Een 3-fase aansluiting van 3x25 A levert ongeveer 17 kilowatt.</p>
+        ["verschil", "Wat is het verschil tussen 1-fase en 3-fase?", `<p>Bij 1-fase komt de stroom over één draad uw woning binnen, bij 3-fase over drie. Met drie fasen kan uw woning in totaal meer vermogen tegelijk afnemen. Een gangbare 1-fase aansluiting van 1x35 A levert ongeveer 8 kilowatt. Een 3-fase aansluiting van 3x25 A levert ongeveer 17 kilowatt.</p>
 <p>Ter vergelijking: een waterkoker vraagt ongeveer 2 kilowatt, een oven 3 en een laadpaal op volle snelheid 11.</p>`],
         ["apparaten", "Wat wilt u aansluiten?", `<div class="tablewrap"><table><thead><tr><th>Apparaat</th><th>Redt 1-fase dit meestal?</th></tr></thead><tbody>
 <tr><td>Inductiekookplaat</td><td>Ja, op een eigen kookgroep</td></tr>
