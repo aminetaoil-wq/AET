@@ -24,7 +24,7 @@ Het actuele verbeterplan met de besluiten van de eigenaar staat in `VERBETERPLAN
 - `partner`: naam van het merk en `tonen: true` zodra de leverancier akkoord is.
 - Projectfoto's en reviews: zie `content/LEES-MIJ.md`.
 - `eigenaar`, `portret`, `vestigingsplaats`, `btw`, `reactietijd`, `garantieArbeid`.
-- `formulierEndpoint` (bijv. Formspree) en `formulierdienst` (naam, voor de privacyverklaring). Zolang dit leeg is, opent het formulier het e-mailprogramma.
+- `formulierEndpoint` (bijv. Formspree) en `formulierdienst` (naam, voor de privacyverklaring). Zolang dit leeg is, opent het formulier het e-mailprogramma. Zet `formulierUpload` alleen op `true` als het Formspree-abonnement bestanden ondersteunt; dan verschijnt het uploadveld.
 - Volledige algemene voorwaarden aanleveren; nu staat er een samenvatting.
 - Vestigingsadres en btw-id zijn wettelijk verplicht op een bedrijfswebsite (art. 3:15d BW).
 

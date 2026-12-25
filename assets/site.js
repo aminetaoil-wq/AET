@@ -10,6 +10,8 @@ d.addEventListener("visibilitychange",go);go()})();
 // Contactgegevens en formulieradres komen uit site.config.json (via tools/build.js), niet uit dit bestand.
 var B=document.body,ENDPOINT=B.getAttribute("data-endpoint")||"",EMAIL=B.getAttribute("data-email")||"";
 var $=function(i){return document.getElementById(i)};
+// Foutmelding met klikbaar mailadres; de ingevulde velden blijven staan.
+function mislukt(el){el.textContent=M.fail;var a=document.createElement("a");a.href="mailto:"+EMAIL;a.textContent=EMAIL;el.appendChild(a);el.appendChild(document.createTextNode("."))}
 // Teksten in de taal van de pagina (<html lang>); de inhoud van aanvragen komt in die taal binnen.
 var EN=(document.documentElement.lang||"nl").slice(0,2)==="en",BEDANKT=B.getAttribute("data-bedankt")||"/bedankt/";
 var M=EN?{naam:"Please enter your name.",telnr:"Please enter a valid phone number.",kies:"Please select a service.",bedr:"Please enter your company name.",contact:"Please enter your email address or phone number.",mailfout:"This email address doesn't look right.",max3:"You can attach up to 3 files.",max10:"Each file can be up to 10 MB.",bezig:"Sending…",fail:"Sorry, your message could not be sent. Please try again or email us at ",mailto:"Your email app is opening. Press send there to submit your enquiry.",mailtoTb:"Your email app is opening. Press send there to submit your callback request.",
@@ -37,7 +39,7 @@ var tb=$("tb");if(tb)tb.addEventListener("submit",function(e){e.preventDefault()
  if(!ok){first.focus();return}
  var o={_subject:M.tbSubj};o[M.tbNaam.toLowerCase()]=nm;o[M.tbTel.toLowerCase()]=tl;o[M.tbTijd.toLowerCase()]=v("tbtijd");o[M.tbWaar.toLowerCase()]=v("tbwaar");
  if(ENDPOINT){var b=tb.querySelector("button[type=submit]");b.disabled=true;
-  fetch(ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){if(r.ok)location.href=BEDANKT;else throw 0}).catch(function(){b.disabled=false;$("tbfail").textContent=M.fail+EMAIL+"."});
+  fetch(ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){if(r.ok)location.href=BEDANKT;else throw 0}).catch(function(){b.disabled=false;mislukt($("tbfail"))});
  }else{$("tbok").textContent=M.mailtoTb;
   location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent(M.tbSubj)+"&body="+encodeURIComponent(M.tbNaam+": "+nm+"\n"+M.tbTel+": "+tl+"\n"+M.tbTijd+": "+v("tbtijd")+"\n"+M.tbWaar+": "+v("tbwaar"))}
 });
@@ -79,9 +81,9 @@ f.addEventListener("submit",function(e){
  var msg=v("msg"),subj=st?M.stSubj:ZK?M.zkSubj:M.subj+d;
  if(ENDPOINT){
   var b=f.querySelector("button[type=submit]"),lbl=b.textContent;b.disabled=true;b.textContent=M.bezig;
-  var fail=function(){b.disabled=false;b.textContent=lbl;$("fail").textContent=M.fail+EMAIL+"."};
+  var fail=function(){b.disabled=false;b.textContent=lbl;mislukt($("fail"))};
   var opt={method:"POST",headers:{"Accept":"application/json"}},o={_subject:subj};
-  rows.forEach(function(r){o[r[0].toLowerCase()]=r[1]});o[M.toel.toLowerCase()]=msg;
+  rows.forEach(function(r){o[r[0].toLowerCase()]=r[1]});o[M.toel.toLowerCase()]=msg;if(mail)o._replyto=mail;
   if(fl.length){var fd=new FormData();Object.keys(o).forEach(function(k){fd.append(k,o[k])});for(var j=0;j<fl.length;j++)fd.append("bijlage",fl[j]);opt.body=fd}
   else{opt.headers["Content-Type"]="application/json";opt.body=JSON.stringify(o)}
   fetch(ENDPOINT,opt).then(function(r){if(r.ok)location.href=BEDANKT;else fail()}).catch(fail);

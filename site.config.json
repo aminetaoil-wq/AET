@@ -42,8 +42,9 @@
     "meterkast": ""
   },
   "bewaartermijn": "12 maanden",
-  "formulierEndpoint": "",
-  "formulierdienst": "",
+  "formulierEndpoint": "https://formspree.io/f/mppddnbl",
+  "formulierdienst": "Formspree",
+  "formulierUpload": false,
   "erkendLeerbedrijf": true,
   "googleProfiel": "",
   "profielen": []

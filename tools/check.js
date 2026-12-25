@@ -59,6 +59,11 @@ for(const u of smUrls){const loc=(u.match(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/)|
  const al={};for(const m of u.matchAll(/hreflang="([\w-]+)" href="https:\/\/[^/]+([^"]*)"/g))al[m[1]]=m[2];
  if(!al.nl||!al.en||!al["x-default"]||(al.nl!==loc&&al.en!==loc)||!indexeerbaar.has(al.nl)||!indexeerbaar.has(al.en)){bad++;console.log("  SITEMAP alternates",loc,JSON.stringify(al))}}
 for(const u of indexeerbaar)if(!smLocs.has(u)){bad++;console.log("  NIET IN SITEMAP",u)}
+// Formulieren: endpoint op elke pagina, uploadveld alleen als formulierUpload aan staat.
+const cf=JSON.parse(fs.readFileSync(path.join(root,"site.config.json"),"utf8"));
+for(const p of pages){const h=html[p];if(/http-equiv="refresh"/.test(h))continue;
+ if(cf.formulierEndpoint&&!h.includes(`data-endpoint="${cf.formulierEndpoint}"`)){bad++;console.log("  FORMULIER zonder endpoint",p)}
+ if(!cf.formulierUpload&&/type="file"/.test(h)){bad++;console.log("  UPLOADVELD terwijl formulierUpload uit staat",p)}}
 const lic=JSON.parse(fs.readFileSync(path.join(root,"content/fotos.json"),"utf8")),lg=JSON.parse(fs.readFileSync(path.join(root,"content/logos.json"),"utf8"));
 for(const f of lic)if(!f.bron||!f.licentie||!f.alt){bad++;console.log("  FOTO zonder bron/licentie/alt",f.naam)}
 for(const l of lg)if(!l.bron){bad++;console.log("  LOGO zonder bron",l.naam)}
