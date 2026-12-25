@@ -11,7 +11,7 @@ Versie 1.0 · 18 november 2026 · bouwt voort op RONDE3.md (v1.3), FIX.md (v1.1)
 
 | Onderwerp | Besluit |
 |---|---|
-| Formulierdienst | Formspree, endpoint `https://formspree.io/f/mppddnbl` |
+| Formulierdienst | Formspree, endpoint `https://formspree.io/f/mvkrdada` |
 | Foto-upload in formulier | {{TODO: alleen als het Formspree-abonnement bestanden ondersteunt (gratis plan doet dat niet — controleren in het Formspree-account). Bij nee: upload uit, foto's per e-mail}} |
 | Google Bedrijfsprofiel | Bestaat. Link: {{TODO: deel-link van het profiel, bijv. https://g.page/r/…}} |
 | Algemene voorwaarden | Eigen pagina, alleen bereikbaar via de footer (niet in menu, niet in de hero). Tekst: {{TODO: bestand aanleveren als `content/algemene-voorwaarden.md` of .pdf}} |
