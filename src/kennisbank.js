@@ -26,7 +26,7 @@ module.exports = function (c) {
       lead: "In de meeste woningen kan een laadpaal of thuisbatterij worden aangesloten, maar zelden zonder aanpassing. Beide krijgen een eigen groep in de meterkast, en daar moet ruimte voor zijn. Met de vijf punten hieronder ziet u zelf waar u staat.",
       kort: ["Een laadpaal en een thuisbatterij krijgen elk een eigen groep met eigen beveiliging.", "Vijf punten kunt u zelf nalopen, zonder iets open te maken.", "Met een foto van uw meterkast is veel al op afstand te beoordelen."],
       dienst: D.thuisbatterij, dienst2: D.laadpaal,
-      zin: "Wilt u weten wat er bij u nodig is? Stuur een foto van uw meterkast mee met uw aanvraag.",
+      zin: "Wilt u weten wat er bij u nodig is? Vraag een offerte aan en mail ons een foto van uw meterkast.",
       verwant: ["1-fase-of-3-fase", "wat-zit-er-in-mijn-meterkast"],
       secties: [
         ["fase", "Punt 1: heeft u 1-fase of 3-fase?", `<p>Uw aansluiting bepaalt hoeveel stroom uw woning tegelijk kan afnemen. Bij 1-fase komt de stroom over één draad binnen, bij 3-fase over drie. Hoe u ziet wat u heeft, leest u in <a href="/kennisbank/1-fase-of-3-fase/">1-fase of 3-fase</a>.</p>
@@ -45,7 +45,7 @@ module.exports = function (c) {
 <p>Een korte, rechte route is weinig werk. Een lange route met graafwerk bepaalt een groot deel van de klus.</p>`],
         ["loadbalancing", "Load balancing voorkomt vaak een verzwaring", `<p>Laadt uw auto terwijl ook de oven en de wasdroger aanstaan, dan vraagt uw woning meer stroom dan de aansluiting aankan. Load balancing lost dat op: een meter in de kast houdt het totale verbruik bij en de laadpaal laadt tijdelijk langzamer. Daardoor is een zwaardere aansluiting vaak niet nodig.</p>`],
         ["controle", "Wat een installateur ter plaatse nog controleert", `<ul class="checks"><li>De waarde van de hoofdzekering.</li><li>De aarding en de staat van de bestaande bedrading.</li><li>Bij een batterij: het merk en type van uw omvormer en de plek waar de batterij komt.</li></ul>`],
-        ["meesturen", "Wat u kunt meesturen voor een eerste inschatting", `<ul class="checks"><li>Een foto van uw meterkast, met de deur open.</li><li>Een foto van het opschrift op uw meter.</li><li>De afstand tot de laadplek of de plek van de batterij.</li><li>Het merk en type van uw auto, laadpaal of batterij, als u dat al weet.</li></ul>
+        ["meesturen", "Wat u ons kunt mailen voor een eerste inschatting", `<ul class="checks"><li>Een foto van uw meterkast, met de deur open.</li><li>Een foto van het opschrift op uw meter.</li><li>De afstand tot de laadplek of de plek van de batterij.</li><li>Het merk en type van uw auto, laadpaal of batterij, als u dat al weet.</li></ul>
 <p>Een thuisbatterij meldt u na de installatie aan op energieleveren.nl, net als zonnepanelen. Dat is verplicht en gratis.</p>`]
       ],
       bellen: ["Uw kast heeft nog stoppen of er is geen aardlekschakelaar.", "De kast is vol en u wilt iets laten aansluiten.", "U twijfelt of u 1-fase of 3-fase heeft.", "Onderdelen zijn warm of verkleurd, of u ruikt een brandlucht. Schakel de groep dan uit en neem direct contact op."] },
@@ -59,7 +59,7 @@ module.exports = function (c) {
       lead: "In uw meterkast gaat de stroom langs vijf onderdelen: de aansluiting met de hoofdzekering, de meter, de hoofdschakelaar, één of meer aardlekschakelaars en de groepen. De eerste twee zijn van de netbeheerder en verzegeld. Alles vanaf de hoofdschakelaar is van u.",
       kort: ["Aansluiting, hoofdzekering en meter zijn van de netbeheerder: niet aankomen.", "Hoofdschakelaar, aardlekschakelaars en groepen mag u bedienen.", "Een kast met schroefzekeringen of zonder aardlekschakelaar is verouderd."],
       dienst: D.meterkast,
-      zin: "Is uw meterkast verouderd of vol? Stuur een foto mee, dan hoort u wat er nodig is.",
+      zin: "Is uw meterkast verouderd of vol? Mail ons een foto, dan hoort u wat er nodig is.",
       verwant: ["1-fase-of-3-fase", "aardlekschakelaar-valt-uit"],
       secties: [
         ["aansluiting", "De aansluiting en de hoofdzekering", `<p>Hier komt de stroomkabel van buiten uw woning binnen. De hoofdzekering beveiligt de hele aansluiting. Dit deel zit in een gesloten kastje met een verzegeling, een draadje met een loodje of een plastic zegel.</p>
@@ -149,7 +149,7 @@ module.exports = function (c) {
       lead: "Ja, in bijna alle gevallen. Een inductiekookplaat vraagt meer vermogen dan een gewone groep kan leveren en krijgt daarom een eigen kookgroep in de meterkast. Heeft u die al, dan hoeft er vaak weinig te gebeuren.",
       kort: ["Een inductiekookplaat hoort op een eigen kookgroep, niet op een gewone groep.", "Een groot stopcontact met vijf gaten achter het fornuis wijst op een kookgroep.", "Is de kast vol, dan moet die eerst worden uitgebreid."],
       dienst: D.inductie, dienst2: D.meterkast,
-      zin: "Stapt u over op inductie? Stuur een foto van uw meterkast en het type kookplaat mee.",
+      zin: "Stapt u over op inductie? Mail ons een foto van uw meterkast en het type kookplaat.",
       verwant: ["1-fase-of-3-fase", "wat-zit-er-in-mijn-meterkast"],
       secties: [
         ["waarom", "Waarom niet op een gewone groep?", `<p>Een gewone groep in huis is beveiligd op 16 ampère. Dat is genoeg voor ongeveer 3,7 kilowatt. Een inductiekookplaat met vier zones vraagt op vol vermogen ongeveer het dubbele: rond de 7,4 kilowatt. Sluit u die aan op een gewone groep, dan valt de groep uit zodra u op meerdere zones tegelijk kookt. Daarom krijgt een kookplaat een eigen kookgroep: een aansluiting in de meterkast die alleen voor de kookplaat is.</p>`],

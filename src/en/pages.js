@@ -48,7 +48,7 @@ ${o.geenRelated ? "" : groepRelated}`;
 <div class="wrap solo prose">
 ${o.body}
 </div>`;
-  const normen = `<p>Every installation is built to NEN 1010 and fully tested before sign-off. All work is carried out by an ${VP}. <a href="/en/standards/">More about our standards and working methods</a>.</p>`;
+  const normen = `<p>Every installation is built to NEN 1010 and fully tested before sign-off. All work is carried out by an ${VP}. Our installation work comes with a ${parseInt(cfg.garantieArbeid, 10)}-month guarantee. <a href="/en/standards/">More about our standards and working methods</a>.</p>`;
   // Brand block per RONDE3 3a: only "We work with", never suggesting a relationship with the brand.
   const merkenBlok = `<section class="merken" aria-labelledby="merken-h"><div class="wrap">
 <h2 id="merken-h">We work with</h2>
@@ -112,7 +112,7 @@ ${d.groep === "meterkast" ? merkenBlok + "\n" : ""}${related(d.verwant)}`;
 <p>Electrical work is best done while walls and floors are open anyway. Chasing, drilling and re-plastering afterwards costs more time and money. That is why we plan ahead with you: where the sockets and switches will go, which appliances need their own circuit, and whether your fuse box has room for future additions such as an EV charger or home battery.</p>
 
 <h2>How the work is carried out</h2>
-<ol class="steps v"><li><b>Enquiry</b><span>Tell us what you need and send a drawing, sketch or photos.</span></li><li><b>Quotation</b><span>You receive a no-obligation quote setting out the work, the materials and a fixed price.</span></li><li><b>Installation</b><span>We carry out the work at the agreed stages, coordinated with your builder.</span></li><li><b>Completion</b><span>We test the installation and talk you through the result.</span></li></ol>
+<ol class="steps v"><li><b>Enquiry</b><span>Tell us what you need using the form. You can email us a drawing, sketch or photos.</span></li><li><b>Quotation</b><span>You receive a no-obligation quote setting out the work, the materials and a fixed price.</span></li><li><b>Installation</b><span>We carry out the work at the agreed stages, coordinated with your builder.</span></li><li><b>Completion</b><span>We test the installation and talk you through the result.</span></li></ol>
 
 <h2>Safety and standards</h2>
 ${normen}` });
@@ -136,7 +136,7 @@ ${callout("<strong>Are components warm or discoloured, or can you smell burning?
 <p>The grid operator owns the service cable, the main fuse and the meter. You apply for a heavier connection or three-phase via mijnaansluiting.nl. Everything behind the meter is our responsibility: the main switch, RCDs, circuits and wiring.</p>
 
 <h2>Having your meter cupboard assessed</h2>
-<p>Much can be assessed remotely from a photo. With your request, send a photo of the fuse box with the door open, what you would like to connect and your postcode.</p>
+<p>Much can be assessed remotely from a photo. Email a photo of the fuse box with the door open to <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>, and tell us what you would like to connect and your postcode.</p>
 ${normen}` });
 
   /* ---------- Homepage ---------- */
@@ -144,7 +144,7 @@ ${normen}` });
     .concat(cfg.reactietijd ? [["clock", "Response " + esc(cfg.reactietijd), "To every enquiry"]] : []);
 
   const homeFaq = [
-    ["Is my meter cupboard ready for an EV charger, induction hob or home battery?", `That depends on your supply (single-phase or three-phase), the rating of your main fuse and the space left in your fuse box. Each high-power appliance needs its own circuit. Send us a photo of your meter cupboard and we'll give you an initial assessment. See also our <a href="/en/fuse-box/">fuse box</a> page.`],
+    ["Is my meter cupboard ready for an EV charger, induction hob or home battery?", `That depends on your supply (single-phase or three-phase), the rating of your main fuse and the space left in your fuse box. Each high-power appliance needs its own circuit. Email a photo of your meter cupboard to <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a> and we'll give you an initial assessment. See also our <a href="/en/fuse-box/">fuse box</a> page.`],
     ["How much does an electrician cost?", `It varies from job to job. The price is made up of materials, labour and any travel costs. Most of it depends on the number of circuits or connection points, the length of the cable runs and any changes to your fuse box. You'll receive a no-obligation quote with a fixed price before any work starts.`],
     ["Do you offer a guarantee?", `Yes. ${naam} guarantees the work carried out for ${esc(cfg.garantieArbeid).replace("maanden", "months")} from completion: any defects resulting from our workmanship are put right free of charge. Materials such as fuse boxes, circuit breakers, EV chargers and home batteries are covered by the manufacturer's warranty, and we'll handle any claim for you. Full details are in our <a href="/en/terms-and-conditions/">terms and conditions</a>.`],
     ["What happens if extra work is needed?", `If anything unexpected comes up during the work, we discuss it with you first. We never carry out extra work without your approval.`],
@@ -205,7 +205,7 @@ ${kern.map(t => `<li>${(t[3] && normLogo(t[3], 40)) || `<span class="ic">${ico(t
 <section id="diensten"><div class="wrap">
 <div class="shead"><span class="kicker">Services</span><h2>Our services in Utrecht and the surrounding area</h2>
 <p class="sub">For each service, we explain what we do, how the work is carried out and what determines the price.</p></div>
-<a class="uitgelicht" href="${tb.url}"><span class="ic">${ico("batterij")}</span><span><span class="kicker">Featured</span><b>${tb.service}</b><span>${tb.kaart} First, we check whether a battery makes sense for your consumption. From 1 January 2027, net metering (salderen) is no longer available. Wondering what that means for you?</span></span><span class="more">See our home battery installation${ico("arrow")}</span></a>
+<a class="uitgelicht" href="${tb.url}"><span class="ic">${ico("batterij")}</span><span><span class="kicker">Featured</span><b>Home battery installation</b><span>${tb.kaart} First, we check whether a battery makes sense for your consumption. From 1 January 2027, net metering (salderen) is no longer available. Wondering what that means for you?</span></span><span class="more">More about home batteries${ico("arrow")}</span></a>
 <div class="grid three">
 ${groepen.map(groepBlok).join("\n")}
 </div>
@@ -245,20 +245,18 @@ ${faq(homeFaq)}
 `;
 
   /* ---------- Standards ---------- */
-  const keurmerk = tekst({ crumb: "Standards", h1: "Our standards: NEN 3140 and NEN 1010",
-    lead: `An electrical installation has to be safe, today and in twenty years' time. This page explains which standards ${naam} works to, what they mean and how you can see them reflected in the finished job.`,
-    body: `<h2 class="metlogo">${normLogo("NEN 3140", 64)}<span>NEN 3140: working safely on electrical installations</span></h2>
-<p>NEN 3140 is the Dutch standard for the operation of electrical installations: how to work on an installation safely, how to manage it and who is authorised to carry out which work. Among other things, it defines the Skilled Person (Vakbekwaam Persoon, VP): someone with the training, knowledge and experience to work on electrical installations independently and safely.</p>
-<p><strong>What this means for you:</strong> the person working on your installation knows how to do so safely, for you and for your home or business.</p>
-<ul class="checks"><li>All work is carried out by an ${VP}.</li><li>Wherever possible, we isolate the supply and lock it off so it cannot be switched back on by accident.</li></ul>
+  const keurmerk = tekst({ crumb: "Standards", h1: "NEN 3140 and NEN 1010: how we work safely",
+    lead: `Two Dutch standards determine how we work. NEN 3140 covers working safely on electrical installations. NEN 1010 covers the safety of the installation itself.`,
+    body: `<h2 class="metlogo">${normLogo("NEN 3140", 64)}<span>NEN 3140: working safely</span></h2>
+<p>NEN 3140 sets out how to work safely on an electrical installation and who may do so. A Skilled Person (Vakbekwaam Persoon) has the training, knowledge and experience to do this work independently and safely.</p>
+<ul class="checks"><li>Your installation is carried out by an ${VP}.</li><li>Wherever possible, we switch off the power first and make sure nobody can switch it back on by accident.</li></ul>
 
-<h2 class="metlogo">${normLogo("NEN 1010", 64)}<span>NEN 1010: requirements for electrical installations</span></h2>
-<p>NEN 1010 sets out the safety requirements for designing and installing low-voltage installations: the wiring in homes, business premises and commercial buildings. Among other things, it specifies how circuits are protected, which RCD protection is required, how cables are sized and what applies in bathrooms and outdoors.</p>
-<p><strong>What this means for you:</strong> your installation meets the applicable safety requirements, and this is verified by testing on completion.</p>
-<ul class="checks"><li>Every installation is built to NEN 1010 and fully tested before sign-off, from the fuse box to the last socket.</li><li>Cable sizes and protective devices are always selected to match.</li></ul>
+<h2 class="metlogo">${normLogo("NEN 1010", 64)}<span>NEN 1010: a safe installation</span></h2>
+<p>NEN 1010 contains the safety requirements for electrical installations in homes and business premises. It covers, for example, how circuits are protected, how thick cables must be and what applies in bathrooms and outdoors.</p>
+<ul class="checks"><li>We build every installation to NEN 1010.</li><li>Before handover we test everything, from the fuse box to the sockets.</li></ul>
 
 <h2>What you can expect on completion</h2>
-<ul class="checks"><li>The installation has been tested and every RCD has been checked.</li><li>An up-to-date circuit chart in your meter cupboard.</li><li>A clear explanation of how to use everything that has been installed.</li></ul>
+<ul class="checks"><li>The installation has been tested and every RCD has been checked.</li><li>An up-to-date circuit chart in your meter cupboard.</li><li>A clear explanation of how to use everything that has been installed.</li><li>${parseInt(cfg.garantieArbeid, 10)}-month guarantee on our installation work.</li></ul>
 
 ${cfg.erkendLeerbedrijf ? `
 <h2>SBB-accredited training company</h2>
@@ -266,7 +264,7 @@ ${cfg.erkendLeerbedrijf ? `
 <div class="cta"><a class="btn" href="/en/contact/">Request a quote</a><a class="btn line" href="/en/contact/#callback">Request a callback</a></div>` });
 
   /* ---------- Contact ---------- */
-  const contact = `${phead({ crumb: "Contact", h1: "Contact us", lead: `Book an appointment or request a quote using the form. Would you rather talk it through first? Leave your number and we'll call you back.` }, false)}
+  const contact = `${phead({ crumb: "Contact", h1: "Contact us", lead: `Request a no-obligation quote using the form. Would you rather talk it through first? Leave your number and we'll call you back.` }, false)}
 <div class="wrap solo"><div class="grid two">
 <form id="tb" class="card" novalidate>
 <h2 id="callback">Request a callback</h2>
@@ -319,7 +317,7 @@ ${cfg.erkendLeerbedrijf ? `
 <ol class="steps v">
 <li><b>Briefing</b><span>You share the scope, location, drawings and preferred period. Together we agree what needs to be done and who supplies the materials.</span></li>
 <li><b>Planning</b><span>You receive a proposal covering capacity, schedule and rate. Any extra work or deviations are always flagged in advance.</span></li>
-<li><b>Execution</b><span>Independent working, as agreed and to NEN 1010, with a single point of contact.</span></li>
+<li><b>Execution</b><span>Independent working, as agreed and to NEN 1010. You deal with us directly throughout.</span></li>
 <li><b>Completion</b><span>The installation is fully tested. You receive the test report and the agreed completion records.</span></li>
 </ol>
 
@@ -340,11 +338,11 @@ ${cfg.erkendLeerbedrijf ? `
   const over = tekst({ crumb: "About us", h1: `About ${naam}`,
     lead: `${naam} carries out electrical installations for residential clients and works as a subcontractor for the trade. Below you can read how we work, what to expect on completion and what qualifications we hold.`,
     body: `<h2>What we do</h2>
-<p>Electrical installation work, meter cupboards and distribution boards, EV chargers and complete home battery systems. We specialise in installations that place higher demands on the supply: charging infrastructure, energy storage and the extension of distribution boards.</p>
+<p>Electrical installation work, meter cupboards and distribution boards, EV chargers and home batteries. We specialise in installations that place higher demands on the supply: charging infrastructure, energy storage and the extension of distribution boards.</p>
 <p>For residential clients, we take care of everything from advice to completion. For installation companies and suppliers, we provide capacity as a subcontractor. See our <a href="/en/business/">Business</a> page for more.</p>
 
 <h2>How we work</h2>
-<ul class="checks"><li>A quote with a fixed scope and fixed price before we start.</li><li>Extra work only after consultation and with your approval.</li><li>A single point of contact from enquiry to completion.</li><li>All work carried out to NEN 1010.</li><li>Every installation is fully tested on completion, with an explanation of how to use it.</li></ul>
+<ul class="checks"><li>A quote with a fixed scope and fixed price before we start.</li><li>Extra work only after consultation and with your approval.</li><li>You deal with us directly, from enquiry to completion.</li><li>${parseInt(cfg.garantieArbeid, 10)}-month guarantee on our installation work.</li><li>All work carried out to NEN 1010.</li><li>Every installation is fully tested on completion, with an explanation of how to use it.</li></ul>
 
 <h2>Qualifications</h2>
 <ul class="checks"><li>Experienced, qualified NEN 3140 Skilled Person.</li><li>Every installation built to NEN 1010.</li>${cfg.erkendLeerbedrijf ? `<li>SBB-accredited training company: we train electrical engineering students on the job. <a href="/en/internship/">More about internships</a>.</li>` : ""}</ul>
@@ -435,8 +433,8 @@ ${kb.clusters.map(([key, titel]) => { const lijst = kb.artikelen.filter(a => a.c
 <ul class="checks"><li>Enquiries that do not lead to an order, including any photos: ${esc(cfg.bewaartermijn).replace("maanden", "months")} after our last contact.</li><li>Data and photos relating to completed work: for as long as needed for the guarantee and aftercare.</li><li>Invoices and accounting records: 7 years, as required by Dutch tax law.</li></ul>
 <h2>Who do we share your data with?</h2>
 <p>We never sell your data. We use the following service providers:</p>
-<ul class="checks">${/hotmail|outlook|live\./i.test(cfg.email) ? "<li><strong>Microsoft (Outlook):</strong> our email provider. Enquiries and photos you email us are stored in this mailbox.</li>" : "<li><strong>Our email provider:</strong> enquiries and photos you email us are stored in our mailbox.</li>"}<li><strong>GitHub (GitHub Pages):</strong> the host of this website. GitHub logs technical data on every visit, such as your IP address, for security purposes.</li>${cfg.formulierEndpoint && cfg.formulierdienst ? `<li><strong>${esc(cfg.formulierdienst)}:</strong> forwards the content of our forms to our mailbox and keeps a copy in our account.</li>` : ""}<li><strong>Our accountant:</strong> for bookkeeping purposes.</li></ul>
-<p>${/hotmail|outlook|live\./i.test(cfg.email) ? "GitHub and Microsoft are US companies" : cfg.formulierEndpoint && cfg.formulierdienst ? `GitHub and ${esc(cfg.formulierdienst)} are US companies` : "GitHub is a US company"}, so your data may be processed outside the European Union. We only share data with other parties where the law requires it.</p>
+<ul class="checks">${cfg.emailprovider === "Microsoft" ? "<li><strong>Microsoft 365:</strong> our email provider. Enquiries and photos you email us are stored in this mailbox.</li>" : "<li><strong>Our email provider:</strong> enquiries and photos you email us are stored in our mailbox.</li>"}<li><strong>GitHub (GitHub Pages):</strong> the host of this website. GitHub logs technical data on every visit, such as your IP address, for security purposes.</li>${cfg.formulierEndpoint && cfg.formulierdienst ? `<li><strong>${esc(cfg.formulierdienst)}:</strong> forwards the content of our forms to our mailbox and keeps a copy in our account.</li>` : ""}<li><strong>Our accountant:</strong> for bookkeeping purposes.</li></ul>
+<p>${cfg.emailprovider === "Microsoft" ? `GitHub, Microsoft${cfg.formulierEndpoint && cfg.formulierdienst ? " and " + esc(cfg.formulierdienst) : ""} are US companies` : cfg.formulierEndpoint && cfg.formulierdienst ? `GitHub and ${esc(cfg.formulierdienst)} are US companies` : "GitHub is a US company"}, so your data may be processed outside the European Union. We only share data with other parties where the law requires it.</p>
 <h2>Cookies</h2>
 <p>This website does not use cookies, tracking or analytics.</p>
 <h2>Your rights</h2>
@@ -470,11 +468,11 @@ ${groepRelated}`;
       desc: `Fuse box replacement, extension and three-phase preparation in Utrecht, Amersfoort and Amsterdam. Built to NEN 1010, fixed price agreed up front.` }
   ].concat(DL.map(dienstPagina)).concat([
     { id: "keurmerk/", path: "en/standards/", crumb: "Standards", body: keurmerk,
-      title: `Our standards: NEN 3140 and NEN 1010 | ${H}`,
+      title: `NEN 3140 and NEN 1010: our standards | ${H}`,
       desc: `Every installation built to NEN 1010, with all work carried out by an experienced, qualified NEN 3140 Skilled Person. What that means for you.` },
     { id: "contact/", path: "en/contact/", form: true, crumb: "Contact", body: contact,
-      title: `Contact: book an appointment or callback | ${H}`,
-      desc: `Book an appointment, request a quote or ask ${H} to call you back. Residential clients in Utrecht, Amersfoort, Amsterdam; businesses nationwide.` },
+      title: `Contact: request a quote or a callback | ${H}`,
+      desc: `Request a quote or ask ${H} to call you back. Residential clients in Utrecht, Amersfoort, Amsterdam; businesses nationwide.` },
     { id: "zakelijk/", path: "en/business/", form: true, zakelijk: true, dienst: "Subcontracting / electrician hire", type: "bedrijf", service: "Electrical subcontracting", crumb: "Business", body: zakelijk,
       title: `Electrical subcontracting & commercial | ${H}`,
       desc: `Electricians for hire and electrical work in commercial buildings. Subcontracting for installation companies and suppliers, per job or project, nationwide.` },

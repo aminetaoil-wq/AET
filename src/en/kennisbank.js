@@ -26,7 +26,7 @@ module.exports = function (c) {
       lead: "Most homes can take an EV charger or home battery, but rarely without some changes. Both need their own circuit in the meter cupboard (meterkast), and there has to be room for it. The five checks below show you where you stand.",
       kort: ["An EV charger and a home battery each need their own circuit with its own protection.", "You can do all five checks yourself, without opening anything up.", "From a photo of your meter cupboard, much can be assessed remotely."],
       dienst: D.thuisbatterij, dienst2: D.laadpaal,
-      zin: "Want to know what your home needs? Send us a photo of your meter cupboard with your request.",
+      zin: "Want to know what your home needs? Request a quote and email us a photo of your meter cupboard.",
       verwant: ["1-fase-of-3-fase", "wat-zit-er-in-mijn-meterkast"],
       secties: [
         ["phase", "Check 1: single-phase or three-phase?", `<p>Your connection determines how much power your home can draw at once. With single-phase, power comes in over one conductor; with three-phase, over three. Our article <a href="/en/knowledge-base/single-phase-or-three-phase/">single-phase or three-phase</a> explains how to tell which you have.</p>
@@ -45,7 +45,7 @@ module.exports = function (c) {
 <p>A short, direct route is little work. A long route with excavation makes up a large part of the job.</p>`],
         ["loadbalancing", "Load balancing often avoids an upgrade", `<p>If your car is charging while the oven and tumble dryer are on, your home may demand more power than the connection can supply. Load balancing solves this: a meter in the fuse box monitors total consumption and the charger temporarily slows down. As a result, a heavier connection is often unnecessary.</p>`],
         ["check", "What an installer will check on site", `<ul class="checks"><li>The rating of the main fuse.</li><li>The earthing and the condition of the existing wiring.</li><li>For a battery: the make and model of your inverter and where the battery will go.</li></ul>`],
-        ["send", "What to send us for an initial assessment", `<ul class="checks"><li>A photo of your meter cupboard with the door open.</li><li>A photo of the label on your meter.</li><li>The distance to the charging point or battery location.</li><li>The make and model of your car, charger or battery, if you know them.</li></ul>
+        ["send", "What to email us for an initial assessment", `<ul class="checks"><li>A photo of your meter cupboard with the door open.</li><li>A photo of the label on your meter.</li><li>The distance to the charging point or battery location.</li><li>The make and model of your car, charger or battery, if you know them.</li></ul>
 <p>Once installed, a home battery must be registered on energieleveren.nl, just like solar panels. Registration is mandatory and free.</p>`]
       ],
       bellen: ["Your fuse box still has screw-in fuses, or there is no RCD.", "The fuse box is full and you want something connected.", "You are not sure whether you have single-phase or three-phase.", "Components feel warm or are discoloured, or you can smell burning. Switch off the circuit and contact an electrician immediately."] },
@@ -59,7 +59,7 @@ module.exports = function (c) {
       lead: "Electricity passes through five parts in your meter cupboard (meterkast): the incoming supply with the main fuse, the meter, the main switch, one or more residual current devices (RCDs) and the circuits. The first two belong to the grid operator and are sealed. Everything from the main switch onwards is yours.",
       kort: ["The incoming supply, main fuse and meter belong to the grid operator: do not touch them.", "You may operate the main switch, the RCDs and the circuit breakers.", "A fuse box with screw-in fuses, or without an RCD, is outdated."],
       dienst: D.meterkast,
-      zin: "Is your fuse box outdated or full? Send us a photo and we'll tell you what's needed.",
+      zin: "Is your fuse box outdated or full? Email us a photo and we'll tell you what's needed.",
       verwant: ["1-fase-of-3-fase", "aardlekschakelaar-valt-uit"],
       secties: [
         ["connection", "The incoming supply and the main fuse", `<p>This is where the power cable enters your home from outside. The main fuse protects the entire connection. This part sits in a closed housing with a seal: a wire with a lead seal, or a plastic seal.</p>
@@ -149,7 +149,7 @@ module.exports = function (c) {
       lead: "Yes, in almost every case. An induction hob draws more power than a standard circuit can supply, so it needs its own cooker circuit in the meter cupboard. If you already have one, little work is usually required.",
       kort: ["An induction hob belongs on a dedicated cooker circuit, not a standard circuit.", "A large five-pin socket behind the cooker indicates a cooker circuit.", "If the fuse box is full, it will need extending first."],
       dienst: D.inductie, dienst2: D.meterkast,
-      zin: "Switching to induction? Send us a photo of your meter cupboard and the model of your hob.",
+      zin: "Switching to induction? Email us a photo of your meter cupboard and the model of your hob.",
       verwant: ["1-fase-of-3-fase", "wat-zit-er-in-mijn-meterkast"],
       secties: [
         ["why", "Why not on a standard circuit?", `<p>A standard household circuit is protected at 16 amps, which is enough for about 3.7 kilowatts. A four-zone induction hob at full power draws roughly twice that: around 7.4 kilowatts. Connect it to a standard circuit and it will trip as soon as you cook on several zones at once. That is why a hob gets its own cooker circuit: a connection in the meter cupboard used for the hob alone.</p>`],
