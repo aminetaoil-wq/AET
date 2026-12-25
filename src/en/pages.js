@@ -18,7 +18,7 @@ module.exports = function (c) {
 <ol class="crumbs"><li><a href="/en/">Home</a></li>${(o.crumbs || [[o.crumb]]).map(k => k[1] ? `<li><a href="${k[1]}">${k[0]}</a></li>` : `<li>${k[0]}</li>`).join("")}</ol>
 <h1>${o.h1}</h1>
 <p class="lead">${o.lead}</p>
-${knop ? `<div class="cta"><a class="btn" href="#offerte">${o.knop || "Book an appointment"}</a>${o.geenTerug ? "" : `<a class="btn ghost" href="/en/contact/#callback">Request a callback</a>`}</div>` : ""}
+${knop ? `<div class="cta"><a class="btn" href="#offerte">${o.knop || "Request a quote"}</a>${o.geenTerug ? "" : `<a class="btn ghost" href="/en/contact/#callback">Request a callback</a>`}</div>` : ""}
 </div></div>`;
   const { groepen, diensten: DL, byKey } = c.dd;
   const rel = d => `<a class="rel" href="${d.url}"><span class="ic">${ico(d.icon)}</span>${d.menu}<span class="arr">${ico("arrow")}</span></a>`;
@@ -33,7 +33,7 @@ ${knop ? `<div class="cta"><a class="btn" href="#offerte">${o.knop || "Book an a
   const side = (kort, knop) => `<aside class="side" aria-label="At a glance">
 <h2>At a glance</h2>
 <ul class="checks">${kort.map(k => `<li>${k}</li>`).join("")}</ul>
-<a class="btn" href="#offerte">${knop || "Book an appointment"}</a>
+<a class="btn" href="#offerte">${knop || "Request a quote"}</a>
 <a class="btn line" href="/en/contact/#callback">Request a callback</a>
 <div class="sidec"><a href="mailto:${esc(cfg.email)}">${ico("mail")}${esc(cfg.email)}</a></div>
 </aside>`;
@@ -166,16 +166,16 @@ ${projecten.length > 3 ? `<div class="cta"><a class="btn line" href="/en/project
 </div></section>\n\n` : "";
 
   const groepBlok = g => `<article class="card groep">${g.foto ? `<div class="kfoto">${foto(g.foto, "kaart")}</div>` : `<span class="ic">${ico(g.icon)}</span>`}<h3><a href="${g.url}">${g.label}</a></h3><p>${g.intro}</p>
-<ul class="links">${g.items.filter(d => !d.uitgelicht).map(d => `<li><a href="${d.url}">${d.menu}${ico("arrow")}</a></li>`).join("")}${g.key === "elektra" ? `<li><a href="/en/business/#commercial-buildings">Commercial buildings${ico("arrow")}</a></li>` : ""}</ul></article>`;
+<ul class="links">${g.items.map(d => `<li><a href="${d.url}">${d.menu}${ico("arrow")}</a></li>`).join("")}</ul></article>`;
   const tb = byKey.thuisbatterij;
 
   const home = `
 <div class="hero has-foto" id="top">${foto("groepenkast-abb", "hero", { cls: "bg", eager: true })}<div class="wrap">
 <div>
-<div class="eyebrow">Electrical contractor · Utrecht · Amersfoort · Amsterdam</div>
-<h1>Electrical work, done right.<br><em>From fuse box to home battery.</em></h1>
-<p class="lead"><strong>Skilled workmanship. Clear agreements. One point of contact.</strong> Electrical installations, fuse boxes, EV chargers and complete home battery systems for residential and business clients.${cfg.reactietijd ? " You'll hear from us " + esc(cfg.reactietijd) + "." : ""}</p>
-<div class="cta"><a class="btn" href="#offerte">Book an appointment</a><a class="btn ghost" href="/en/contact/#callback">Request a callback</a></div>
+<h1>Electrician in Utrecht<br><em>and the surrounding area</em></h1>
+<p class="lead">Fuse box, EV charger or home battery: you know the price before we start, and every installation is fully tested on completion.${cfg.reactietijd ? " You'll hear from us " + esc(cfg.reactietijd) + "." : ""}</p>
+<div class="cta"><a class="btn" href="#offerte">Request a quote</a><a class="btn ghost" href="/en/contact/#callback">Request a callback</a></div>
+<p class="heronoot">Installation company? <a href="/en/business/">See our subcontracting services</a></p>
 </div>
 </div></div>
 
@@ -185,28 +185,27 @@ ${kern.map(t => `<li>${(t[3] && normLogo(t[3], 40)) || `<span class="ic">${ico(t
 
 <section id="over"><div class="wrap two">
 <div><span class="kicker">About ${naam}</span>
-<h2>An electrician who agrees the price before starting</h2>
-<p class="sub">${naam} carries out electrical installations for residential clients and provides capacity to the trade as a subcontractor. We install wiring, replace and extend fuse boxes, and install EV chargers and home batteries. You get a fixed price up front, a single point of contact and an installation that is fully tested on completion.</p>
-<div class="cta"><a class="btn" href="/en/contact/#callback">Request a callback</a><a class="btn line" href="/en/about/">About ${naam}</a></div>
+<h2>Fixed price, clear agreements</h2>
+<p class="sub">${naam} installs wiring, upgrades fuse boxes and fits EV chargers and home batteries. The quote sets out exactly what we do and what it costs. You deal with us directly, from enquiry to completion.</p>
+<div class="cta"><a class="btn line" href="/en/about/">More about ${naam}</a></div>
 </div>
-<div class="card"><h3>Why ${naam}</h3>
-<ul class="checks"><li>Experienced, qualified NEN 3140 Skilled Person</li><li>Every installation built to NEN 1010</li>${cfg.erkendLeerbedrijf ? `<li>SBB-accredited training company (<a href="/en/internship/">internships</a>)</li>` : ""}<li>No extra work without your approval</li></ul></div>
+<div class="card"><h3>How we work</h3>
+<ul class="checks"><li><strong>Safe working:</strong> by an ${VP}</li><li><strong>Built to standard:</strong> NEN 1010, the Dutch standard for electrical installations</li><li><strong>No surprises:</strong> no extra work without your approval</li><li><strong>${parseInt(cfg.garantieArbeid, 10)}-month guarantee</strong> on our installation work</li></ul></div>
 </div></section>
 
 <section class="alt" id="keurmerk"><div class="wrap">
-<div class="shead"><span class="kicker">Standards</span><h2>Safe work to recognised standards</h2>
-<p class="sub">Two standards govern how we work: how an installation must be built, and how to work on it safely.</p></div>
+<div class="shead"><span class="kicker">Standards</span><h2>Safe and to standard</h2></div>
 <div class="grid two">
-<article class="card">${normLogo("NEN 3140", 64) || `<span class="ic">${ico("shield")}</span>`}<h3>NEN 3140</h3><p>The standard for working safely on, and managing, electrical installations. All work at ${naam} is carried out by an ${VP}.</p></article>
-<article class="card">${normLogo("NEN 1010", 64) || `<span class="ic">${ico("doc")}</span>`}<h3>NEN 1010</h3><p>The standard setting out the safety requirements for designing and installing low-voltage installations, such as the wiring in your home or business premises. Every installation is built to NEN 1010 and fully tested before sign-off.</p></article>
+<article class="card">${normLogo("NEN 3140", 64) || `<span class="ic">${ico("shield")}</span>`}<h3>NEN 3140</h3><p>We work on your installation safely, following the rules for electrical work.</p></article>
+<article class="card">${normLogo("NEN 1010", 64) || `<span class="ic">${ico("doc")}</span>`}<h3>NEN 1010</h3><p>Every installation is built to the Dutch standard, and we test everything before handover.</p></article>
 </div>
-<div class="cta"><a class="btn line" href="/en/standards/">More about our standards</a></div>
+<div class="cta"><a class="btn line" href="/en/standards/">How we work safely</a></div>
 </div></section>
 
 <section id="diensten"><div class="wrap">
-<div class="shead"><span class="kicker">Services</span><h2>Electrical work for homes and businesses</h2>
+<div class="shead"><span class="kicker">Services</span><h2>Our services in Utrecht and the surrounding area</h2>
 <p class="sub">For each service, we explain what we do, how the work is carried out and what determines the price.</p></div>
-<a class="uitgelicht" href="${tb.url}"><span class="ic">${ico("batterij")}</span><span><span class="kicker">Featured</span><b>${tb.menu}</b><span>${tb.kaart} First, we check whether a battery makes sense for your consumption.</span></span><span class="more">See how it works${ico("arrow")}</span></a>
+<a class="uitgelicht" href="${tb.url}"><span class="ic">${ico("batterij")}</span><span><span class="kicker">Featured</span><b>${tb.service}</b><span>${tb.kaart} First, we check whether a battery makes sense for your consumption. From 1 January 2027, net metering (salderen) is no longer available. Wondering what that means for you?</span></span><span class="more">See our home battery installation${ico("arrow")}</span></a>
 <div class="grid three">
 ${groepen.map(groepBlok).join("\n")}
 </div>
@@ -216,17 +215,17 @@ ${groepen.map(groepBlok).join("\n")}
 <div class="shead"><span class="kicker">How we work</span><h2>From enquiry to completion</h2>
 <p class="sub">Four steps, with the scope, price and schedule agreed up front.</p></div>
 <ol class="steps">
-<li><b>Enquiry</b><span>Book an appointment or request a callback, and send us photos of your meter cupboard.</span></li>
+<li><b>Enquiry</b><span>Request a quote or ask us to call you back. You can email us photos of your meter cupboard.</span></li>
 <li><b>Fixed-price quote</b><span>You receive a no-obligation quote setting out the work, the materials, the price and the schedule.</span></li>
 <li><b>Installation</b><span>We carry out the work on the agreed date. No extra work without your approval.</span></li>
-<li><b>Testing and sign-off</b><span>We test the installation and hand it over with a clear explanation of how to use it.</span></li>
+<li><b>Testing and sign-off</b><span>We test the installation and show you how everything works. Our work comes with a ${parseInt(cfg.garantieArbeid, 10)}-month guarantee.</span></li>
 </ol></div></section>
 
 <section id="voor-wie"><div class="wrap">
 <div class="shead"><span class="kicker">Business</span><h2>For installation companies and suppliers</h2></div>
 <div class="grid two">
-<article class="card"><span class="ic">${ico("grid")}</span><h3>Subcontracting and commercial buildings</h3><p>For installation companies, project organisations and suppliers of EV chargers and home batteries. Per job or per project, nationwide.</p>
-<div class="cta"><a class="btn" href="/en/business/#offerte">Discuss your project</a><a class="btn line" href="/en/business/">Business services</a></div></article>
+<article class="card"><span class="ic">${ico("grid")}</span><h3>Subcontracting and commercial buildings</h3><p>We work as a subcontractor for installation companies, project organisations and suppliers of EV chargers and home batteries, per job or per project, throughout the Netherlands.</p>
+<div class="cta"><a class="btn" href="/en/business/#offerte">Discuss your project</a><a class="btn line" href="/en/business/">See our subcontracting services</a><a class="btn line" href="/en/business/#commercial-buildings">Commercial buildings</a></div></article>
 <article class="card"><span class="ic">${ico("tag")}</span><h3>Home charging for company cars</h3><p>Drive a company car? A home charger that records every charging session, so your employer can reimburse the electricity.</p>
 <div class="cta"><a class="btn line" href="/en/ev-charger/business-reimbursement/">Company car charging</a></div></article>
 </div></div></section>
@@ -264,7 +263,7 @@ ${faq(homeFaq)}
 ${cfg.erkendLeerbedrijf ? `
 <h2>SBB-accredited training company</h2>
 <p>${naam} is accredited by SBB as a training company. We train electrical engineering students on the job. <a href="/en/internship/">More about internships</a>.</p>` : ""}
-<div class="cta"><a class="btn" href="/en/contact/">Book an appointment</a><a class="btn line" href="/en/contact/#callback">Request a callback</a></div>` });
+<div class="cta"><a class="btn" href="/en/contact/">Request a quote</a><a class="btn line" href="/en/contact/#callback">Request a callback</a></div>` });
 
   /* ---------- Contact ---------- */
   const contact = `${phead({ crumb: "Contact", h1: "Contact us", lead: `Book an appointment or request a quote using the form. Would you rather talk it through first? Leave your number and we'll call you back.` }, false)}
@@ -356,7 +355,7 @@ ${cfg.erkendLeerbedrijf ? `
 <h2>Service area</h2>
 <p>Residential: ${stedenOmg(3)}. Business: nationwide, on a project basis.</p>
 ${cfg.googleProfiel ? `<h2>Reviews</h2>\n<p><a href="${esc(cfg.googleProfiel)}" rel="noopener">Read our reviews on Google</a>.</p>` : ""}
-<div class="cta"><a class="btn" href="/en/contact/">Book an appointment</a><a class="btn line" href="/en/business/#offerte">Business enquiry</a></div>` });
+<div class="cta"><a class="btn" href="/en/contact/">Request a quote</a><a class="btn line" href="/en/business/#offerte">Business enquiry</a></div>` });
 
   /* ---------- Internship ---------- */
   const stage = svc({ key: "stage", crumb: "Internship", knop: "Apply for an internship", geenRelated: true, geenTerug: true,

@@ -7,7 +7,7 @@ module.exports = function (c, h) {
 
   const groepen = [
     { key: "elektra", foto: "elektra-lasdoos", label: "Elektra aanleggen", url: "/elektra/", icon: "elektra", overzicht: true,
-      intro: "Nieuwe elektra bij een renovatie, een keuken die klaar moet voor inductie, of verlichting binnen en in de tuin." },
+      intro: "Gaat u verbouwen, stapt u over op inductie of wilt u nieuwe verlichting? Wij leggen het netjes en veilig aan." },
     { key: "meterkast", foto: "groepenkast-abb", label: "Meterkast", url: "/meterkast/", icon: "meterkast", overzicht: true,
       intro: "Een veilige meterkast met ruimte voor wat u nu en straks wilt aansluiten." },
     { key: "laden", foto: "laadpaal-auto", label: "Laadpaal & thuisbatterij", url: "/laadpaal/", icon: "laadpaal",
@@ -16,7 +16,7 @@ module.exports = function (c, h) {
 
   const D = [
     /* =================== METERKAST =================== */
-    { key: "groepenkast-vervangen", foto: "groepenkast-abb", groep: "meterkast", url: "/meterkast/groepenkast-vervangen/", menu: "Groepenkast installatie", icon: "meterkast",
+    { key: "groepenkast-vervangen", foto: "groepenkast-abb", groep: "meterkast", url: "/meterkast/groepenkast-vervangen/", menu: "Groepenkast vervangen", icon: "meterkast",
       formOptie: "Groepenkast vervangen", a: true, prijsKey: "meterkast",
       kaart: "Een verouderde kast of stoppenkast vervangen door een moderne groepenkast.",
       title: "Groepenkast vervangen Utrecht en Amersfoort",
@@ -36,7 +36,7 @@ module.exports = function (c, h) {
       vragen: [["Hoe lang zit ik zonder stroom?", "Meestal één werkdag. Een groep extra bijplaatsen gaat veel sneller; dat is dan geen vervanging."], ["Moet ik thuis zijn?", "Ja, aan het begin en bij de oplevering, zodat wij de nieuwe kast met u kunnen doorlopen."], ["Is een stoppenkast gevaarlijk?", "Een kast met stoppen heeft vaak geen aardlekschakelaar. Die beschermt tegen een elektrische schok. Vervangen is dan verstandig, ook als alles nog werkt."], ["Kan het tegelijk met een verzwaring naar 3-fase?", "Ja. Wij stemmen de planning af op de afspraak met de netbeheerder, zodat u maar één keer zonder stroom zit."]],
       verwant: ["groepenkast-uitbreiden", "3-fase", "extra-groep"], lezen: ["wat-zit-er-in-mijn-meterkast", "meterkast-geschikt-laadpaal-thuisbatterij"] },
 
-    { key: "groepenkast-uitbreiden", groep: "meterkast", url: "/meterkast/groepenkast-uitbreiden/", menu: "Groepenkast uitbreiding", icon: "grid",
+    { key: "groepenkast-uitbreiden", groep: "meterkast", url: "/meterkast/groepenkast-uitbreiden/", menu: "Groepenkast uitbreiden", icon: "grid",
       formOptie: "Groepenkast uitbreiden", a: true, prijsKey: "meterkast",
       kaart: "Extra ruimte in een kast die nog goed is, zonder alles te vervangen.",
       title: "Groepenkast uitbreiden Utrecht en Amersfoort",
@@ -56,7 +56,7 @@ module.exports = function (c, h) {
       vragen: [["Hoeveel groepen kan ik erbij krijgen?", "Dat hangt af van de vrije plekken en van de aardlekschakelaars. Op een foto van de kast met de deur open zien wij het meestal direct."], ["Is uitbreiden goedkoper dan vervangen?", "Meestal wel, omdat de bestaande kast blijft. Het heeft alleen zin als die kast in orde is."], ["Kan ik er later nog meer bij laten zetten?", "Ja, wij laten waar mogelijk ruimte vrij voor latere uitbreiding."], ["Moet de stroom eraf?", "Ja, tijdens het werk aan de kast. Dat duurt bij uitbreiden meestal kort."]],
       verwant: ["extra-groep", "groepenkast-vervangen", "3-fase"], lezen: ["wat-zit-er-in-mijn-meterkast", "meterkast-geschikt-laadpaal-thuisbatterij"] },
 
-    { key: "extra-groep", groep: "meterkast", url: "/meterkast/extra-groep/", menu: "Extra groep", icon: "plug",
+    { key: "extra-groep", groep: "meterkast", url: "/meterkast/extra-groep/", menu: "Extra groep aanleggen", icon: "plug",
       formOptie: "Extra groep aanleggen", a: true,
       kaart: "Een eigen groep voor een zwaar apparaat, inclusief de leiding ernaartoe.",
       title: "Extra groep laten aanleggen Utrecht",
@@ -196,7 +196,7 @@ module.exports = function (c, h) {
       verwant: ["verlichting", "extra-groep", "renovatie"], lezen: ["aardlekschakelaar-valt-uit", "wat-zit-er-in-mijn-meterkast"] },
 
     /* =================== LADEN =================== */
-    { key: "laadpaal", foto: "laadpaal-auto", groep: "laden", url: "/laadpaal/", menu: "Laadpaal installatie", icon: "laadpaal",
+    { key: "laadpaal", foto: "laadpaal-auto", groep: "laden", url: "/laadpaal/", menu: "Laadpaal installeren", icon: "laadpaal",
       formOptie: "Laadpaal", a: true, z: true, prijsKey: "laadpaal",
       kaart: "Veilig laden bij uw woning, op een eigen groep met de juiste beveiliging.",
       title: "Laadpaal installateur Utrecht en Amersfoort",
@@ -216,7 +216,7 @@ module.exports = function (c, h) {
       vragen: [["Kan ik niet gewoon via een stopcontact laden?", "Af en toe kan dat, op ongeveer 2,3 kW. Een gewoon stopcontact is alleen niet gemaakt om dag in, dag uit urenlang vol belast te worden."], ["Sluit u een laadpaal aan die ik zelf heb gekocht?", "Ja. Geef het merk en type door, dan bepalen wij welke beveiliging en bekabeling daarbij horen."], ["Heb ik 3-fase nodig?", "Alleen als u op 11 kW wilt laden. Wie vooral 's nachts laadt, heeft aan 1-fase vaak genoeg."], ["Kan de laadpaal op zonnestroom laden?", "Veel laadpalen kunnen laden op het overschot van uw zonnepanelen. Dat hangt af van het model en de meting in uw meterkast."], ["Kan mijn werkgever de stroom vergoeden?", "Ja, met een laadpaal die het verbruik registreert. Zie zakelijk verrekenen."]],
       verwant: ["zakelijk-verrekenen", "thuisbatterij", "3-fase"], lezen: ["meterkast-geschikt-laadpaal-thuisbatterij", "1-fase-of-3-fase"] },
 
-    { key: "zakelijk-verrekenen", foto: "laadpaal-auto", groep: "laden", url: "/laadpaal/zakelijk-verrekenen/", menu: "Zakelijk verrekenen laadpaal", icon: "tag",
+    { key: "zakelijk-verrekenen", foto: "laadpaal-auto", groep: "laden", url: "/laadpaal/zakelijk-verrekenen/", menu: "Zakelijk laden verrekenen", volgorde: 1, icon: "tag",
       formOptie: "Laadpaal zakelijk verrekenen", a: true,
       kaart: "Thuis laden voor de zaak, met registratie van elke kWh.",
       title: "Laadpaal zakelijk verrekenen Utrecht",
@@ -235,31 +235,32 @@ module.exports = function (c, h) {
       vragen: [["Welke verrekendienst gebruikt u?", "Dat hangt af van uw werkgever of leasemaatschappij. Wij sluiten aan op wat zij gebruiken."], ["Kan ik mijn bestaande laadpaal gebruiken?", "Alleen als die een geijkte meter heeft en kan worden gekoppeld. Wij controleren dat vooraf."], ["Wie betaalt de laadpaal?", "Dat verschilt per werkgever. Soms vergoedt de werkgever ook de laadpaal; dat regelt u met hen."], ["Kan ik ook privé laden?", "Ja. Met een aparte pas of instelling worden zakelijke en privélaadbeurten gescheiden."]],
       verwant: ["laadpaal", "3-fase", "thuisbatterij"], lezen: ["meterkast-geschikt-laadpaal-thuisbatterij", "1-fase-of-3-fase"] },
 
-    { key: "thuisbatterij", groep: "laden", url: "/thuisbatterij/", menu: "Complete thuisbatterij-installatie", icon: "batterij",
+    { key: "thuisbatterij", groep: "laden", url: "/thuisbatterij/", menu: "Thuisbatterij installeren", icon: "batterij",
       formOptie: "Thuisbatterij", a: true, z: true, prijsKey: "thuisbatterij", uitgelicht: true,
       kaart: "Van advies en meterkastcheck tot werkende batterij, app en registratie.",
       title: "Thuisbatterij installateur Utrecht",
       desc: "Complete thuisbatterij-installatie in Utrecht, Amersfoort of Amsterdam: advies, meterkastcheck, plaatsing, aansluiting, app en hulp bij registratie.",
       service: "Complete thuisbatterij-installatie",
-      h1: "Complete thuisbatterij-installatie",
-      lead: "Een thuisbatterij slaat de zonnestroom op die u overdag niet gebruikt, zodat u die 's avonds zelf verbruikt. Wij verzorgen het complete traject: eerst rekenen wij door of het bij u past, daarna controleren wij de meterkast, plaatsen en sluiten wij de batterij aan, stellen hem in en helpen wij u met de registratie.",
+      h1: "Thuisbatterij laten installeren in Utrecht en omgeving",
+      lead: "Een thuisbatterij bewaart de zonnestroom die u overdag overhoudt, zodat u die 's avonds zelf gebruikt. Wij rekenen eerst door of dat bij u past. Daarna regelen wij alles: van de meterkast tot de app en de registratie. Vanaf 1 januari 2027 kunt u niet meer salderen. Uw eigen stroom gebruiken levert dan meestal meer op dan terugleveren.",
       kort: ["Eerst advies op basis van uw eigen verbruik", "Plaatsing, aansluiting, app en uitleg", "Hulp bij de verplichte registratie"],
-      wanneer: ["Uw zonnepanelen leveren overdag veel meer dan u dan gebruikt.", "U gebruikt de meeste stroom 's avonds en 's ochtends.", "U heeft of overweegt een dynamisch energiecontract.", "U wilt voorbereid zijn op het einde van de salderingsregeling."],
-      stappen: [["Advies", "Wij rekenen met uw eigen verbruik en teruglevering door of een batterij bij u past. Past hij niet, dan zeggen wij dat."], ["Meterkastcheck", "Wij controleren aansluiting, hoofdzekering, ruimte in de groepenkast en uw omvormer."], ["Plaatsing", "De batterij komt op een droge, vorstvrije en bereikbare plek, volgens de voorschriften van de fabrikant."], ["Aansluiting", "Wij leggen een eigen groep aan, sluiten de batterij aan en plaatsen de meting."], ["Inbedrijfstelling en app", "Wij nemen de batterij in bedrijf, stellen hem in en zetten de app op uw telefoon."], ["Uitleg", "U krijgt uitleg over de werking, de app en wat u zelf kunt volgen."], ["Registratie", "Wij helpen u met de aanmelding op energieleveren.nl en geven de gegevens die u daarvoor nodig heeft."]],
-      secties: [["Wat verandert er op 1 januari 2027?", `<p>Tot die datum mag u teruggeleverde stroom wegstrepen tegen afgenomen stroom: salderen. Op 1 januari 2027 vervalt die regeling. U betaalt dan de volle prijs voor afgenomen stroom en krijgt voor teruggeleverde stroom een terugleververgoeding van uw energieleverancier. Tot 2030 is die wettelijk minimaal de helft van het kale leveringstarief; leveranciers mogen daarnaast terugleverkosten rekenen. Zelf gebruiken levert per saldo daardoor meer op dan terugleveren.</p>`],
-        ["Voor wie het loont, en voor wie niet", `<p>Een batterij loont vooral als uw panelen overdag veel overschot hebben en u 's avonds veel verbruikt. Hij levert weinig op bij weinig panelen, bij een laag jaarverbruik, of als u overdag al veel zelf gebruikt, bijvoorbeeld door thuiswerken of een auto die overdag laadt. Beloftes over terugverdientijd doen wij niet: die hangt af van energieprijzen die niemand kan voorspellen.</p>`],
+      wanneer: ["Uw zonnepanelen leveren overdag veel meer dan u dan gebruikt.", "U gebruikt de meeste stroom 's avonds en 's ochtends.", "U heeft of overweegt een dynamisch energiecontract.", "U wilt meer van uw eigen zonnestroom gebruiken nu salderen stopt."],
+      stappen: [["Advies", "Wij rekenen met uw eigen verbruik en teruglevering door of een batterij bij u past. Past hij niet, dan zeggen wij dat."], ["Meterkastcheck", "Wij controleren uw aansluiting, de hoofdzekering, de ruimte in de groepenkast en de omvormer (het apparaat dat zonnestroom geschikt maakt voor uw huis)."], ["Plaatsing", "De batterij komt op een droge, vorstvrije en bereikbare plek, volgens de voorschriften van de fabrikant."], ["Aansluiting", "De batterij krijgt een eigen groep: een stroomkring met een eigen beveiliging. Daarna sluiten wij hem aan en plaatsen wij de meting."], ["Aanzetten en app", "Wij zetten de batterij aan, stellen hem in en zetten de app op uw telefoon."], ["Uitleg", "U krijgt uitleg over de werking, de app en wat u zelf kunt volgen."], ["Registratie", "Wij helpen u met de aanmelding op energieleveren.nl en geven de gegevens die u daarvoor nodig heeft."]],
+      secties: [["Wat betekent het einde van salderen?", `<p>Salderen is teruggeleverde stroom wegstrepen tegen de stroom die u afneemt. Vanaf 1 januari 2027 kan dat niet meer. U betaalt dan de volle prijs voor stroom van het net en krijgt een vergoeding voor wat u teruglevert.</p>
+<p>Tot 2030 is die vergoeding volgens de wet minimaal de helft van het kale leveringstarief: de stroomprijs zonder belastingen. Uw leverancier mag ook terugleverkosten rekenen. Zelf gebruiken levert daardoor meestal meer op dan terugleveren.</p>`],
+        ["Voor wie het loont, en voor wie niet", `<p>Een batterij loont vooral als uw panelen overdag veel overschot hebben en u 's avonds veel verbruikt. Hij levert weinig op bij weinig panelen, bij een laag jaarverbruik, of als u overdag al veel zelf gebruikt, bijvoorbeeld door thuiswerken of een auto die overdag laadt. Wij beloven geen terugverdientijd, omdat energieprijzen veranderen.</p>`],
         ["1-fase of 3-fase", `<p>Kleinere batterijen werken op één fase. Voor grotere vermogens is een 3-fase aansluiting nodig; zie <a href="/meterkast/3-fase/">3-fase voorbereiding</a>. Op een foto van uw meterkast zien wij wat u heeft.</p>`],
         ["Veilige plaatsing", `<p>Een thuisbatterij hoort op een droge, vorstvrije plek die bereikbaar blijft, zoals een garage, bijkeuken of technische ruimte, en niet in een vluchtroute. De fabrikant schrijft voor welke afstanden en welke ondergrond nodig zijn. Wij volgen die voorschriften.</p>`],
         ["Merk en type", `${h.partner}`],
         ["Na de installatie: wat u zelf ziet", `<p>In de app ziet u hoeveel zonnestroom de batterij opslaat, hoeveel u daarna zelf verbruikt en hoe vol de batterij is. Zo kunt u na een paar weken beoordelen hoe de batterij in uw situatie werkt. Heeft u een dynamisch energiecontract, dan kunt u in veel apps instellen dat de batterij ook op goedkope uren laadt. Wij lopen die instellingen bij de oplevering met u door.</p>`]],
-      inbegrepen: ["Advies op basis van uw verbruik", "Controle van meterkast, aansluiting en omvormer", "Plaatsing en aansluiting op een eigen groep", "Energiemeter of koppeling met de slimme meter", "Inbedrijfstelling, app en uitleg", "Hulp bij de registratie op energieleveren.nl"],
+      inbegrepen: ["Advies op basis van uw verbruik", "Controle van meterkast, aansluiting en omvormer", "Plaatsing en aansluiting op een eigen groep", "Energiemeter of koppeling met de slimme meter", "Aanzetten, app instellen en uitleg", "Hulp bij de registratie op energieleveren.nl"],
       prijs: [["batterij", "De batterij zelf: capaciteit, vermogen en merk"], ["meterkast", "Aanpassingen aan de meterkast"], ["cable", "De afstand tussen meterkast en batterij"], ["gauge", "De meting en de koppeling met uw omvormer"]],
-      veilig: "Een thuisbatterij slaat veel energie op: daarom krijgt hij een eigen groep met passende beveiliging en volgen wij de plaatsingsvoorschriften van de fabrikant tot op de centimeter.",
-      vragen: [["Kan een thuisbatterij ook zonder zonnepanelen?", "Technisch wel: hij laadt dan op goedkope uren en ontlaadt op dure. Dat heeft alleen zin met een dynamisch energiecontract."], ["Moet mijn meterkast worden aangepast?", "Vaak in beperkte mate: de batterij krijgt een eigen groep. Is de kast vol of verouderd, dan wordt hij uitgebreid of vervangen."], ["Moet ik de batterij aanmelden?", "Ja, op energieleveren.nl, net als zonnepanelen. Wij helpen u daarbij."], ["Kan ik later capaciteit bijplaatsen?", "Bij veel systemen met extra modules. Geef het aan bij uw aanvraag als u die mogelijkheid wilt openhouden."], ["Hoe lang duurt de installatie?", "Meestal één dag, als de meterkast niet eerst hoeft te worden aangepast."]],
+      veilig: "Een thuisbatterij slaat veel energie op: daarom krijgt hij een eigen groep met passende beveiliging en volgen wij de plaatsingsvoorschriften van de fabrikant precies.",
+      vragen: [["Kan een thuisbatterij ook zonder zonnepanelen?", "Technisch wel: hij laadt dan op goedkope uren en ontlaadt op dure. Dat heeft alleen zin met een dynamisch energiecontract."], ["Moet mijn meterkast worden aangepast?", `Soms. De batterij heeft een eigen groep nodig. Is er geen plek, dan kunnen wij uw <a href="/meterkast/groepenkast-uitbreiden/">groepenkast uitbreiden</a>.`], ["Moet ik de batterij aanmelden?", `Ja, op <a href="https://www.energieleveren.nl/">energieleveren.nl</a>, net als zonnepanelen. Wij geven u de gegevens en helpen u erbij.`], ["Kan ik later capaciteit bijplaatsen?", "Bij veel systemen met extra modules. Geef het aan bij uw aanvraag als u die mogelijkheid wilt openhouden."], ["Hoe lang duurt de installatie?", "Meestal één dag, als de meterkast niet eerst hoeft te worden aangepast."], ["Krijg ik garantie?", `Ja, ${esc(cfg.garantieArbeid)} op het installatiewerk. Op de batterij zelf geldt de garantie van de fabrikant.`]],
       verwant: ["laadpaal", "3-fase", "groepenkast-uitbreiden"], lezen: ["meterkast-geschikt-laadpaal-thuisbatterij", "1-fase-of-3-fase"] }
   ];
 
   const byKey = {}; D.forEach(d => byKey[d.key] = d);
-  groepen.forEach(g => g.items = D.filter(d => d.groep === g.key));
+  groepen.forEach(g => g.items = D.filter(d => d.groep === g.key).sort((a, b) => (a.volgorde || 0) - (b.volgorde || 0)));
   return { groepen, diensten: D, byKey };
 };
