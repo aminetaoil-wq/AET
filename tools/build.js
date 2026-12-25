@@ -228,7 +228,7 @@ ${zk ? `<label>${F.zwerk}<select id="zwerk">${F.zwerkOpties.map(o => `<option>${
 <div class="row"><label>${F.zloc}<input id="zloc" autocomplete="address-level2" placeholder="${F.zlocPh}"></label><label>${F.zper}<input id="zper" placeholder="${F.zperPh}"></label></div>` : ""}
 <label id="l-pc"${zk ? " hidden" : ""}>${F.pc(st)}<input id="pc" autocomplete="postal-code" placeholder="1234 AB"></label>
 <div class="row" id="inst"><label id="l-aansl">${F.aansl}<select id="aansl">${F.aanslOpties.map(o => `<option>${o}</option>`).join("")}</select></label><label id="l-zon">${F.zon}<select id="zon">${F.zonOpties.map(o => `<option>${o}</option>`).join("")}</select></label></div>
-<label>${zk ? F.toelZk : F.toel}<textarea id="msg" rows="4" placeholder="${st ? F.ph.st : zk ? F.ph.zk : F.ph.std}"></textarea></label>
+<label>${zk ? F.toelZk : st ? F.toelSt : F.toel}<textarea id="msg" rows="4" placeholder="${st ? F.ph.st : zk ? F.ph.zk : F.ph.std}"></textarea></label>
 ${up && !st ? `<label>${F.bijlagen(zk)}<input id="files" type="file" multiple accept="image/jpeg,image/png,image/heic,.heic,.pdf"><span class="err" id="e-files" role="alert"></span></label>` : ""}
 <button class="btn" type="submit">${st ? F.knop.st : zk ? F.knop.zk : F.knop.std}</button>
 <p class="small">${F.privacy(st)} <a href="${t.privacyUrl}">${F.privacyLink}</a>.</p>

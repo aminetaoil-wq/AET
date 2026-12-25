@@ -18,7 +18,7 @@ module.exports = function (c) {
 <ol class="crumbs"><li><a href="/">Home</a></li>${(o.crumbs || [[o.crumb]]).map(k => k[1] ? `<li><a href="${k[1]}">${k[0]}</a></li>` : `<li>${k[0]}</li>`).join("")}</ol>
 <h1>${o.h1}</h1>
 <p class="lead">${o.lead}</p>
-${knop ? `<div class="cta"><a class="btn" href="#offerte">${o.knop || "Maak een afspraak"}</a>${o.geenTerug ? "" : `<a class="btn ghost" href="/contact/#terugbellen">Bel mij terug</a>`}</div>` : ""}
+${knop ? `<div class="cta"><a class="btn" href="#offerte">${o.knop || "Offerte aanvragen"}</a>${o.geenTerug ? "" : `<a class="btn ghost" href="/contact/#terugbellen">Bel mij terug</a>`}</div>` : ""}
 </div></div>`;
   const { groepen, diensten: DL, byKey } = c.dd;
   const rel = d => `<a class="rel" href="${d.url}"><span class="ic">${ico(d.icon)}</span>${d.menu}<span class="arr">${ico("arrow")}</span></a>`;
@@ -33,7 +33,7 @@ ${knop ? `<div class="cta"><a class="btn" href="#offerte">${o.knop || "Maak een 
   const side = (kort, knop) => `<aside class="side" aria-label="In het kort">
 <h2>In het kort</h2>
 <ul class="checks">${kort.map(k => `<li>${k}</li>`).join("")}</ul>
-<a class="btn" href="#offerte">${knop || "Maak een afspraak"}</a>
+<a class="btn" href="#offerte">${knop || "Offerte aanvragen"}</a>
 <a class="btn line" href="/contact/#terugbellen">Bel mij terug</a>
 <div class="sidec"><a href="mailto:${esc(cfg.email)}">${ico("mail")}${esc(cfg.email)}</a></div>
 </aside>`;
@@ -167,16 +167,16 @@ ${projecten.length > 3 ? `<div class="cta"><a class="btn line" href="/projecten/
 </div></section>\n\n` : "";
 
   const groepBlok = g => `<article class="card groep">${g.foto ? `<div class="kfoto">${foto(g.foto, "kaart")}</div>` : `<span class="ic">${ico(g.icon)}</span>`}<h3><a href="${g.url}">${g.label}</a></h3><p>${g.intro}</p>
-<ul class="links">${g.items.filter(d => !d.uitgelicht).map(d => `<li><a href="${d.url}">${d.menu}${ico("arrow")}</a></li>`).join("")}${g.key === "elektra" ? `<li><a href="/zakelijk/#utiliteitsbouw">Utiliteitsbouw${ico("arrow")}</a></li>` : ""}</ul></article>`;
+<ul class="links">${g.items.map(d => `<li><a href="${d.url}">${d.menu}${ico("arrow")}</a></li>`).join("")}</ul></article>`;
   const tb = byKey.thuisbatterij;
 
   const home = `
 <div class="hero has-foto" id="top">${foto("groepenkast-abb", "hero", { cls: "bg", eager: true })}<div class="wrap">
 <div>
-<div class="eyebrow">Elektrotechniek · Utrecht · Amersfoort · Amsterdam</div>
-<h1>Elektrotechniek, goed geregeld.<br><em>Van meterkast tot thuisbatterij.</em></h1>
-<p class="lead"><strong>Vakkundige installatie. Duidelijke afspraken. Eén aanspreekpunt.</strong> Elektra aanleggen, groepenkasten, laadpalen en complete thuisbatterij-installaties, voor particulieren en zakelijke opdrachtgevers.${cfg.reactietijd ? " U krijgt " + esc(cfg.reactietijd) + " een reactie." : ""}</p>
-<div class="cta"><a class="btn" href="#offerte">Maak een afspraak</a><a class="btn ghost" href="/contact/#terugbellen">Bel mij terug</a></div>
+<h1>Elektricien in Utrecht<br><em>en omgeving</em></h1>
+<p class="lead">Groepenkast, laadpaal of thuisbatterij: u weet vooraf wat het kost, en u krijgt een installatie die bij oplevering is doorgemeten.${cfg.reactietijd ? " U krijgt " + esc(cfg.reactietijd) + " een reactie." : ""}</p>
+<div class="cta"><a class="btn" href="#offerte">Offerte aanvragen</a><a class="btn ghost" href="/contact/#terugbellen">Bel mij terug</a></div>
+<p class="heronoot">Installatiebedrijf? <a href="/zakelijk/">Bekijk zakelijke inhuur</a></p>
 </div>
 </div></div>
 
@@ -186,28 +186,27 @@ ${kern.map(t => `<li>${(t[3] && normLogo(t[3], 40)) || `<span class="ic">${ico(t
 
 <section id="over"><div class="wrap two">
 <div><span class="kicker">Over ${naam}</span>
-<h2>Een elektricien die vooraf zegt wat het kost</h2>
-<p class="sub">${naam} verzorgt elektrotechnische installaties voor particulieren en levert capaciteit in onderaanneming. Wij leggen elektra aan, vervangen en breiden groepenkasten uit en installeren laadpalen en thuisbatterijen. U krijgt vooraf een vaste prijs, één vast aanspreekpunt en een installatie die bij de oplevering is doorgemeten.</p>
-<div class="cta"><a class="btn" href="/contact/#terugbellen">Bel mij terug</a><a class="btn line" href="/over/">Meer over ${naam}</a></div>
+<h2>Vaste prijs, duidelijke afspraken</h2>
+<p class="sub">${naam} legt elektra aan, vernieuwt groepenkasten en installeert laadpalen en thuisbatterijen. In de offerte staat precies wat wij doen en wat het kost. U heeft persoonlijk contact, van aanvraag tot oplevering.</p>
+<div class="cta"><a class="btn line" href="/over/">Meer over ${naam}</a></div>
 </div>
-<div class="card"><h3>Waarom ${naam}</h3>
-<ul class="checks"><li>Gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon</li><li>Werkt volgens NEN 1010</li>${cfg.erkendLeerbedrijf ? `<li>Erkend leerbedrijf (SBB), <a href="/stage/">stage lopen</a></li>` : ""}<li>Meerwerk alleen na uw akkoord</li></ul></div>
+<div class="card"><h3>Zo werken wij</h3>
+<ul class="checks"><li><strong>Veilig gewerkt:</strong> door een gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon</li><li><strong>Volgens de norm aangelegd:</strong> NEN 1010, de Nederlandse standaard voor elektra</li><li><strong>Geen verrassingen:</strong> meerwerk alleen na uw akkoord</li><li><strong>${esc(cfg.garantieArbeid)} garantie</strong> op het installatiewerk</li></ul></div>
 </div></section>
 
 <section class="alt" id="keurmerk"><div class="wrap">
-<div class="shead"><span class="kicker">Keurmerk en normen</span><h2>Veilig werk volgens de geldende normen</h2>
-<p class="sub">Twee normen bepalen hoe wij werken: hoe een installatie moet worden aangelegd, en hoe je er veilig aan werkt.</p></div>
+<div class="shead"><span class="kicker">Normen</span><h2>Veilig en volgens de norm</h2></div>
 <div class="grid two">
-<article class="card">${normLogo("NEN 3140", 64) || `<span class="ic">${ico("shield")}</span>`}<h3>NEN 3140</h3><p>De norm voor het veilig werken aan en het beheer van elektrische installaties. De werkzaamheden van ${naam} worden uitgevoerd door een gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon.</p></article>
-<article class="card">${normLogo("NEN 1010", 64) || `<span class="ic">${ico("doc")}</span>`}<h3>NEN 1010</h3><p>De norm met de veiligheidseisen voor het ontwerpen en aanleggen van laagspanningsinstallaties, zoals de elektra in uw woning of bedrijfspand. Elke installatie wordt aangelegd volgens NEN 1010 en doorgemeten opgeleverd.</p></article>
+<article class="card">${normLogo("NEN 3140", 64) || `<span class="ic">${ico("shield")}</span>`}<h3>NEN 3140</h3><p>Wij werken veilig aan uw installatie, volgens de regels voor werken aan elektra.</p></article>
+<article class="card">${normLogo("NEN 1010", 64) || `<span class="ic">${ico("doc")}</span>`}<h3>NEN 1010</h3><p>Elke installatie leggen wij aan volgens de Nederlandse norm. Voor de oplevering meten wij alles door.</p></article>
 </div>
-<div class="cta"><a class="btn line" href="/keurmerk/">Meer lezen</a></div>
+<div class="cta"><a class="btn line" href="/keurmerk/">Lees hoe wij veilig werken</a></div>
 </div></section>
 
 <section id="diensten"><div class="wrap">
-<div class="shead"><span class="kicker">Diensten</span><h2>Elektrotechnisch werk voor woning en bedrijf</h2>
+<div class="shead"><span class="kicker">Diensten</span><h2>Onze diensten in Utrecht en omgeving</h2>
 <p class="sub">Bij elke dienst leest u wat wij doen, hoe het werk verloopt en waar de prijs van afhangt.</p></div>
-<a class="uitgelicht" href="${tb.url}"><span class="ic">${ico("batterij")}</span><span><span class="kicker">Uitgelicht</span><b>${tb.menu}</b><span>${tb.kaart} Eerst rekenen wij door of een batterij bij uw verbruik past.</span></span><span class="more">Lees hoe het werkt${ico("arrow")}</span></a>
+<a class="uitgelicht" href="${tb.url}"><span class="ic">${ico("batterij")}</span><span><span class="kicker">Uitgelicht</span><b>${tb.service}</b><span>${tb.kaart} Eerst rekenen wij door of een batterij bij uw verbruik past. Vanaf 1 januari 2027 kunt u niet meer salderen. Benieuwd wat dat voor u betekent?</span></span><span class="more">Bekijk de thuisbatterij-installatie${ico("arrow")}</span></a>
 <div class="grid three">
 ${groepen.map(groepBlok).join("\n")}
 </div>
@@ -217,19 +216,19 @@ ${groepen.map(groepBlok).join("\n")}
 <div class="shead"><span class="kicker">Werkwijze</span><h2>Van aanvraag tot oplevering</h2>
 <p class="sub">Vier stappen, met vooraf duidelijkheid over werkzaamheden, prijs en planning.</p></div>
 <ol class="steps">
-<li><b>Aanvraag</b><span>U maakt een afspraak of vraagt een terugbelverzoek aan en stuurt foto's van uw meterkast mee.</span></li>
+<li><b>Aanvraag</b><span>U vraagt een offerte aan of vraagt ons om u terug te bellen. Foto's van uw meterkast kunt u per e-mail sturen.</span></li>
 <li><b>Offerte met vaste prijs</b><span>U ontvangt een vrijblijvende offerte met de werkzaamheden, de materialen, de prijs en de planning.</span></li>
 <li><b>Installatie</b><span>Wij voeren het werk uit op de afgesproken datum. Meerwerk alleen na uw akkoord.</span></li>
-<li><b>Meting en oplevering</b><span>Wij meten en testen de installatie en leveren op met uitleg over het gebruik.</span></li>
+<li><b>Meting en oplevering</b><span>Wij meten en testen de installatie en leggen uit hoe alles werkt. U krijgt ${esc(cfg.garantieArbeid)} garantie op het werk.</span></li>
 </ol></div></section>
 
 <section id="voor-wie"><div class="wrap">
 <div class="shead"><span class="kicker">Zakelijk</span><h2>Ook voor installatiebedrijven en leveranciers</h2></div>
 <div class="grid two">
-<article class="card"><span class="ic">${ico("grid")}</span><h3>Onderaanneming en utiliteitsbouw</h3><p>Voor installatiebedrijven, projectorganisaties en leveranciers van laadpalen en thuisbatterijen. Per klus of per project, landelijk.</p>
-<div class="cta"><a class="btn" href="/zakelijk/#offerte">Project bespreken</a><a class="btn line" href="/zakelijk/">Zakelijke dienstverlening</a></div></article>
-<article class="card"><span class="ic">${ico("tag")}</span><h3>Laadpaal met zakelijke verrekening</h3><p>Rijdt u een auto van de zaak? Een laadpaal thuis die elke laadbeurt registreert, zodat uw werkgever de stroom kan vergoeden.</p>
-<div class="cta"><a class="btn line" href="/laadpaal/zakelijk-verrekenen/">Zakelijk verrekenen</a></div></article>
+<article class="card"><span class="ic">${ico("grid")}</span><h3>Onderaanneming en utiliteitsbouw</h3><p>Wij werken als onderaannemer voor installatiebedrijven, projectorganisaties en leveranciers van laadpalen en thuisbatterijen. Dat kan per klus of per project, door heel Nederland.</p>
+<div class="cta"><a class="btn" href="/zakelijk/#offerte">Project bespreken</a><a class="btn line" href="/zakelijk/">Bekijk zakelijke inhuur</a><a class="btn line" href="/zakelijk/#utiliteitsbouw">Utiliteitsbouw</a></div></article>
+<article class="card"><span class="ic">${ico("tag")}</span><h3>Zakelijk laden verrekenen</h3><p>Rijdt u een auto van de zaak? Een laadpaal thuis die elke laadbeurt registreert, zodat uw werkgever de stroom kan vergoeden.</p>
+<div class="cta"><a class="btn line" href="/laadpaal/zakelijk-verrekenen/">Bekijk hoe het werkt</a></div></article>
 </div></div></section>
 
 ${reviewsBlok}${projectenBlok}${merkenBlok}
@@ -265,7 +264,7 @@ ${faq(homeFaq)}
 ${cfg.erkendLeerbedrijf ? `
 <h2>Erkend leerbedrijf (SBB)</h2>
 <p>${naam} is door SBB erkend als leerbedrijf. Wij leiden studenten elektrotechniek op in de praktijk. <a href="/stage/">Meer over stage lopen</a>.</p>` : ""}
-<div class="cta"><a class="btn" href="/contact/">Maak een afspraak</a><a class="btn line" href="/contact/#terugbellen">Bel mij terug</a></div>` });
+<div class="cta"><a class="btn" href="/contact/">Offerte aanvragen</a><a class="btn line" href="/contact/#terugbellen">Bel mij terug</a></div>` });
 
   /* ---------- Contact ---------- */
   const contact = `${phead({ crumb: "Contact", h1: "Contact: afspraak maken of teruggebeld worden", lead: `Maak een afspraak of vraag een offerte aan via het formulier. Liever eerst even overleggen? Laat uw telefoonnummer achter, dan bellen wij u terug.` }, false)}
@@ -357,7 +356,7 @@ ${cfg.erkendLeerbedrijf ? `
 <h2>Werkgebied</h2>
 <p>Particulier: ${stedenOmg(3)}. Zakelijk: landelijk op projectbasis.</p>
 ${cfg.googleProfiel ? `<h2>Reviews</h2>\n<p><a href="${esc(cfg.googleProfiel)}" rel="noopener">Lees de reviews op Google</a>.</p>` : ""}
-<div class="cta"><a class="btn" href="/contact/">Maak een afspraak</a><a class="btn line" href="/zakelijk/#offerte">Zakelijke aanvraag</a></div>` });
+<div class="cta"><a class="btn" href="/contact/">Offerte aanvragen</a><a class="btn line" href="/zakelijk/#offerte">Zakelijke aanvraag</a></div>` });
 
   /* ---------- Stage ---------- */
   const stage = svc({ key: "stage", crumb: "Stage", knop: "Aanmelden voor een stage", geenRelated: true, geenTerug: true,

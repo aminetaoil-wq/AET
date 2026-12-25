@@ -335,3 +335,6 @@ nav>a,.ddb{padding:14px 12px;font-size:17px;border-bottom:1px solid var(--line);
 .phead .lead span[lang] a{color:#fff}
 /* Compacte desktopnavigatie zodat logo, menu, afspraakknop en taalknop passen (NL en EN) */
 @media(min-width:1300px){header .wrap{padding:0 20px}.bar{gap:14px}nav>a,.ddb{padding:8px 8px}nav .btn{padding:10px 14px;margin-left:6px}.lang{margin-left:6px;padding:8px 10px}}
+
+/* Ronde 5: zakelijke verwijzing onder de knoppen in de hero */
+.heronoot{margin:18px 0 0;font-size:16px;color:#dbe7f3}.heronoot a{color:#fff;text-decoration:underline;text-underline-offset:3px}
