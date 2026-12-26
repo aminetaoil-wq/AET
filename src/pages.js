@@ -134,7 +134,7 @@ ${normen}` });
 
 <h2>Hieraan herkent u een verouderde meterkast</h2>
 <ul class="checks"><li>U heeft nog smeltzekeringen (stoppen) in plaats van automaten.</li><li>Er ontbreekt een aardlekschakelaar, of er hangen meer dan vier groepen aan één aardlekschakelaar.</li><li>Dezelfde groep valt regelmatig uit.</li><li>Er is geen plek meer voor een extra groep.</li></ul>
-${callout("<strong>Worden onderdelen warm, zijn ze verkleurd of ruikt u een brandlucht?</strong> Schakel de groep dan uit en laat de kast controleren.")}
+${callout("<strong>Ruikt u een brandlucht of worden onderdelen heet?</strong> Zet de hoofdschakelaar uit en bel een storingsdienst. Ziet u rook of vuur, bel dan 112. Zijn onderdelen alleen verkleurd, laat de kast dan snel controleren.")}
 
 <h2>Wat doet de netbeheerder en wat doen wij?</h2>
 <p>De netbeheerder is eigenaar van de aansluitkabel, de hoofdzekering en de meter. Een zwaardere aansluiting of 3-fase vraagt u aan via mijnaansluiting.nl. Alles achter de meter is ons werk: hoofdschakelaar, aardlekschakelaars, groepen en bedrading.</p>
@@ -151,11 +151,11 @@ ${normen}` });
   const homeFaq = [
     ["Is mijn meterkast geschikt voor een laadpaal, inductiekookplaat of thuisbatterij?", `Dat hangt af van uw aansluiting (1-fase of 3-fase), de waarde van uw hoofdzekering en de vrije ruimte in uw groepenkast. Apparaten met een hoog vermogen krijgen elk een eigen groep. Mail een foto van uw meterkast naar <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>, dan krijgt u een eerste inschatting. Meer op de pagina <a href="/meterkast/">meterkast</a>.`],
     ["Wat kost een elektricien?", `Dat verschilt per opdracht. De prijs bestaat uit materiaal, arbeid en eventuele reiskosten. Het aantal groepen of aansluitpunten, de lengte van de leidingen en aanpassingen aan uw meterkast bepalen het grootste deel. U ontvangt vooraf een vrijblijvende offerte met een vaste prijs.`],
-    ["Geeft u garantie?", `Ja. Op het uitgevoerde werk geeft ${naam} ${esc(cfg.garantieArbeid)} garantie na oplevering: gebreken die door de uitvoering komen, lossen wij kosteloos op. Op materiaal zoals groepenkasten, automaten, laadpalen en thuisbatterijen geldt de garantie van de fabrikant; wij regelen die voor u als er iets mis is. De volledige voorwaarden staan in onze <a href="/algemene-voorwaarden/">algemene voorwaarden</a>.`],
+    ["Geeft u garantie?", `Ja. Op het uitgevoerde werk geeft ${naam} ${esc(cfg.garantieArbeid)} garantie na oplevering: gebreken die door de uitvoering komen, lossen wij kosteloos op. Op materiaal zoals groepenkasten, automaten, laadpalen en thuisbatterijen geldt de garantie van de fabrikant; wij regelen die voor u als er iets mis is. De volledige voorwaarden krijgt u bij de offerte. Eerder inzien kan ook: zie <a href="/algemene-voorwaarden/">algemene voorwaarden</a>.`],
     ["Wat gebeurt er als er meerwerk nodig is?", `Komt er tijdens het werk iets onverwachts naar voren, dan bespreken wij dat eerst met u. Meerwerk voeren wij alleen uit na uw akkoord.`],
     ["Kunt u mij terugbellen?", `Ja. Laat via een <a href="/contact/#terugbellen">terugbelverzoek</a> uw naam, telefoonnummer en voorkeurstijd achter, dan bellen wij u terug.`],
     ["In welk gebied bent u actief?", `Voor particulieren in ${cfg.steden.map(esc).join(", ")} en omliggende plaatsen. Zakelijk: landelijk op projectbasis.`],
-    [`Welke kwalificaties heeft ${naam}?`, `De werkzaamheden van ${naam} worden uitgevoerd door een gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon. Elke installatie wordt aangelegd volgens NEN 1010, de norm voor elektrische installaties in Nederland. Bij oplevering meten en testen wij alles door.`],
+    [`Welke kwalificaties heeft ${naam}?`, `De werkzaamheden van ${naam} worden uitgevoerd door een gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon. Elke installatie wordt aangelegd volgens NEN 1010, de norm voor elektrische installaties in Nederland. Voor de oplevering meten en testen wij ons werk.`],
     ["Werkt u ook als onderaannemer?", `Ja, voor installatiebedrijven en voor leveranciers van thuisbatterijen en laadpalen, per klus of per project. Zie <a href="/zakelijk/">Zakelijk</a>.`]
   ].concat(cfg.startTermijn ? [["Hoe snel kunt u starten?", esc(cfg.startTermijn)]] : []);
 
@@ -246,10 +246,10 @@ ${faq(homeFaq)}
 
 <h2 class="metlogo">${normLogo("NEN 1010", 64)}<span>NEN 1010: een veilige installatie</span></h2>
 <p>NEN 1010 bevat de veiligheidseisen voor elektra in woningen en bedrijfspanden. De norm regelt bijvoorbeeld de beveiliging van groepen, de dikte van kabels en de eisen voor badkamers en buiten.</p>
-<ul class="checks"><li>Wij leggen elke installatie aan volgens NEN 1010.</li><li>Voor de oplevering meten wij alles door, van groepenkast tot stopcontact.</li></ul>
+<ul class="checks"><li>Wij leggen elke installatie aan volgens NEN 1010.</li><li>Voor de oplevering meten wij alles door wat wij hebben aangelegd of aangepast.</li></ul>
 
 <h2>Wat u terugziet bij de oplevering</h2>
-<ul class="checks"><li>De installatie is doorgemeten en elke aardlekschakelaar is getest.</li><li>Een bijgewerkt groepenoverzicht in de meterkast.</li><li>Uitleg over het gebruik van wat er is aangelegd.</li><li>${esc(cfg.garantieArbeid)} garantie op het installatiewerk.</li></ul>
+<ul class="checks"><li>Ons werk is doorgemeten en de aardlekschakelaars die erbij horen, zijn getest.</li><li>Een bijgewerkt groepenoverzicht, als er groepen zijn bijgekomen of veranderd.</li><li>Uitleg over het gebruik van wat er is aangelegd.</li><li>${esc(cfg.garantieArbeid)} garantie op het installatiewerk.</li></ul>
 <p>Lees ook <a href="/over/">wie wij zijn en hoe wij werken</a>.</p>
 
 <h2>Veelgestelde vragen</h2>
@@ -261,7 +261,7 @@ ${faq([
 
 ${cfg.erkendLeerbedrijf ? `
 <h2>Erkend leerbedrijf (SBB)</h2>
-<p>${naam} is door SBB erkend als leerbedrijf. Wij leiden studenten elektrotechniek op in de praktijk. <a href="/stage/">Meer over stage lopen</a>.</p>` : ""}
+<p>${naam} is door SBB erkend als leerbedrijf.${cfg.stageOpen ? ` Wij leiden studenten elektrotechniek op in de praktijk. <a href="/stage/">Meer over stage lopen</a>.` : ""}</p>` : ""}
 <div class="cta"><a class="btn" href="/contact/">Offerte aanvragen</a><a class="btn line" href="/contact/#terugbellen">Bel mij terug</a></div>` });
 
   /* ---------- Contact ---------- */
@@ -292,7 +292,7 @@ ${cfg.erkendLeerbedrijf ? `
   /* ---------- Zakelijk ---------- */
   const zakelijk = svc({ key: "zakelijk", crumb: "Zakelijk", knop: "Project bespreken",
     h1: "Onderaanneming elektrotechniek, per klus of per project",
-    lead: `Heeft u tijdelijk extra vakbekwame mensen nodig? ${naam} werkt als onderaannemer voor installatiebedrijven, projectorganisaties en leveranciers van laadpalen, zonnestroomsystemen en thuisbatterijen. Wij werken zelfstandig en leveren op met een meetrapport.`,
+    lead: `Heeft u tijdelijk extra vakbekwame capaciteit nodig? ${naam} werkt als onderaannemer voor installatiebedrijven, projectorganisaties en leveranciers van laadpalen, zonnestroomsystemen en thuisbatterijen. Wij werken zelfstandig en leveren op met een meetrapport.`,
     kort: ["Elektromonteur inhuren per klus of per project", "Landelijk op projectbasis", "Zelfstandige uitvoering volgens afspraak", "Meetrapport bij oplevering"],
     body: `<h2>Wat u kunt inhuren</h2>
 <h3>Groepenkasten en verdeelinrichtingen</h3>
@@ -317,7 +317,7 @@ ${cfg.erkendLeerbedrijf ? `
 <h2>Verloop van een inzet</h2>
 <ol class="steps v">
 <li><b>Intake</b><span>U deelt de opdracht, de locatie, tekeningen en de gewenste periode. Wij stemmen af wat er moet gebeuren en wie het materiaal levert.</span></li>
-<li><b>Planning</b><span>U ontvangt een voorstel met inzet, planning en tarief. Meerwerk en afwijkingen melden wij altijd vooraf.</span></li>
+<li><b>Planning</b><span>U ontvangt een voorstel met inzet, planning en tarief. Meerwerk voeren wij alleen uit na uw akkoord.</span></li>
 <li><b>Uitvoering</b><span>Zelfstandige uitvoering volgens afspraak en volgens NEN 1010. U heeft persoonlijk contact over de voortgang.</span></li>
 <li><b>Oplevering</b><span>De installatie wordt doorgemeten en getest. U ontvangt het meetrapport en de afgesproken opleverdocumentatie.</span></li>
 </ol>
@@ -347,7 +347,7 @@ ${cfg.erkendLeerbedrijf ? `
 <ul class="checks"><li>Vooraf een offerte met een vaste scope en een vaste prijs.</li><li>Meerwerk alleen na overleg en uw akkoord.</li><li>Persoonlijk contact van aanvraag tot oplevering.</li><li>${esc(cfg.garantieArbeid)} garantie op het installatiewerk.</li><li>Werkzaamheden volgens NEN 1010.</li><li>Elke installatie wordt bij de oplevering doorgemeten en getest, met uitleg over het gebruik.</li></ul>
 
 <h2>Kwalificaties</h2>
-<ul class="checks"><li>Gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon.</li><li>Werkt volgens NEN 1010.</li>${cfg.erkendLeerbedrijf ? `<li>Erkend leerbedrijf (SBB). Wij leiden studenten elektrotechniek op in de praktijk. <a href="/stage/">Meer over stage lopen</a>.</li>` : ""}</ul>
+<ul class="checks"><li>Gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon.</li><li>Werkt volgens NEN 1010.</li>${cfg.erkendLeerbedrijf ? `<li>Erkend leerbedrijf (SBB).${cfg.stageOpen ? ` Wij leiden studenten elektrotechniek op in de praktijk. <a href="/stage/">Meer over stage lopen</a>.` : ""}</li>` : ""}</ul>
 
 <h2>Ervaring</h2>
 <p>Ervaring met verdeelinrichtingen, laadpaalinstallaties, thuisbatterijen, verlichting en schakelmateriaal.</p>
@@ -418,27 +418,49 @@ ${kb.clusters.map(([key, titel]) => { const lijst = kb.artikelen.filter(a => a.c
 
   /* ---------- Privacy ---------- */
   const privacy = tekst({ crumb: "Privacyverklaring", h1: "Privacyverklaring",
-    lead: `Laatst bijgewerkt: november 2026. Hier leest u hoe ${naam} met uw gegevens omgaat.`,
+    lead: `Hier leest u welke gegevens ${naam} van u gebruikt, waarvoor, en wat uw rechten zijn. Laatst bijgewerkt: 26 december 2026.`,
     body: `<h2>Wie is verantwoordelijk?</h2>
-<p>${naam}${cfg.kvk ? " (KvK " + esc(cfg.kvk) + ")" : ""}${cfg.vestigingsplaats ? ", gevestigd in " + esc(cfg.vestigingsplaats) + "," : ""} is verantwoordelijk voor de verwerking van uw gegevens. U bereikt ons via ${mail}.</p>
-<h2>Welke gegevens verwerken wij?</h2>
-<ul class="checks"><li>Uw naam, e-mailadres, telefoonnummer en postcode.</li><li>Bij zakelijke aanvragen uw bedrijfsnaam.</li><li>Gegevens over uw installatie: het type aansluiting, of u zonnepanelen heeft en wat u in de toelichting vermeldt.</li><li>Foto's die u ons stuurt, bijvoorbeeld van uw meterkast.</li></ul>
-<h2>Waarvoor en op welke grondslag?</h2>
+<p>${naam}${cfg.kvk ? " (KvK " + esc(cfg.kvk) + ")" : ""}${cfg.vestigingsplaats ? ", gevestigd in " + esc(cfg.vestigingsplaats) + "," : ""} is verantwoordelijk voor uw gegevens. Heeft u een vraag over uw privacy? Mail naar ${mail}.</p>
+<h2>Welke gegevens gebruiken wij?</h2>
 <ul class="checks">
-<li><strong>Reageren op uw aanvraag en een offerte maken.</strong> Grondslag: stappen op uw verzoek vóór het sluiten van een overeenkomst.</li>
-<li><strong>De werkzaamheden uitvoeren.</strong> Grondslag: uitvoering van de overeenkomst.</li>
-<li><strong>Factureren en de administratie voeren.</strong> Grondslag: wettelijke verplichting.</li>
+<li><strong>Bij een offerteaanvraag:</strong> uw naam, e-mailadres, telefoonnummer, postcode, het onderwerp en uw toelichting. Soms ook uw type aansluiting en of u zonnepanelen heeft.</li>
+<li><strong>Bij een zakelijke aanvraag:</strong> ook uw bedrijfsnaam, de projectlocatie en de gewenste periode.</li>
+<li><strong>Bij een terugbelverzoek:</strong> uw naam, telefoonnummer, voorkeurstijd en eventueel het onderwerp.</li>
+<li><strong>Als u ons mailt:</strong> uw bericht en de foto's die u meestuurt, bijvoorbeeld van uw meterkast.</li>
+<li><strong>Bij een opdracht:</strong> ook het adres waar wij werken, onze afspraken, meetgegevens en de factuur.</li>
 </ul>
-<h2>Hoe lang bewaren wij uw gegevens?</h2>
-<ul class="checks"><li>Aanvragen zonder opdracht, inclusief meegestuurde foto's: ${esc(cfg.bewaartermijn)} na ons laatste contact.</li><li>Gegevens en foto's van uitgevoerde opdrachten: zolang dat nodig is voor garantie en nazorg.</li><li>Facturen en administratie: 7 jaar, volgens de fiscale bewaarplicht.</li></ul>
-<h2>Met wie delen wij uw gegevens?</h2>
-<p>Wij verkopen uw gegevens niet. Wij maken gebruik van deze dienstverleners:</p>
-<ul class="checks">${cfg.emailprovider === "Microsoft" ? "<li><strong>Microsoft 365:</strong> onze e-mail. Aanvragen en foto's die u mailt, staan in deze mailbox.</li>" : "<li><strong>Onze e-mailprovider:</strong> aanvragen en foto's die u mailt, staan in onze mailbox.</li>"}<li><strong>GitHub (GitHub Pages):</strong> de hosting van deze website. GitHub legt bij elk bezoek technische gegevens vast, zoals uw IP-adres, voor de beveiliging.</li>${cfg.formulierEndpoint && cfg.formulierdienst ? `<li><strong>${esc(cfg.formulierdienst)}:</strong> verstuurt de inhoud van onze formulieren naar onze mailbox en bewaart een kopie in ons account.</li>` : ""}<li><strong>Onze boekhouder:</strong> voor de administratie.</li></ul>
-<p>${cfg.emailprovider === "Microsoft" ? `GitHub, Microsoft${cfg.formulierEndpoint && cfg.formulierdienst ? " en " + esc(cfg.formulierdienst) : ""} zijn Amerikaanse bedrijven` : cfg.formulierEndpoint && cfg.formulierdienst ? `GitHub en ${esc(cfg.formulierdienst)} zijn Amerikaanse bedrijven` : "GitHub is een Amerikaans bedrijf"}; uw gegevens kunnen daardoor buiten de Europese Unie worden verwerkt. Verder delen wij gegevens alleen als de wet dat vereist.</p>
+<p>U bent niet verplicht om gegevens te geven. Zonder uw contactgegevens kunnen wij alleen geen offerte maken of u terugbellen.</p>
+<h2>Waarvoor gebruiken wij ze?</h2>
+<ul class="checks">
+<li><strong>Uw vraag beantwoorden, terugbellen en een offerte maken.</strong> Grondslag: u vraagt ons hierom, voordat u een overeenkomst sluit.</li>
+<li><strong>Het werk uitvoeren en garantie geven.</strong> Grondslag: de overeenkomst met u.</li>
+<li><strong>Contact met contactpersonen van bedrijven.</strong> Grondslag: ons gerechtvaardigd belang om zakelijk samen te werken.</li>
+<li><strong>Facturen en administratie.</strong> Grondslag: een wettelijke plicht.</li>
+</ul>
+<p>Wij gebruiken uw gegevens niet voor reclame en nemen geen automatische besluiten over u.</p>
+<h2>Hoe lang bewaren wij ze?</h2>
+<ul class="checks">
+<li><strong>Aanvragen zonder opdracht:</strong> tot ${esc(cfg.bewaartermijn)} na ons laatste contact.</li>
+<li><strong>Uitgevoerd werk, met foto's en meetgegevens:</strong> zolang dat nodig is voor garantie en nazorg.</li>
+<li><strong>Facturen en administratie:</strong> 7 jaar, omdat de Belastingdienst dat vereist.</li>
+</ul>
+<h2>Met wie delen wij ze?</h2>
+<p>Wij verkopen uw gegevens niet. Wij delen ze alleen met:</p>
+<ul class="checks">${cfg.formulierEndpoint && cfg.formulierdienst ? `
+<li><strong>${esc(cfg.formulierdienst)}:</strong> stuurt ingevulde formulieren naar onze mailbox en bewaart een kopie in ons account.</li>` : ""}
+<li><strong>Onze e-mailproviders${cfg.emailprovider ? `, waaronder ${esc(cfg.emailprovider)}` : ""}:</strong> aanvragen, berichten en foto's staan in onze mailbox.</li>
+<li><strong>GitHub:</strong> hier staat deze website. GitHub legt bij elk bezoek technische gegevens vast, zoals uw IP-adres, voor de beveiliging.</li>
+<li><strong>Onze boekhouding en de Belastingdienst:</strong> voor facturen en administratie.</li>
+<li><strong>Een leverancier, fabrikant of netbeheerder:</strong> alleen als dat nodig is voor uw opdracht of garantie.</li>
+</ul>
+<h2>Gegevens buiten Europa</h2>
+<p>Sommige van deze diensten zijn Amerikaans, zoals ${[cfg.formulierEndpoint && cfg.formulierdienst, cfg.emailprovider].filter(Boolean).map(esc).concat("GitHub").join(", ").replace(/, ([^,]*)$/, " en $1")}. Uw gegevens kunnen daardoor in de Verenigde Staten staan. Deze bedrijven gebruiken daarvoor regelingen die de Europese privacywet toestaat: het privacykader tussen de EU en de VS of de modelcontracten van de Europese Commissie.</p>
 <h2>Cookies</h2>
-<p>Deze website plaatst geen cookies en gebruikt geen tracking of statistieken.</p>
+<p>Deze website plaatst geen cookies en houdt geen bezoekersstatistieken bij.</p>
 <h2>Uw rechten</h2>
-<p>U kunt ons vragen om inzage, correctie of verwijdering van uw gegevens, of bezwaar maken tegen de verwerking. Stuur daarvoor een e-mail. Wij reageren binnen een maand. Komt u er met ons niet uit, dan kunt u een klacht indienen bij de Autoriteit Persoonsgegevens.</p>` });
+<p>U mag ons vragen om:</p>
+<ul class="checks"><li>uw gegevens in te zien of te laten verbeteren</li><li>uw gegevens te laten verwijderen</li><li>het gebruik tijdelijk te beperken</li><li>uw gegevens aan u of een ander over te dragen</li><li>te stoppen met gebruik op basis van ons gerechtvaardigd belang</li></ul>
+<p>Mail uw verzoek naar ${mail}. U krijgt binnen een maand antwoord. Komen wij er samen niet uit, dan kunt u een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl/">Autoriteit Persoonsgegevens</a>.</p>` });
 
   /* ---------- Algemene voorwaarden ---------- */
   const voorwaarden = tekst({ crumb: "Algemene voorwaarden", h1: "Algemene voorwaarden",
@@ -476,7 +498,10 @@ ${groepRelated}`;
     { path: "zakelijk/", form: true, zakelijk: true, dienst: "Zakelijke inhuur", type: "bedrijf", service: "Elektromonteur inhuren als onderaannemer", crumb: "Zakelijk", body: zakelijk,
       title: `Elektromonteur inhuren en utiliteitsbouw | ${H}`,
       desc: `Elektromonteur inhuren of elektra in de utiliteitsbouw? Onderaanneming voor installatiebedrijven en leveranciers, per klus of project, landelijk.` },
-  ].concat(cfg.erkendLeerbedrijf ? [
+  ].concat(!cfg.stageOpen ? [
+    { path: "stage/", noindex: true, crumb: "Stage", body: kaal("Op dit moment geen stageplek", `Wij zoeken nu geen stagiair. ${naam} blijft wel een door SBB erkend leerbedrijf.`, "", "Naar de homepage"),
+      title: `Stage | ${H}`, desc: "Op dit moment hebben wij geen stageplek." }
+  ] : cfg.erkendLeerbedrijf ? [
     { path: "stage/", form: true, stage: true, dienst: "Stage", crumb: "Stage", body: stage,
       title: `Stage elektrotechniek regio Utrecht | ${H}`,
       desc: `Stage lopen in de elektrotechniek? ${H} is erkend leerbedrijf (SBB) in de regio Utrecht, Amersfoort en Amsterdam. Meld je aan via het formulier.` }

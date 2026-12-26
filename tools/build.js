@@ -244,7 +244,7 @@ function footer(p, Lg) {
 <div class="fgrid">
 <div><a class="flogo" href="${t.pre}" aria-label="${esc(cfg.handelsnaam)}"><img src="/assets/logo.jpg" alt="" width="420" height="194" loading="lazy"></a><p>${esc(f.over(Lg.c.stedenOmg(3)))}</p></div>
 <div><h2 class="fh">${f.diensten}</h2><ul>${Lg.groepen.filter(g => g.overzicht).map(g => `<li><a href="${g.url}">${esc(g.label)}</a></li>`).join("")}${f.dienstLinks.map(li).join("")}</ul></div>
-<div><h2 class="fh">${f.info}</h2><ul>${f.infoLinks.map(li).join("")}${cfg.erkendLeerbedrijf ? li(f.stage) : ""}${f.legal.map(li).join("")}</ul></div>
+<div><h2 class="fh">${f.info}</h2><ul>${f.infoLinks.map(li).join("")}${cfg.erkendLeerbedrijf && cfg.stageOpen ? li(f.stage) : ""}${f.legal.map(li).join("")}</ul></div>
 <div><h2 class="fh">${f.contact}</h2><ul><li>${mail}</li>${f.contactLinks.map(li).join("")}</ul></div>
 </div>
 <div class="legal"><span>© <span id="y">${new Date().getFullYear()}</span> ${esc(cfg.handelsnaam)}${cfg.kvk ? ` · ${f.kvk} ${esc(cfg.kvk)}` : ""}${cfg.btw ? ` · ${f.btw} ${esc(cfg.btw)}` : ""} · ${mail}</span><a href="#top">${f.boven}</a></div>
