@@ -194,9 +194,8 @@ function header(p, Lg) {
 <a class="logo" href="${t.pre}" aria-label="${esc(cfg.handelsnaam)}, ${t.logoAria}">${logoSvg}</a>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">${t.menu}</button>
 <nav id="nav" aria-label="${t.navAria}">
-${a(n.keurmerk)}
 ${Lg.groepen.map(groep).join("\n")}
-${projecten.length ? a(n.projecten) : ""}${a(n.zakelijk)}${a(n.kennisbank)}${a(n.contact)}<a class="btn" href="${afs}">${t.afspraak}</a>
+${projecten.length ? a(n.projecten) : ""}${a(n.zakelijk)}${a(n.kennisbank)}${a(n.keurmerk)}${a(n.contact)}<a class="btn" href="${afs}">${t.afspraak}</a>
 </nav>${taalknop(p, Lg)}</div></header>`;
 }
 

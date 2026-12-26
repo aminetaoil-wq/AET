@@ -153,11 +153,11 @@ ${normen}` });
     ["Wat kost een elektricien?", `Dat verschilt per opdracht. De prijs bestaat uit materiaal, arbeid en eventuele reiskosten. Het aantal groepen of aansluitpunten, de lengte van de leidingen en aanpassingen aan uw meterkast bepalen het grootste deel. U ontvangt vooraf een vrijblijvende offerte met een vaste prijs.`],
     ["Geeft u garantie?", `Ja. Op het uitgevoerde werk geeft ${naam} ${esc(cfg.garantieArbeid)} garantie na oplevering: gebreken die door de uitvoering komen, lossen wij kosteloos op. Op materiaal zoals groepenkasten, automaten, laadpalen en thuisbatterijen geldt de garantie van de fabrikant; wij regelen die voor u als er iets mis is. De volledige voorwaarden staan in onze <a href="/algemene-voorwaarden/">algemene voorwaarden</a>.`],
     ["Wat gebeurt er als er meerwerk nodig is?", `Komt er tijdens het werk iets onverwachts naar voren, dan bespreken wij dat eerst met u. Meerwerk voeren wij alleen uit na uw akkoord.`],
-    ["Kan ik gebeld worden in plaats van zelf te bellen?", `Ja. Laat via een <a href="/contact/#terugbellen">terugbelverzoek</a> uw naam, telefoonnummer en voorkeurstijd achter, dan bellen wij u terug.`],
-    ["In welk gebied zijn jullie actief?", `Voor particulieren in ${cfg.steden.map(esc).join(", ")} en omliggende plaatsen. Zakelijk: landelijk op projectbasis.`],
+    ["Kunt u mij terugbellen?", `Ja. Laat via een <a href="/contact/#terugbellen">terugbelverzoek</a> uw naam, telefoonnummer en voorkeurstijd achter, dan bellen wij u terug.`],
+    ["In welk gebied bent u actief?", `Voor particulieren in ${cfg.steden.map(esc).join(", ")} en omliggende plaatsen. Zakelijk: landelijk op projectbasis.`],
     [`Welke kwalificaties heeft ${naam}?`, `De werkzaamheden van ${naam} worden uitgevoerd door een gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon. Elke installatie wordt aangelegd volgens NEN 1010, de norm voor elektrische installaties in Nederland. Bij oplevering meten en testen wij alles door.`],
-    ["Werken jullie ook als onderaannemer?", `Ja, voor installatiebedrijven en voor leveranciers van thuisbatterijen en laadpalen, per klus of per project. Zie <a href="/zakelijk/">Zakelijk</a>.`]
-  ].concat(cfg.startTermijn ? [["Hoe snel kunnen jullie starten?", esc(cfg.startTermijn)]] : []);
+    ["Werkt u ook als onderaannemer?", `Ja, voor installatiebedrijven en voor leveranciers van thuisbatterijen en laadpalen, per klus of per project. Zie <a href="/zakelijk/">Zakelijk</a>.`]
+  ].concat(cfg.startTermijn ? [["Hoe snel kunt u starten?", esc(cfg.startTermijn)]] : []);
 
   const reviewsBlok = reviews.length ? `<section id="reviews"><div class="wrap">
 <div class="shead"><span class="kicker">Ervaringen</span><h2>Wat klanten zeggen</h2></div>
@@ -188,25 +188,6 @@ ${projecten.length > 3 ? `<div class="cta"><a class="btn line" href="/projecten/
 ${kern.map(t => `<li>${(t[3] && normLogo(t[3], 40)) || `<span class="ic">${ico(t[0])}</span>`}<span><b>${t[1]}</b>${t[2] ? `<span>${t[2]}</span>` : ""}</span></li>`).join("\n")}
 </ul></div></div>
 
-<section id="over"><div class="wrap two">
-<div><span class="kicker">Over ${naam}</span>
-<h2>Vaste prijs, duidelijke afspraken</h2>
-<p class="sub">${naam} legt elektra aan, vernieuwt groepenkasten en installeert laadpalen en thuisbatterijen. In de offerte staat precies wat wij doen en wat het kost. U heeft persoonlijk contact, van aanvraag tot oplevering.</p>
-<div class="cta"><a class="btn line" href="/over/">Meer over ${naam}</a></div>
-</div>
-<div class="card"><h3>Zo werken wij</h3>
-<ul class="checks"><li><strong>Veilig gewerkt:</strong> door een gediplomeerd, ervaren NEN 3140 Vakbekwaam Persoon</li><li><strong>Volgens de norm aangelegd:</strong> NEN 1010, de Nederlandse standaard voor elektra</li><li><strong>Geen verrassingen:</strong> meerwerk alleen na uw akkoord</li><li><strong>${esc(cfg.garantieArbeid)} garantie</strong> op het installatiewerk</li></ul></div>
-</div></section>
-
-<section class="alt" id="keurmerk"><div class="wrap">
-<div class="shead"><span class="kicker">Normen</span><h2>Veilig en volgens de norm</h2></div>
-<div class="grid two">
-<article class="card">${normLogo("NEN 3140", 64) || `<span class="ic">${ico("shield")}</span>`}<h3>NEN 3140</h3><p>Wij werken veilig aan uw installatie, volgens de regels voor werken aan elektra.</p></article>
-<article class="card">${normLogo("NEN 1010", 64) || `<span class="ic">${ico("doc")}</span>`}<h3>NEN 1010</h3><p>Elke installatie leggen wij aan volgens de Nederlandse norm. Voor de oplevering meten wij alles door.</p></article>
-</div>
-<div class="cta"><a class="btn line" href="/keurmerk/">Lees hoe wij veilig werken</a></div>
-</div></section>
-
 <section id="diensten"><div class="wrap">
 <div class="shead"><span class="kicker">Diensten</span><h2>Onze diensten in Utrecht en omgeving</h2>
 <p class="sub">Bij elke dienst leest u wat wij doen, hoe het werk verloopt en waar de prijs van afhangt.</p></div>
@@ -216,7 +197,17 @@ ${groepen.map(groepBlok).join("\n")}
 </div>
 </div></section>
 
-<section class="alt" id="werkwijze"><div class="wrap">
+<section class="alt" id="over"><div class="wrap two">
+<div><span class="kicker">Over ${naam}</span>
+<h2>Vaste prijs, duidelijke afspraken</h2>
+<p class="sub">${naam} legt elektra aan, vernieuwt groepenkasten en installeert laadpalen en thuisbatterijen. In de offerte staat precies wat wij doen en wat het kost. U heeft persoonlijk contact, van aanvraag tot oplevering.</p>
+<div class="cta"><a class="btn line" href="/over/">Meer over ${naam}</a></div>
+</div>
+<div class="card"><h3>Zo werken wij</h3>
+<ul class="checks"><li><strong>Geen verrassingen:</strong> meerwerk alleen na uw akkoord</li><li><strong>Uitleg bij de oplevering:</strong> u weet hoe alles werkt</li><li><strong>${esc(cfg.garantieArbeid)} garantie</strong> op het installatiewerk</li><li><strong>Veilig en volgens de norm:</strong> <a href="/keurmerk/">lees hoe wij veilig werken</a></li></ul></div>
+</div></section>
+
+<section id="werkwijze"><div class="wrap">
 <div class="shead"><span class="kicker">Werkwijze</span><h2>Van aanvraag tot oplevering</h2>
 <p class="sub">Vier stappen, met vooraf duidelijkheid over werkzaamheden, prijs en planning.</p></div>
 <ol class="steps">
@@ -226,14 +217,11 @@ ${groepen.map(groepBlok).join("\n")}
 <li><b>Meting en oplevering</b><span>Wij meten en testen de installatie en leggen uit hoe alles werkt. U krijgt ${esc(cfg.garantieArbeid)} garantie op het werk.</span></li>
 </ol></div></section>
 
-<section id="voor-wie"><div class="wrap">
-<div class="shead"><span class="kicker">Zakelijk</span><h2>Ook voor installatiebedrijven en leveranciers</h2></div>
-<div class="grid two">
-<article class="card"><span class="ic">${ico("grid")}</span><h3>Onderaanneming en utiliteitsbouw</h3><p>Wij werken als onderaannemer voor installatiebedrijven, projectorganisaties en leveranciers van laadpalen en thuisbatterijen. Dat kan per klus of per project, door heel Nederland.</p>
-<div class="cta"><a class="btn" href="/zakelijk/#offerte">Project bespreken</a><a class="btn line" href="/zakelijk/">Bekijk zakelijke inhuur</a><a class="btn line" href="/zakelijk/#utiliteitsbouw">Utiliteitsbouw</a></div></article>
-<article class="card"><span class="ic">${ico("tag")}</span><h3>Zakelijk laden verrekenen</h3><p>Rijdt u een auto van de zaak? Een laadpaal thuis die elke laadbeurt registreert, zodat uw werkgever de stroom kan vergoeden.</p>
-<div class="cta"><a class="btn line" href="/laadpaal/zakelijk-verrekenen/">Bekijk hoe het werkt</a></div></article>
-</div></div></section>
+<section class="alt" id="voor-wie"><div class="wrap">
+<div class="shead"><span class="kicker">Zakelijk</span><h2>Ook voor installatiebedrijven en leveranciers</h2>
+<p class="sub">Wij werken als onderaannemer voor installatiebedrijven, projectorganisaties en leveranciers van laadpalen en thuisbatterijen. Dat kan per klus of per project, door heel Nederland, ook in de <a href="/zakelijk/#utiliteitsbouw">utiliteitsbouw</a>.</p></div>
+<div class="cta"><a class="btn" href="/zakelijk/#offerte">Project bespreken</a><a class="btn line" href="/zakelijk/">Bekijk zakelijke inhuur</a></div>
+</div></section>
 
 ${reviewsBlok}${projectenBlok}${merkenBlok}
 
@@ -304,7 +292,7 @@ ${cfg.erkendLeerbedrijf ? `
   /* ---------- Zakelijk ---------- */
   const zakelijk = svc({ key: "zakelijk", crumb: "Zakelijk", knop: "Project bespreken",
     h1: "Onderaanneming elektrotechniek, per klus of per project",
-    lead: `Elektrotechnische ondersteuning wanneer u extra vakbekwame capaciteit nodig heeft. ${naam} verzorgt elektrotechnische installaties voor particulieren en levert capaciteit in onderaanneming. Wij werken voor installatiebedrijven, projectorganisaties en leveranciers van laadpalen, zonnestroomsystemen en thuisbatterijen: zelfstandig, volgens afspraak en met meet- en opleverdocumentatie. E-mail: ${mail}.`,
+    lead: `Heeft u tijdelijk extra vakbekwame mensen nodig? ${naam} werkt als onderaannemer voor installatiebedrijven, projectorganisaties en leveranciers van laadpalen, zonnestroomsystemen en thuisbatterijen. Wij werken zelfstandig en leveren op met een meetrapport.`,
     kort: ["Elektromonteur inhuren per klus of per project", "Landelijk op projectbasis", "Zelfstandige uitvoering volgens afspraak", "Meetrapport bij oplevering"],
     body: `<h2>Wat u kunt inhuren</h2>
 <h3>Groepenkasten en verdeelinrichtingen</h3>
