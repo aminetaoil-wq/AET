@@ -134,7 +134,7 @@ ${normen}` });
 
 <h2>Signs of an outdated meter cupboard</h2>
 <ul class="checks"><li>It still has screw-in fuses rather than circuit breakers.</li><li>There is no residual current device (RCD), or more than four circuits share a single RCD.</li><li>The same circuit trips regularly.</li><li>There is no space left for an additional circuit.</li></ul>
-${callout("<strong>Are components warm or discoloured, or can you smell burning?</strong> Switch off the circuit and have the fuse box inspected.")}
+${callout("<strong>Can you smell burning, or do components feel hot?</strong> Turn off the main switch and call an emergency electrician. If you see smoke or fire, call 112. If components are only discoloured, have the fuse box inspected soon.")}
 
 <h2>The grid operator's role, and ours</h2>
 <p>The grid operator owns the service cable, the main fuse and the meter. You apply for a heavier connection or three-phase via mijnaansluiting.nl. Everything behind the meter is our responsibility: the main switch, RCDs, circuits and wiring.</p>
@@ -150,7 +150,7 @@ ${normen}` });
   const homeFaq = [
     ["Is my meter cupboard ready for an EV charger, induction hob or home battery?", `That depends on your supply (single-phase or three-phase), the rating of your main fuse and the space left in your fuse box. Each high-power appliance needs its own circuit. Email a photo of your meter cupboard to <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a> and we'll give you an initial assessment. See also our <a href="/en/fuse-box/">fuse box</a> page.`],
     ["How much does an electrician cost?", `It varies from job to job. The price is made up of materials, labour and any travel costs. Most of it depends on the number of circuits or connection points, the length of the cable runs and any changes to your fuse box. You'll receive a no-obligation quote with a fixed price before any work starts.`],
-    ["Do you offer a guarantee?", `Yes. ${naam} guarantees the work carried out for ${esc(cfg.garantieArbeid).replace("maanden", "months")} from completion: any defects resulting from our workmanship are put right free of charge. Materials such as fuse boxes, circuit breakers, EV chargers and home batteries are covered by the manufacturer's warranty, and we'll handle any claim for you. Full details are in our <a href="/en/terms-and-conditions/">terms and conditions</a>.`],
+    ["Do you offer a guarantee?", `Yes. ${naam} guarantees the work carried out for ${esc(cfg.garantieArbeid).replace("maanden", "months")} from completion: any defects resulting from our workmanship are put right free of charge. Materials such as fuse boxes, circuit breakers, EV chargers and home batteries are covered by the manufacturer's warranty, and we'll handle any claim for you. You receive the full terms with your quote. To see them earlier, go to <a href="/en/terms-and-conditions/">terms and conditions</a>.`],
     ["What happens if extra work is needed?", `If anything unexpected comes up during the work, we discuss it with you first. We never carry out extra work without your approval.`],
     ["Can you call me back?", `Of course. Leave your name, phone number and preferred time via a <a href="/en/contact/#callback">callback request</a> and we'll call you back.`],
     ["Which areas do you cover?", `For residential clients: ${cfg.steden.map(esc).join(", ")} and the surrounding areas. For businesses: nationwide, on a project basis.`],
@@ -245,10 +245,10 @@ ${faq(homeFaq)}
 
 <h2 class="metlogo">${normLogo("NEN 1010", 64)}<span>NEN 1010: a safe installation</span></h2>
 <p>NEN 1010 contains the safety requirements for electrical installations in homes and business premises. It covers, for example, how circuits are protected, how thick cables must be and what applies in bathrooms and outdoors.</p>
-<ul class="checks"><li>We build every installation to NEN 1010.</li><li>Before handover we test everything, from the fuse box to the sockets.</li></ul>
+<ul class="checks"><li>We build every installation to NEN 1010.</li><li>Before handover we test everything we have installed or modified.</li></ul>
 
 <h2>What you can expect on completion</h2>
-<ul class="checks"><li>The installation has been tested and every RCD has been checked.</li><li>An up-to-date circuit chart in your meter cupboard.</li><li>A clear explanation of how to use everything that has been installed.</li><li>${parseInt(cfg.garantieArbeid, 10)}-month guarantee on our installation work.</li></ul>
+<ul class="checks"><li>Our work has been tested, along with the RCDs that protect it.</li><li>An updated circuit chart, if circuits have been added or changed.</li><li>A clear explanation of how to use everything that has been installed.</li><li>${parseInt(cfg.garantieArbeid, 10)}-month guarantee on our installation work.</li></ul>
 <p>Read more <a href="/en/about/">about us and how we work</a>.</p>
 
 <h2>Frequently asked questions</h2>
@@ -260,7 +260,7 @@ ${faq([
 
 ${cfg.erkendLeerbedrijf ? `
 <h2>SBB-accredited training company</h2>
-<p>${naam} is accredited by SBB as a training company. We train electrical engineering students on the job. <a href="/en/internship/">More about internships</a>.</p>` : ""}
+<p>${naam} is accredited by SBB as a training company.${cfg.stageOpen ? ` We train electrical engineering students on the job. <a href="/en/internship/">More about internships</a>.` : ""}</p>` : ""}
 <div class="cta"><a class="btn" href="/en/contact/">Request a quote</a><a class="btn line" href="/en/contact/#callback">Request a callback</a></div>` });
 
   /* ---------- Contact ---------- */
@@ -291,7 +291,7 @@ ${cfg.erkendLeerbedrijf ? `
   /* ---------- Business ---------- */
   const zakelijk = svc({ key: "zakelijk", crumb: "Business", knop: "Discuss your project",
     h1: "Electrical subcontracting, per job or per project",
-    lead: `Need extra skilled electricians for a while? ${naam} works as a subcontractor for installation companies, project organisations and suppliers of EV chargers, solar PV systems and home batteries. We work independently and hand over with a test report.`,
+    lead: `Need extra skilled capacity for a while? ${naam} works as a subcontractor for installation companies, project organisations and suppliers of EV chargers, solar PV systems and home batteries. We work independently and hand over with a test report.`,
     kort: ["Electricians for hire, per job or per project", "Nationwide, on a project basis", "Independent working, as agreed", "Test report on completion"],
     body: `<h2>What you can hire us for</h2>
 <h3>Fuse boxes and distribution boards</h3>
@@ -316,7 +316,7 @@ ${cfg.erkendLeerbedrijf ? `
 <h2>How an assignment works</h2>
 <ol class="steps v">
 <li><b>Briefing</b><span>You share the scope, location, drawings and preferred period. Together we agree what needs to be done and who supplies the materials.</span></li>
-<li><b>Planning</b><span>You receive a proposal covering capacity, schedule and rate. Any extra work or deviations are always flagged in advance.</span></li>
+<li><b>Planning</b><span>You receive a proposal covering capacity, schedule and rate. Extra work is only carried out with your approval.</span></li>
 <li><b>Execution</b><span>Independent working, as agreed and to NEN 1010. You deal with us directly throughout.</span></li>
 <li><b>Completion</b><span>The installation is fully tested. You receive the test report and the agreed completion records.</span></li>
 </ol>
@@ -346,7 +346,7 @@ ${cfg.erkendLeerbedrijf ? `
 <ul class="checks"><li>A quote with a fixed scope and fixed price before we start.</li><li>Extra work only after consultation and with your approval.</li><li>You deal with us directly, from enquiry to completion.</li><li>${parseInt(cfg.garantieArbeid, 10)}-month guarantee on our installation work.</li><li>All work carried out to NEN 1010.</li><li>Every installation is fully tested on completion, with an explanation of how to use it.</li></ul>
 
 <h2>Qualifications</h2>
-<ul class="checks"><li>Experienced, qualified NEN 3140 Skilled Person.</li><li>Every installation built to NEN 1010.</li>${cfg.erkendLeerbedrijf ? `<li>SBB-accredited training company: we train electrical engineering students on the job. <a href="/en/internship/">More about internships</a>.</li>` : ""}</ul>
+<ul class="checks"><li>Experienced, qualified NEN 3140 Skilled Person.</li><li>Every installation built to NEN 1010.</li>${cfg.erkendLeerbedrijf ? `<li>SBB-accredited training company${cfg.stageOpen ? `: we train electrical engineering students on the job. <a href="/en/internship/">More about internships</a>.` : "."}</li>` : ""}</ul>
 
 <h2>Experience</h2>
 <p>Experience with distribution boards, EV charger installations, home batteries, lighting and switchgear.</p>
@@ -418,28 +418,50 @@ ${kb.clusters.map(([key, titel]) => { const lijst = kb.artikelen.filter(a => a.c
 
   /* ---------- Privacy ---------- */
   const privacy = tekst({ crumb: "Privacy statement", h1: "Privacy statement",
-    lead: `Last updated: November 2026. This statement explains how ${naam} handles your personal data.`,
+    lead: `This statement explains which personal data ${naam} uses, what for, and what your rights are. Last updated: 26 December 2026.`,
     body: `${vertaling}
 <h2>Who is responsible?</h2>
-<p>${naam}${cfg.kvk ? " (Chamber of Commerce no. " + esc(cfg.kvk) + ")" : ""}${cfg.vestigingsplaats ? ", based in " + esc(cfg.vestigingsplaats) + "," : ""} is the controller responsible for processing your personal data. You can contact us at ${mail}.</p>
-<h2>What data do we process?</h2>
-<ul class="checks"><li>Your name, email address, phone number and postcode.</li><li>For business enquiries, your company name.</li><li>Details of your installation: the type of supply, whether you have solar panels and anything you include in your message.</li><li>Photos you send us, for example of your meter cupboard.</li></ul>
-<h2>Purposes and legal basis</h2>
+<p>${naam}${cfg.kvk ? " (Chamber of Commerce no. " + esc(cfg.kvk) + ")" : ""}${cfg.vestigingsplaats ? ", based in " + esc(cfg.vestigingsplaats) + "," : ""} is the controller of your personal data. Do you have a question about your privacy? Email ${mail}.</p>
+<h2>What data do we use?</h2>
 <ul class="checks">
-<li><strong>Responding to your enquiry and preparing a quote.</strong> Legal basis: taking steps at your request prior to entering into a contract.</li>
-<li><strong>Carrying out the work.</strong> Legal basis: performance of a contract.</li>
-<li><strong>Invoicing and bookkeeping.</strong> Legal basis: compliance with a legal obligation.</li>
+<li><strong>Quote requests:</strong> your name, email address, phone number, postcode, the subject and your message. In some cases also your type of supply and whether you have solar panels.</li>
+<li><strong>Business enquiries:</strong> also your company name, the project location and the preferred period.</li>
+<li><strong>Callback requests:</strong> your name, phone number, preferred time and, if you provide it, the subject.</li>
+<li><strong>Emails to us:</strong> your message and any photos you send, for example of your meter cupboard.</li>
+<li><strong>Jobs:</strong> also the address where we work, our agreements, test results and the invoice.</li>
 </ul>
-<h2>How long do we keep your data?</h2>
-<ul class="checks"><li>Enquiries that do not lead to an order, including any photos: ${esc(cfg.bewaartermijn).replace("maanden", "months")} after our last contact.</li><li>Data and photos relating to completed work: for as long as needed for the guarantee and aftercare.</li><li>Invoices and accounting records: 7 years, as required by Dutch tax law.</li></ul>
-<h2>Who do we share your data with?</h2>
-<p>We never sell your data. We use the following service providers:</p>
-<ul class="checks">${cfg.emailprovider === "Microsoft" ? "<li><strong>Microsoft 365:</strong> our email provider. Enquiries and photos you email us are stored in this mailbox.</li>" : "<li><strong>Our email provider:</strong> enquiries and photos you email us are stored in our mailbox.</li>"}<li><strong>GitHub (GitHub Pages):</strong> the host of this website. GitHub logs technical data on every visit, such as your IP address, for security purposes.</li>${cfg.formulierEndpoint && cfg.formulierdienst ? `<li><strong>${esc(cfg.formulierdienst)}:</strong> forwards the content of our forms to our mailbox and keeps a copy in our account.</li>` : ""}<li><strong>Our accountant:</strong> for bookkeeping purposes.</li></ul>
-<p>${cfg.emailprovider === "Microsoft" ? `GitHub, Microsoft${cfg.formulierEndpoint && cfg.formulierdienst ? " and " + esc(cfg.formulierdienst) : ""} are US companies` : cfg.formulierEndpoint && cfg.formulierdienst ? `GitHub and ${esc(cfg.formulierdienst)} are US companies` : "GitHub is a US company"}, so your data may be processed outside the European Union. We only share data with other parties where the law requires it.</p>
+<p>You are not obliged to provide any data. Without your contact details, however, we cannot prepare a quote or call you back.</p>
+<h2>What do we use it for?</h2>
+<ul class="checks">
+<li><strong>Answering your question, calling you back and preparing a quote.</strong> Legal basis: steps taken at your request before entering into a contract.</li>
+<li><strong>Carrying out the work and honouring the guarantee.</strong> Legal basis: our contract with you.</li>
+<li><strong>Contact with representatives of companies.</strong> Legal basis: our legitimate interest in doing business together.</li>
+<li><strong>Invoices and bookkeeping.</strong> Legal basis: a legal obligation.</li>
+</ul>
+<p>We do not use your data for advertising and we do not make automated decisions about you.</p>
+<h2>How long do we keep it?</h2>
+<ul class="checks">
+<li><strong>Enquiries that do not lead to a job:</strong> up to ${esc(cfg.bewaartermijn).replace("maanden", "months")} after our last contact.</li>
+<li><strong>Completed work, including photos and test results:</strong> for as long as needed for the guarantee and aftercare.</li>
+<li><strong>Invoices and accounting records:</strong> 7 years, as required by Dutch tax law.</li>
+</ul>
+<h2>Who do we share it with?</h2>
+<p>We never sell your data. We only share it with:</p>
+<ul class="checks">${cfg.formulierEndpoint && cfg.formulierdienst ? `
+<li><strong>${esc(cfg.formulierdienst)}:</strong> sends completed forms to our mailbox and keeps a copy in our account.</li>` : ""}
+<li><strong>Our email providers${cfg.emailprovider ? `, including ${esc(cfg.emailprovider)}` : ""}:</strong> enquiries, messages and photos are stored in our mailbox.</li>
+<li><strong>GitHub:</strong> hosts this website. GitHub logs technical data on every visit, such as your IP address, for security purposes.</li>
+<li><strong>Our bookkeeping and the Dutch tax authorities:</strong> for invoices and accounting records.</li>
+<li><strong>A supplier, manufacturer or grid operator:</strong> only where needed for your job or guarantee.</li>
+</ul>
+<h2>Data outside Europe</h2>
+<p>Some of these services are American, such as ${[cfg.formulierEndpoint && cfg.formulierdienst, cfg.emailprovider].filter(Boolean).map(esc).concat("GitHub").join(", ").replace(/, ([^,]*)$/, " and $1")}. Your data may therefore be stored in the United States. These companies rely on arrangements permitted by European privacy law: the EU-US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
 <h2>Cookies</h2>
-<p>This website does not use cookies, tracking or analytics.</p>
+<p>This website does not use cookies and does not keep visitor statistics.</p>
 <h2>Your rights</h2>
-<p>You have the right to access, correct or delete your personal data, and to object to its processing. To exercise these rights, please send us an email. We will respond within one month. If we cannot resolve your concern, you have the right to lodge a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>` });
+<p>You may ask us to:</p>
+<ul class="checks"><li>show you your data or correct it</li><li>delete your data</li><li>temporarily restrict its use</li><li>transfer your data to you or someone else</li><li>stop using data on the basis of our legitimate interest</li></ul>
+<p>Email your request to ${mail}. You will receive a reply within one month. If we cannot resolve it together, you can file a complaint with the <a href="https://www.autoriteitpersoonsgegevens.nl/en">Dutch Data Protection Authority</a> (Autoriteit Persoonsgegevens).</p>` });
 
   /* ---------- Terms and conditions ---------- */
   const voorwaarden = tekst({ crumb: "Terms and conditions", h1: "Terms and conditions",
@@ -477,7 +499,10 @@ ${groepRelated}`;
     { id: "zakelijk/", path: "en/business/", form: true, zakelijk: true, dienst: "Subcontracting / electrician hire", type: "bedrijf", service: "Electrical subcontracting", crumb: "Business", body: zakelijk,
       title: `Electrical subcontracting & commercial | ${H}`,
       desc: `Electricians for hire and electrical work in commercial buildings. Subcontracting for installation companies and suppliers, per job or project, nationwide.` },
-  ].concat(cfg.erkendLeerbedrijf ? [
+  ].concat(!cfg.stageOpen ? [
+    { id: "stage/", path: "en/internship/", noindex: true, crumb: "Internship", body: kaal("No internship available at the moment", `We are not looking for an intern right now. ${naam} remains an SBB-accredited training company.`, "", "Back to the homepage"),
+      title: `Internship | ${H}`, desc: "We have no internship available at the moment." }
+  ] : cfg.erkendLeerbedrijf ? [
     { id: "stage/", path: "en/internship/", form: true, stage: true, dienst: "Internship", crumb: "Internship", body: stage,
       title: `Electrical engineering internship | ${H}`,
       desc: `Looking for an electrical engineering internship? ${H} is an SBB-accredited training company in the Utrecht, Amersfoort and Amsterdam region.` }

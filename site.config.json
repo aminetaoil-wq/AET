@@ -47,6 +47,7 @@
   "formulierdienst": "Formspree",
   "formulierUpload": false,
   "erkendLeerbedrijf": true,
+  "stageOpen": false,
   "googleProfiel": "",
   "profielen": []
 }
