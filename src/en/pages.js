@@ -152,7 +152,7 @@ ${normen}` });
     ["How much does an electrician cost?", `It varies from job to job. The price is made up of materials, labour and any travel costs. Most of it depends on the number of circuits or connection points, the length of the cable runs and any changes to your fuse box. You'll receive a no-obligation quote with a fixed price before any work starts.`],
     ["Do you offer a guarantee?", `Yes. ${naam} guarantees the work carried out for ${esc(cfg.garantieArbeid).replace("maanden", "months")} from completion: any defects resulting from our workmanship are put right free of charge. Materials such as fuse boxes, circuit breakers, EV chargers and home batteries are covered by the manufacturer's warranty, and we'll handle any claim for you. Full details are in our <a href="/en/terms-and-conditions/">terms and conditions</a>.`],
     ["What happens if extra work is needed?", `If anything unexpected comes up during the work, we discuss it with you first. We never carry out extra work without your approval.`],
-    ["Can you call me instead?", `Of course. Leave your name, phone number and preferred time via a <a href="/en/contact/#callback">callback request</a> and we'll call you back.`],
+    ["Can you call me back?", `Of course. Leave your name, phone number and preferred time via a <a href="/en/contact/#callback">callback request</a> and we'll call you back.`],
     ["Which areas do you cover?", `For residential clients: ${cfg.steden.map(esc).join(", ")} and the surrounding areas. For businesses: nationwide, on a project basis.`],
     [`What qualifications does ${naam} have?`, `All work at ${naam} is carried out by an ${VP}. Every installation is built to NEN 1010, the Dutch standard for electrical installations, and fully tested on completion.`],
     ["Do you work as a subcontractor?", `Yes, for installation companies and for suppliers of home batteries and EV chargers, per job or per project. See <a href="/en/business/">Business</a>.`]
@@ -187,25 +187,6 @@ ${projecten.length > 3 ? `<div class="cta"><a class="btn line" href="/en/project
 ${kern.map(t => `<li>${(t[3] && normLogo(t[3], 40)) || `<span class="ic">${ico(t[0])}</span>`}<span><b>${t[1]}</b>${t[2] ? `<span>${t[2]}</span>` : ""}</span></li>`).join("\n")}
 </ul></div></div>
 
-<section id="over"><div class="wrap two">
-<div><span class="kicker">About ${naam}</span>
-<h2>Fixed price, clear agreements</h2>
-<p class="sub">${naam} installs wiring, upgrades fuse boxes and fits EV chargers and home batteries. The quote sets out exactly what we do and what it costs. You deal with us directly, from enquiry to completion.</p>
-<div class="cta"><a class="btn line" href="/en/about/">More about ${naam}</a></div>
-</div>
-<div class="card"><h3>How we work</h3>
-<ul class="checks"><li><strong>Safe working:</strong> by an ${VP}</li><li><strong>Built to standard:</strong> NEN 1010, the Dutch standard for electrical installations</li><li><strong>No surprises:</strong> no extra work without your approval</li><li><strong>${parseInt(cfg.garantieArbeid, 10)}-month guarantee</strong> on our installation work</li></ul></div>
-</div></section>
-
-<section class="alt" id="keurmerk"><div class="wrap">
-<div class="shead"><span class="kicker">Standards</span><h2>Safe and to standard</h2></div>
-<div class="grid two">
-<article class="card">${normLogo("NEN 3140", 64) || `<span class="ic">${ico("shield")}</span>`}<h3>NEN 3140</h3><p>We work on your installation safely, following the rules for electrical work.</p></article>
-<article class="card">${normLogo("NEN 1010", 64) || `<span class="ic">${ico("doc")}</span>`}<h3>NEN 1010</h3><p>Every installation is built to the Dutch standard, and we test everything before handover.</p></article>
-</div>
-<div class="cta"><a class="btn line" href="/en/standards/">How we work safely</a></div>
-</div></section>
-
 <section id="diensten"><div class="wrap">
 <div class="shead"><span class="kicker">Services</span><h2>Our services in Utrecht and the surrounding area</h2>
 <p class="sub">For each service, we explain what we do, how the work is carried out and what determines the price.</p></div>
@@ -215,7 +196,17 @@ ${groepen.map(groepBlok).join("\n")}
 </div>
 </div></section>
 
-<section class="alt" id="how-we-work"><div class="wrap">
+<section class="alt" id="over"><div class="wrap two">
+<div><span class="kicker">About ${naam}</span>
+<h2>Fixed price, clear agreements</h2>
+<p class="sub">${naam} installs wiring, upgrades fuse boxes and fits EV chargers and home batteries. The quote sets out exactly what we do and what it costs. You deal with us directly, from enquiry to completion.</p>
+<div class="cta"><a class="btn line" href="/en/about/">More about ${naam}</a></div>
+</div>
+<div class="card"><h3>How we work</h3>
+<ul class="checks"><li><strong>No surprises:</strong> no extra work without your approval</li><li><strong>Clear handover:</strong> we show you how everything works</li><li><strong>${parseInt(cfg.garantieArbeid, 10)}-month guarantee</strong> on our installation work</li><li><strong>Safe and to standard:</strong> <a href="/en/standards/">see how we work safely</a></li></ul></div>
+</div></section>
+
+<section id="how-we-work"><div class="wrap">
 <div class="shead"><span class="kicker">How we work</span><h2>From enquiry to completion</h2>
 <p class="sub">Four steps, with the scope, price and schedule agreed up front.</p></div>
 <ol class="steps">
@@ -225,14 +216,11 @@ ${groepen.map(groepBlok).join("\n")}
 <li><b>Testing and sign-off</b><span>We test the installation and show you how everything works. Our work comes with a ${parseInt(cfg.garantieArbeid, 10)}-month guarantee.</span></li>
 </ol></div></section>
 
-<section id="voor-wie"><div class="wrap">
-<div class="shead"><span class="kicker">Business</span><h2>For installation companies and suppliers</h2></div>
-<div class="grid two">
-<article class="card"><span class="ic">${ico("grid")}</span><h3>Subcontracting and commercial buildings</h3><p>We work as a subcontractor for installation companies, project organisations and suppliers of EV chargers and home batteries, per job or per project, throughout the Netherlands.</p>
-<div class="cta"><a class="btn" href="/en/business/#offerte">Discuss your project</a><a class="btn line" href="/en/business/">See our subcontracting services</a><a class="btn line" href="/en/business/#commercial-buildings">Commercial buildings</a></div></article>
-<article class="card"><span class="ic">${ico("tag")}</span><h3>Home charging for company cars</h3><p>Drive a company car? A home charger that records every charging session, so your employer can reimburse the electricity.</p>
-<div class="cta"><a class="btn line" href="/en/ev-charger/business-reimbursement/">Company car charging</a></div></article>
-</div></div></section>
+<section class="alt" id="voor-wie"><div class="wrap">
+<div class="shead"><span class="kicker">Business</span><h2>For installation companies and suppliers</h2>
+<p class="sub">We work as a subcontractor for installation companies, project organisations and suppliers of EV chargers and home batteries, per job or per project, throughout the Netherlands, including in <a href="/en/business/#commercial-buildings">commercial buildings</a>.</p></div>
+<div class="cta"><a class="btn" href="/en/business/#offerte">Discuss your project</a><a class="btn line" href="/en/business/">See our subcontracting services</a></div>
+</div></section>
 
 ${reviewsBlok}${projectenBlok}${merkenBlok}
 
@@ -303,7 +291,7 @@ ${cfg.erkendLeerbedrijf ? `
   /* ---------- Business ---------- */
   const zakelijk = svc({ key: "zakelijk", crumb: "Business", knop: "Discuss your project",
     h1: "Electrical subcontracting, per job or per project",
-    lead: `Skilled electrical support whenever you need extra capacity. ${naam} carries out electrical installations for residential clients and works as a subcontractor for the trade. We work for installation companies, project organisations and suppliers of EV chargers, solar PV systems and home batteries: independently, as agreed, and with full test and completion records. Email: ${mail}.`,
+    lead: `Need extra skilled electricians for a while? ${naam} works as a subcontractor for installation companies, project organisations and suppliers of EV chargers, solar PV systems and home batteries. We work independently and hand over with a test report.`,
     kort: ["Electricians for hire, per job or per project", "Nationwide, on a project basis", "Independent working, as agreed", "Test report on completion"],
     body: `<h2>What you can hire us for</h2>
 <h3>Fuse boxes and distribution boards</h3>
