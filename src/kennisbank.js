@@ -18,7 +18,7 @@ module.exports = function (c) {
 
   const artikelen = [
     /* ---------- K5 ---------- */
-    { slug: "meterkast-geschikt-laadpaal-thuisbatterij", cluster: "laden", datum,
+    { slug: "meterkast-geschikt-laadpaal-thuisbatterij", cluster: "laden", datum: "2026-12-26",
       kort_titel: "Meterkast geschikt voor laadpaal of batterij?",
       h1: "Is mijn meterkast geschikt voor een laadpaal of thuisbatterij?",
       title: "Meterkast geschikt voor laadpaal of thuisbatterij?",
@@ -39,8 +39,8 @@ module.exports = function (c) {
 <p><strong>In orde:</strong> een kast met schakelaars, zonder verkleuring of losse onderdelen.</p>
 <p><strong>Vraagt aanpassing:</strong> een kast met stoppen, of een kast waarin onderdelen verkleurd zijn. Die wordt eerst vervangen.</p>`],
         ["aardlek", "Punt 4: is er aardlekbeveiliging?", `<p>Een aardlekschakelaar schakelt de stroom uit zodra er stroom weglekt, bijvoorbeeld via een defect apparaat of via een persoon. U herkent hem aan een kleine testknop, vaak met de letter T.</p>
-<p><strong>In orde:</strong> er zit minimaal één aardlekschakelaar in de kast.</p>
-<p><strong>Vraagt aanpassing:</strong> er is er geen. Voor een laadpaal is bovendien een type nodig dat ook gelijkstroomlekken afschakelt. Soms zit dat in de laadpaal zelf. Welk type bij u past, bepaalt de installateur.</p>`],
+<p><strong>In orde:</strong> er is aardlekbeveiliging, met niet meer dan vier groepen per aardlekschakelaar.</p>
+<p><strong>Vraagt aanpassing:</strong> er is er geen, of er hangen meer dan vier groepen aan één aardlekschakelaar. Voor een laadpaal is bovendien een type nodig dat ook gelijkstroomlekken afschakelt. Soms zit dat in de laadpaal zelf. Welk type bij u past, bepaalt de installateur.</p>`],
         ["afstand", "Punt 5: hoe ver is het naar de laadplek of de batterij?", `<p>De kabel loopt van de meterkast naar de laadpaal of de batterij. Meet de afstand en bekijk de route: kan de kabel door een muur of kruipruimte, of moet er in de tuin of oprit worden gegraven?</p>
 <p>Een korte, rechte route is weinig werk. Een lange route met graafwerk bepaalt een groot deel van de klus.</p>`],
         ["loadbalancing", "Load balancing voorkomt vaak een verzwaring", `<p>Laadt uw auto terwijl ook de oven en de wasdroger aanstaan, dan vraagt uw woning meer stroom dan de aansluiting aankan. Load balancing lost dat op: een meter in de kast houdt het totale verbruik bij en de laadpaal laadt tijdelijk langzamer. Daardoor is een zwaardere aansluiting vaak niet nodig.</p>`],
@@ -48,7 +48,7 @@ module.exports = function (c) {
         ["meesturen", "Wat u ons kunt mailen voor een eerste inschatting", `<ul class="checks"><li>Een foto van uw meterkast, met de deur open.</li><li>Een foto van het opschrift op uw meter.</li><li>De afstand tot de laadplek of de plek van de batterij.</li><li>Het merk en type van uw auto, laadpaal of batterij, als u dat al weet.</li></ul>
 <p>Een thuisbatterij meldt u na de installatie aan op energieleveren.nl, net als zonnepanelen. Dat is verplicht en gratis.</p>`]
       ],
-      bellen: ["Uw kast heeft nog stoppen of er is geen aardlekschakelaar.", "De kast is vol en u wilt iets laten aansluiten.", "U twijfelt of u 1-fase of 3-fase heeft.", "Onderdelen zijn warm of verkleurd, of u ruikt een brandlucht. Schakel de groep dan uit en neem direct contact op."] },
+      bellen: ["Uw kast heeft nog stoppen of er is geen aardlekschakelaar.", "De kast is vol en u wilt iets laten aansluiten.", "U twijfelt of u 1-fase of 3-fase heeft.", "Onderdelen in de kast zijn verkleurd.", "Onderdelen worden heet of u ruikt een brandlucht: zet de hoofdschakelaar uit en bel een storingsdienst. Ziet u rook of vuur, bel dan 112."] },
 
     /* ---------- K1 ---------- */
     { slug: "wat-zit-er-in-mijn-meterkast", cluster: "meterkast", datum,
@@ -79,7 +79,7 @@ module.exports = function (c) {
       bellen: ["Er is geen aardlekschakelaar in de kast.", "De kast heeft nog schroefzekeringen (stoppen).", "U ziet brandplekken, verkleuring of losse onderdelen.", "De verzegeling van de netbeheerder is verbroken: meld dat bij uw netbeheerder."] },
 
     /* ---------- K2 ---------- */
-    { slug: "1-fase-of-3-fase", cluster: "meterkast", datum,
+    { slug: "1-fase-of-3-fase", cluster: "meterkast", datum: "2026-12-26",
       kort_titel: "1-fase of 3-fase?",
       h1: "1-fase of 3-fase: wat heb ik, en wanneer moet ik verzwaren?",
       title: "3-fase meterkast herkennen: heeft u 1-fase of 3-fase?",
@@ -108,10 +108,10 @@ module.exports = function (c) {
 <p><strong>Een installateur past de groepenkast aan.</strong> De hoofdschakelaar en de aardlekschakelaars worden vervangen door 3-fase uitvoeringen en de groepen worden over de drie fasen verdeeld. Zonder die aanpassing heeft u niets aan de zwaardere aansluiting.</p>`],
         ["volgorde", "In welke volgorde regelt u het?", `<p>Vraag eerst een installateur wat u werkelijk nodig heeft. Blijkt 3-fase nodig, dan doet u de aanvraag bij de netbeheerder en wordt het werk aan de groepenkast daarop afgestemd. Zo zit u niet onnodig lang zonder stroom en betaalt u niet voor een verzwaring die niet nodig was.</p>`]
       ],
-      bellen: ["U wilt een laadpaal, kookplaat, warmtepomp of batterij laten aansluiten en weet niet of het past.", "De hoofdschakelaar of een aardlekschakelaar valt uit als er veel tegelijk aanstaat.", "Uw aansluiting is verzwaard, maar de groepenkast is nog niet aangepast.", "De hoofdzekering van de netbeheerder is uitgevallen: bel 0800-9009."] },
+      bellen: ["U wilt een laadpaal, kookplaat, warmtepomp of batterij laten aansluiten en weet niet of het past.", "Groepen vallen uit als er veel tegelijk aanstaat.", "Uw aansluiting is verzwaard, maar de groepenkast is nog niet aangepast.", "De hoofdzekering van de netbeheerder is uitgevallen: bel 0800-9009."] },
 
     /* ---------- K3 ---------- */
-    { slug: "aardlekschakelaar-valt-uit", cluster: "storingen", datum,
+    { slug: "aardlekschakelaar-valt-uit", cluster: "storingen", datum: "2026-12-26",
       kort_titel: "Aardlekschakelaar valt steeds uit",
       h1: "De aardlekschakelaar valt steeds uit: zo vindt u de oorzaak",
       title: "Aardlekschakelaar valt steeds uit? Zo vindt u de oorzaak",
@@ -138,7 +138,7 @@ module.exports = function (c) {
         ["testknop", "Hoe gebruikt u de testknop?", `<p>Druk de testknop in. De schakelaar hoort direct uit te vallen. Zet hem daarna weer aan. Valt hij niet uit, dan werkt hij niet meer en moet hij worden vervangen.</p>
 <p>Hoe vaak u test, is niet wettelijk vastgelegd. De adviezen van fabrikanten lopen uiteen van elke maand tot twee keer per jaar. Twee keer per jaar is voor de meeste huishoudens goed vol te houden. Houd er rekening mee dat de stroom op de aangesloten groepen even uitvalt.</p>`]
       ],
-      bellen: ["De aardlekschakelaar valt direct weer uit terwijl alle groepen uit staan.", "U ruikt een brandlucht of onderdelen in de kast worden warm.", "Hij valt na elke regenbui opnieuw uit.", "Hij reageert niet op de testknop.", "U vindt de oorzaak niet met het stappenplan."] },
+      bellen: ["De aardlekschakelaar valt direct weer uit terwijl alle groepen uit staan.", "U ruikt een brandlucht of onderdelen in de kast worden heet: zet de hoofdschakelaar uit en bel een storingsdienst.", "Hij valt na elke regenbui opnieuw uit.", "Hij reageert niet op de testknop.", "U vindt de oorzaak niet met het stappenplan."] },
 
     /* ---------- K4 ---------- */
     { slug: "inductie-koken-aparte-groep", cluster: "verduurzamen", datum,

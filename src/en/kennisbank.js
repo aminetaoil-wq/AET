@@ -18,7 +18,7 @@ module.exports = function (c) {
 
   const artikelen = [
     /* ---------- K5 ---------- */
-    { id: "meterkast-geschikt-laadpaal-thuisbatterij", slug: "meter-cupboard-ready-for-ev-charger-or-home-battery", cluster: "laden", datum,
+    { id: "meterkast-geschikt-laadpaal-thuisbatterij", slug: "meter-cupboard-ready-for-ev-charger-or-home-battery", cluster: "laden", datum: "2026-12-26",
       kort_titel: "Is your meter cupboard ready for a charger or battery?",
       h1: "Is my meter cupboard ready for an EV charger or home battery?",
       title: "Is my meter cupboard ready for an EV charger or battery?",
@@ -39,8 +39,8 @@ module.exports = function (c) {
 <p><strong>All good:</strong> a fuse box with switches, with no discolouration or loose parts.</p>
 <p><strong>Work needed:</strong> a fuse box with screw-in fuses, or with discoloured components. It needs replacing first.</p>`],
         ["rcd", "Check 4: is there RCD protection?", `<p>A residual current device (RCD, aardlekschakelaar) cuts the power as soon as current leaks away, for example through a faulty appliance or through a person. You can recognise it by a small test button, often marked with the letter T.</p>
-<p><strong>All good:</strong> there is at least one RCD in the fuse box.</p>
-<p><strong>Work needed:</strong> there is none. An EV charger also needs a type of RCD that responds to DC leakage. Sometimes this is built into the charger. Your installer will determine which type you need.</p>`],
+<p><strong>All good:</strong> there is RCD protection, with no more than four circuits per RCD.</p>
+<p><strong>Work needed:</strong> there is none, or more than four circuits share a single RCD. An EV charger also needs a type of RCD that responds to DC leakage. Sometimes this is built into the charger. Your installer will determine which type you need.</p>`],
         ["distance", "Check 5: how far is it to the charging point or battery?", `<p>The cable runs from the meter cupboard to the charger or battery. Measure the distance and look at the route: can the cable go through a wall or crawl space, or will the garden or driveway need digging up?</p>
 <p>A short, direct route is little work. A long route with excavation makes up a large part of the job.</p>`],
         ["loadbalancing", "Load balancing often avoids an upgrade", `<p>If your car is charging while the oven and tumble dryer are on, your home may demand more power than the connection can supply. Load balancing solves this: a meter in the fuse box monitors total consumption and the charger temporarily slows down. As a result, a heavier connection is often unnecessary.</p>`],
@@ -48,7 +48,7 @@ module.exports = function (c) {
         ["send", "What to email us for an initial assessment", `<ul class="checks"><li>A photo of your meter cupboard with the door open.</li><li>A photo of the label on your meter.</li><li>The distance to the charging point or battery location.</li><li>The make and model of your car, charger or battery, if you know them.</li></ul>
 <p>Once installed, a home battery must be registered on energieleveren.nl, just like solar panels. Registration is mandatory and free.</p>`]
       ],
-      bellen: ["Your fuse box still has screw-in fuses, or there is no RCD.", "The fuse box is full and you want something connected.", "You are not sure whether you have single-phase or three-phase.", "Components feel warm or are discoloured, or you can smell burning. Switch off the circuit and contact an electrician immediately."] },
+      bellen: ["Your fuse box still has screw-in fuses, or there is no RCD.", "The fuse box is full and you want something connected.", "You are not sure whether you have single-phase or three-phase.", "Components in the fuse box are discoloured.", "Components feel hot or you can smell burning: turn off the main switch and call an emergency electrician. If you see smoke or fire, call 112."] },
 
     /* ---------- K1 ---------- */
     { id: "wat-zit-er-in-mijn-meterkast", slug: "whats-in-my-meter-cupboard", cluster: "meterkast", datum,
@@ -79,7 +79,7 @@ module.exports = function (c) {
       bellen: ["There is no RCD in the fuse box.", "The fuse box still has screw-in fuses.", "You can see scorch marks, discolouration or loose parts.", "The grid operator's seal is broken: report this to your grid operator."] },
 
     /* ---------- K2 ---------- */
-    { id: "1-fase-of-3-fase", slug: "single-phase-or-three-phase", cluster: "meterkast", datum,
+    { id: "1-fase-of-3-fase", slug: "single-phase-or-three-phase", cluster: "meterkast", datum: "2026-12-26",
       kort_titel: "Single-phase or three-phase?",
       h1: "Single-phase or three-phase: what do I have, and when should I upgrade?",
       title: "Single-phase or three-phase: what do I have?",
@@ -108,10 +108,10 @@ module.exports = function (c) {
 <p><strong>An installer adapts the fuse box.</strong> The main switch and RCDs are replaced with three-phase versions and the circuits are distributed across the three phases. Without this work, the heavier connection is of no use to you.</p>`],
         ["order", "In what order should you arrange it?", `<p>Start by asking an installer what you actually need. If three-phase turns out to be necessary, you apply to the grid operator and the work on the fuse box is scheduled to match. That way you are not without power for longer than necessary, and you don't pay for an upgrade you didn't need.</p>`]
       ],
-      bellen: ["You want to connect an EV charger, hob, heat pump or battery and aren't sure it will fit.", "The main switch or an RCD trips when a lot is on at once.", "Your connection has been upgraded, but the fuse box hasn't been adapted yet.", "The grid operator's main fuse has blown: call 0800-9009."] },
+      bellen: ["You want to connect an EV charger, hob, heat pump or battery and aren't sure it will fit.", "Circuits trip when a lot is on at once.", "Your connection has been upgraded, but the fuse box hasn't been adapted yet.", "The grid operator's main fuse has blown: call 0800-9009."] },
 
     /* ---------- K3 ---------- */
-    { id: "aardlekschakelaar-valt-uit", slug: "rcd-keeps-tripping", cluster: "storingen", datum,
+    { id: "aardlekschakelaar-valt-uit", slug: "rcd-keeps-tripping", cluster: "storingen", datum: "2026-12-26",
       kort_titel: "RCD keeps tripping",
       h1: "Your RCD keeps tripping: how to find the cause",
       title: "RCD keeps tripping? How to find the cause",
@@ -138,7 +138,7 @@ module.exports = function (c) {
         ["testbutton", "How to use the test button", `<p>Press the test button. The RCD should trip immediately. Then switch it back on. If it does not trip, it is no longer working and must be replaced.</p>
 <p>There is no legal requirement for how often you test. Manufacturers' advice ranges from monthly to twice a year. Twice a year is manageable for most households. Bear in mind that the circuits on that RCD will briefly lose power.</p>`]
       ],
-      bellen: ["The RCD trips again immediately with every circuit switched off.", "You can smell burning, or components in the fuse box feel warm.", "It trips again after every rain shower.", "It does not respond to the test button.", "You cannot find the cause using the steps above."] },
+      bellen: ["The RCD trips again immediately with every circuit switched off.", "You can smell burning, or components in the fuse box feel hot: turn off the main switch and call an emergency electrician.", "It trips again after every rain shower.", "It does not respond to the test button.", "You cannot find the cause using the steps above."] },
 
     /* ---------- K4 ---------- */
     { id: "inductie-koken-aparte-groep", slug: "induction-hob-separate-circuit", cluster: "verduurzamen", datum,

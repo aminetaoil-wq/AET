@@ -51,7 +51,7 @@ module.exports = function (cfg) {
       over: omg => `${cfg.handelsnaam} verzorgt elektrotechnische installaties voor particulieren en levert capaciteit in onderaanneming. Particulier: ${omg}. Zakelijk: landelijk op projectbasis.`,
       diensten: "Diensten", dienstLinks: [["Laadpaal installeren", "/laadpaal/"], ["Thuisbatterij installeren", "/thuisbatterij/"], ["Zakelijk en utiliteitsbouw", "/zakelijk/"], ["Onze normen", "/keurmerk/"]],
       info: "Informatie", infoLinks: [["Over ons", "/over/"], ["Werkwijze", "/#werkwijze"], ["Veelgestelde vragen", "/#faq"], ["Kennisbank", "/kennisbank/"]],
-      stage: ["Stage", "/stage/"], legal: [["Algemene voorwaarden", "/algemene-voorwaarden/"], ["Privacyverklaring", "/privacyverklaring/"]],
+      stage: ["Stage", "/stage/"], legal: [["Garantie en bedenktijd", "/algemene-voorwaarden/"], ["Privacyverklaring", "/privacyverklaring/"]],
       contact: "Contact", contactLinks: [["Bel mij terug", "/contact/#terugbellen"], ["Offerte aanvragen", "/contact/"], ["Werkgebied", "/#werkgebied"]],
       kvk: "KvK", btw: "Btw", boven: "Naar boven ↑"
     }
@@ -105,7 +105,7 @@ module.exports = function (cfg) {
       over: omg => `${cfg.handelsnaam} carries out electrical installations for residential clients and works as a subcontractor for the trade. Residential: ${omg}. Business: nationwide, on a project basis.`,
       diensten: "Services", dienstLinks: [["EV charger installation", "/en/ev-charger/"], ["Home battery installation", "/en/home-battery/"], ["Business and commercial buildings", "/en/business/"], ["Our standards", "/en/standards/"]],
       info: "Information", infoLinks: [["About us", "/en/about/"], ["How we work", "/en/#how-we-work"], ["FAQ", "/en/#faq"], ["Knowledge base", "/en/knowledge-base/"]],
-      stage: ["Internships", "/en/internship/"], legal: [["Terms and conditions", "/en/terms-and-conditions/"], ["Privacy statement", "/en/privacy-statement/"]],
+      stage: ["Internships", "/en/internship/"], legal: [["Guarantee and cooling-off period", "/en/terms-and-conditions/"], ["Privacy statement", "/en/privacy-statement/"]],
       contact: "Contact", contactLinks: [["Request a callback", "/en/contact/#callback"], ["Request a quote", "/en/contact/"], ["Service area", "/en/#service-area"]],
       kvk: "Chamber of Commerce (KvK)", btw: "VAT", boven: "Back to top ↑"
     }
