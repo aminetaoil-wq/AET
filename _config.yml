@@ -1,11 +1,6 @@
 exclude:
   - LEES-MIJ.md
   - README.md
-  - VERBETERPLAN.md
-  - RONDE3.md
-  - FIX.md
-  - RONDE4.md
-  - RONDE5.md
   - site.config.json
   - src
   - tools
