@@ -151,7 +151,7 @@ ${normen}` });
   const homeFaq = [
     ["Is mijn meterkast geschikt voor een laadpaal, inductiekookplaat of thuisbatterij?", `Dat hangt af van uw aansluiting (1-fase of 3-fase), de waarde van uw hoofdzekering en de vrije ruimte in uw groepenkast. Apparaten met een hoog vermogen krijgen elk een eigen groep. Mail een foto van uw meterkast naar <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>, dan krijgt u een eerste inschatting. Meer op de pagina <a href="/meterkast/">meterkast</a>.`],
     ["Wat kost een elektricien?", `Dat verschilt per opdracht. De prijs bestaat uit materiaal, arbeid en eventuele reiskosten. Het aantal groepen of aansluitpunten, de lengte van de leidingen en aanpassingen aan uw meterkast bepalen het grootste deel. U ontvangt vooraf een vrijblijvende offerte met een vaste prijs.`],
-    ["Geeft u garantie?", `Ja. Op het uitgevoerde werk geeft ${naam} ${esc(cfg.garantieArbeid)} garantie na oplevering: gebreken die door de uitvoering komen, lossen wij kosteloos op. Op materiaal zoals groepenkasten, automaten, laadpalen en thuisbatterijen geldt de garantie van de fabrikant; wij regelen die voor u als er iets mis is. De volledige voorwaarden krijgt u bij de offerte. Eerder inzien kan ook: zie <a href="/algemene-voorwaarden/">algemene voorwaarden</a>.`],
+    ["Geeft u garantie?", `Ja. Op het uitgevoerde werk geeft ${naam} ${esc(cfg.garantieArbeid)} garantie na oplevering: gebreken die door de uitvoering komen, lossen wij kosteloos op. Op materiaal zoals groepenkasten, automaten, laadpalen en thuisbatterijen geldt de garantie van de fabrikant; wij regelen die voor u als er iets mis is. Meer leest u bij <a href="/algemene-voorwaarden/">garantie en bedenktijd</a>.`],
     ["Wat gebeurt er als er meerwerk nodig is?", `Komt er tijdens het werk iets onverwachts naar voren, dan bespreken wij dat eerst met u. Meerwerk voeren wij alleen uit na uw akkoord.`],
     ["Kunt u mij terugbellen?", `Ja. Laat via een <a href="/contact/#terugbellen">terugbelverzoek</a> uw naam, telefoonnummer en voorkeurstijd achter, dan bellen wij u terug.`],
     ["In welk gebied bent u actief?", `Voor particulieren in ${cfg.steden.map(esc).join(", ")} en omliggende plaatsen. Zakelijk: landelijk op projectbasis.`],
@@ -462,14 +462,12 @@ ${kb.clusters.map(([key, titel]) => { const lijst = kb.artikelen.filter(a => a.c
 <ul class="checks"><li>uw gegevens in te zien of te laten verbeteren</li><li>uw gegevens te laten verwijderen</li><li>het gebruik tijdelijk te beperken</li><li>uw gegevens aan u of een ander over te dragen</li><li>te stoppen met gebruik op basis van ons gerechtvaardigd belang</li></ul>
 <p>Mail uw verzoek naar ${mail}. U krijgt binnen een maand antwoord. Komen wij er samen niet uit, dan kunt u een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl/">Autoriteit Persoonsgegevens</a>.</p>` });
 
-  /* ---------- Algemene voorwaarden ---------- */
-  const voorwaarden = tekst({ crumb: "Algemene voorwaarden", h1: "Algemene voorwaarden",
-    lead: `Op al onze offertes en werkzaamheden zijn de algemene voorwaarden van ${naam} van toepassing.`,
-    body: `<h2>Zo ontvangt u de voorwaarden</h2>
-<ul class="checks"><li>U ontvangt de volledige voorwaarden als bijlage bij de offerte, dus vóórdat u een overeenkomst met ons sluit.</li><li>Wilt u ze eerder inzien? Stuur een e-mail naar ${mail}, dan sturen wij ze kosteloos toe.</li></ul>
-<h2>Bedenktijd voor particulieren</h2>
-<p>Sluit u als particulier een overeenkomst op afstand of bij u thuis, dan heeft u in veel gevallen 14 dagen bedenktijd. Bij een spoedreparatie op uw eigen verzoek geldt dit niet. De details staan in de voorwaarden en in de offerte.</p>
-${cfg.garantieArbeid ? `<h2>Garantie</h2><p>Op het uitgevoerde werk geeft ${naam} ${esc(cfg.garantieArbeid)} garantie na oplevering. Op materiaal geldt de garantie van de fabrikant of leverancier. De volledige regeling staat in artikel 9 van de algemene voorwaarden.</p>\n` : ""}<h2>Bedrijfsgegevens</h2>
+  /* ---------- Garantie en bedenktijd (webadres blijft /algemene-voorwaarden/) ---------- */
+  const voorwaarden = tekst({ crumb: "Garantie en bedenktijd", h1: "Garantie en bedenktijd",
+    lead: `Hier leest u welke garantie ${naam} geeft en wanneer u bedenktijd heeft.`,
+    body: `${cfg.garantieArbeid ? `<h2>Garantie</h2><p>Op het uitgevoerde werk geeft ${naam} ${esc(cfg.garantieArbeid)} garantie na oplevering. Op materiaal geldt de garantie van de fabrikant of leverancier.</p>\n` : ""}<h2>Bedenktijd voor particulieren</h2>
+<p>Sluit u als particulier een overeenkomst op afstand of bij u thuis, dan heeft u in veel gevallen 14 dagen bedenktijd. Bij een spoedreparatie op uw eigen verzoek geldt dit niet. Heeft u hier een vraag over? Mail naar ${mail}.</p>
+<h2>Bedrijfsgegevens</h2>
 <ul class="checks"><li>${naam}, eenmanszaak${cfg.vestigingsplaats ? " in " + esc(cfg.vestigingsplaats) : ""}</li>${cfg.kvk ? `<li>KvK-nummer: ${esc(cfg.kvk)}</li>` : `<li>Ingeschreven in het Handelsregister; het KvK-nummer staat op uw offerte en factuur</li>`}${cfg.btw ? `<li>Btw-id: ${esc(cfg.btw)}</li>` : ""}<li>E-mail: ${mail}</li></ul>` });
 
   const kaal = (h1, lead, extra, knop) => `<div class="phead" id="top"><div class="wrap"><h1>${h1}</h1><p class="lead">${lead}</p>${extra ? `<p class="lead">${extra}</p>` : ""}<div class="cta"><a class="btn" href="/">${knop}</a></div></div></div>
@@ -520,9 +518,9 @@ ${groepRelated}`;
     { path: "privacyverklaring/", crumb: "Privacyverklaring", body: privacy,
       title: `Privacyverklaring | ${H}`,
       desc: `Privacyverklaring van ${H}: welke gegevens wij verwerken, waarvoor, hoe lang wij ze bewaren en wat uw rechten zijn.` },
-    { path: "algemene-voorwaarden/", crumb: "Algemene voorwaarden", body: voorwaarden,
-      title: `Algemene voorwaarden | ${H}`,
-      desc: `Algemene voorwaarden van ${H}: hoe u ze ontvangt, bedenktijd voor particulieren en onze bedrijfsgegevens.` },
+    { path: "algemene-voorwaarden/", crumb: "Garantie en bedenktijd", body: voorwaarden,
+      title: `Garantie en bedenktijd | ${H}`,
+      desc: `De garantie van ${H} op werk en materiaal, de bedenktijd voor particulieren en onze bedrijfsgegevens.` },
     { path: "bedankt/", noindex: true, body: bedankt, title: `Bedankt voor uw aanvraag | ${H}`, desc: "Uw aanvraag is ontvangen." },
     { path: "", file: "404.html", noindex: true, body: nietGevonden, title: `Pagina niet gevonden | ${H}`, desc: "Deze pagina bestaat niet." }
   ]));

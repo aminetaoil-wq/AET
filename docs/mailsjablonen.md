@@ -25,7 +25,7 @@ Onderwerp: Offerte [dienst] – [plaats]
 
 Geachte [naam],
 
-In de bijlage vindt u de offerte en de algemene voorwaarden. Kort samengevat:
+In de bijlage vindt u de offerte. Kort samengevat:
 
 - Werkzaamheden: [samenvatting]
 - Prijs: [bedrag] inclusief btw

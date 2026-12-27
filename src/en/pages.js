@@ -150,7 +150,7 @@ ${normen}` });
   const homeFaq = [
     ["Is my meter cupboard ready for an EV charger, induction hob or home battery?", `That depends on your supply (single-phase or three-phase), the rating of your main fuse and the space left in your fuse box. Each high-power appliance needs its own circuit. Email a photo of your meter cupboard to <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a> and we'll give you an initial assessment. See also our <a href="/en/fuse-box/">fuse box</a> page.`],
     ["How much does an electrician cost?", `It varies from job to job. The price is made up of materials, labour and any travel costs. Most of it depends on the number of circuits or connection points, the length of the cable runs and any changes to your fuse box. You'll receive a no-obligation quote with a fixed price before any work starts.`],
-    ["Do you offer a guarantee?", `Yes. ${naam} guarantees the work carried out for ${esc(cfg.garantieArbeid).replace("maanden", "months")} from completion: any defects resulting from our workmanship are put right free of charge. Materials such as fuse boxes, circuit breakers, EV chargers and home batteries are covered by the manufacturer's warranty, and we'll handle any claim for you. You receive the full terms with your quote. To see them earlier, go to <a href="/en/terms-and-conditions/">terms and conditions</a>.`],
+    ["Do you offer a guarantee?", `Yes. ${naam} guarantees the work carried out for ${esc(cfg.garantieArbeid).replace("maanden", "months")} from completion: any defects resulting from our workmanship are put right free of charge. Materials such as fuse boxes, circuit breakers, EV chargers and home batteries are covered by the manufacturer's warranty, and we'll handle any claim for you. Read more under <a href="/en/terms-and-conditions/">guarantee and cooling-off period</a>.`],
     ["What happens if extra work is needed?", `If anything unexpected comes up during the work, we discuss it with you first. We never carry out extra work without your approval.`],
     ["Can you call me back?", `Of course. Leave your name, phone number and preferred time via a <a href="/en/contact/#callback">callback request</a> and we'll call you back.`],
     ["Which areas do you cover?", `For residential clients: ${cfg.steden.map(esc).join(", ")} and the surrounding areas. For businesses: nationwide, on a project basis.`],
@@ -463,15 +463,13 @@ ${kb.clusters.map(([key, titel]) => { const lijst = kb.artikelen.filter(a => a.c
 <ul class="checks"><li>show you your data or correct it</li><li>delete your data</li><li>temporarily restrict its use</li><li>transfer your data to you or someone else</li><li>stop using data on the basis of our legitimate interest</li></ul>
 <p>Email your request to ${mail}. You will receive a reply within one month. If we cannot resolve it together, you can file a complaint with the <a href="https://www.autoriteitpersoonsgegevens.nl/en">Dutch Data Protection Authority</a> (Autoriteit Persoonsgegevens).</p>` });
 
-  /* ---------- Terms and conditions ---------- */
-  const voorwaarden = tekst({ crumb: "Terms and conditions", h1: "Terms and conditions",
-    lead: `The general terms and conditions of ${naam} apply to all our quotations and work.`,
+  /* ---------- Guarantee and cooling-off period (URL unchanged) ---------- */
+  const voorwaarden = tekst({ crumb: "Guarantee and cooling-off period", h1: "Guarantee and cooling-off period",
+    lead: `This page explains the guarantee ${naam} gives and when you have a cooling-off period.`,
     body: `${vertaling}
-<h2>Receiving the terms and conditions</h2>
-<ul class="checks"><li>The full terms and conditions are enclosed with every quotation, so you receive them before entering into a contract with us.</li><li>Would you like to see them earlier? Email ${mail} and we will send them to you free of charge.</li></ul>
-<h2>Cooling-off period for consumers</h2>
-<p>If you enter into a contract as a consumer at a distance or at your home, you are in many cases entitled to a 14-day cooling-off period. This does not apply to urgent repairs carried out at your own request. Full details are set out in the terms and conditions and in the quotation.</p>
-${cfg.garantieArbeid ? `<h2>Guarantee</h2><p>${naam} guarantees the work carried out for ${esc(cfg.garantieArbeid).replace("maanden", "months")} from completion. Materials are covered by the warranty of the manufacturer or supplier. The full terms are set out in article 9 of the terms and conditions.</p>\n` : ""}<h2>Company details</h2>
+${cfg.garantieArbeid ? `<h2>Guarantee</h2><p>${naam} guarantees the work carried out for ${esc(cfg.garantieArbeid).replace("maanden", "months")} from completion. Materials are covered by the warranty of the manufacturer or supplier.</p>\n` : ""}<h2>Cooling-off period for consumers</h2>
+<p>If you enter into a contract as a consumer at a distance or at your home, you are in many cases entitled to a 14-day cooling-off period. This does not apply to urgent repairs carried out at your own request. Do you have a question about this? Email ${mail}.</p>
+<h2>Company details</h2>
 <ul class="checks"><li>${naam}, sole proprietorship (eenmanszaak)${cfg.vestigingsplaats ? " in " + esc(cfg.vestigingsplaats) : ""}</li>${cfg.kvk ? `<li>Chamber of Commerce (KvK) no.: ${esc(cfg.kvk)}</li>` : `<li>Registered with the Dutch Chamber of Commerce; the registration number appears on your quotation and invoice</li>`}${cfg.btw ? `<li>VAT no.: ${esc(cfg.btw)}</li>` : ""}<li>Email: ${mail}</li></ul>` });
 
   const kaal = (h1, lead, extra, knop) => `<div class="phead" id="top"><div class="wrap"><h1>${h1}</h1><p class="lead">${lead}</p>${extra ? `<p class="lead">${extra}</p>` : ""}<div class="cta"><a class="btn" href="/en/">${knop}</a></div></div></div>
@@ -521,9 +519,9 @@ ${groepRelated}`;
     { id: "privacyverklaring/", path: "en/privacy-statement/", crumb: "Privacy statement", body: privacy,
       title: `Privacy statement | ${H}`,
       desc: `Privacy statement of ${H}: what personal data we process, why, how long we keep it and what your rights are.` },
-    { id: "algemene-voorwaarden/", path: "en/terms-and-conditions/", crumb: "Terms and conditions", body: voorwaarden,
-      title: `Terms and conditions | ${H}`,
-      desc: `Terms and conditions of ${H}: how you receive them, the cooling-off period for consumers, our guarantee and company details.` },
+    { id: "algemene-voorwaarden/", path: "en/terms-and-conditions/", crumb: "Guarantee and cooling-off period", body: voorwaarden,
+      title: `Guarantee and cooling-off period | ${H}`,
+      desc: `The guarantee ${H} gives on work and materials, the cooling-off period for consumers and our company details.` },
     { id: "bedankt/", path: "en/thank-you/", noindex: true, body: bedankt, title: `Thank you for your enquiry | ${H}`, desc: "We have received your enquiry." }
   ]));
 };
