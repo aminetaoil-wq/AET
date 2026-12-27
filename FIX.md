@@ -62,7 +62,7 @@ Link "algemene voorwaarden" naar `/algemene-voorwaarden/`.
 | Handelsnaam | AET Solutions |
 | KvK | 42153046 |
 | Btw-id | `{{TODO: NL…B..}}` — tot invulling niets tonen, geen lege regel |
-| Telefoon | 06 38 43 58 49 (`tel:+31638435849`) — **besluit eigenaar 17-11: niet tonen** |
+| Telefoon | niet in dit bestand opgenomen (openbare repository) — **besluit eigenaar 17-11: niet tonen** |
 | WhatsApp | `{{TODO: ja/nee}}` — **besluit eigenaar 17-11: nee** |
 | E-mail | info@aet-solutions.nl |
 | Adres | Niet tonen |
