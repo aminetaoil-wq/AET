@@ -79,7 +79,7 @@ module.exports = function (c) {
       bellen: ["Er is geen aardlekschakelaar in de kast.", "De kast heeft nog schroefzekeringen (stoppen).", "U ziet brandplekken, verkleuring of losse onderdelen.", "De verzegeling van de netbeheerder is verbroken: meld dat bij uw netbeheerder."] },
 
     /* ---------- K2 ---------- */
-    { slug: "1-fase-of-3-fase", cluster: "meterkast", datum: "2026-12-26",
+    { slug: "1-fase-of-3-fase", cluster: "meterkast", datum: "2026-12-28",
       kort_titel: "1-fase of 3-fase?",
       h1: "1-fase of 3-fase: wat heb ik, en wanneer moet ik verzwaren?",
       title: "3-fase meterkast herkennen: heeft u 1-fase of 3-fase?",
@@ -104,11 +104,11 @@ module.exports = function (c) {
 </tbody></table></div>
 <p>Het gaat niet alleen om één apparaat, maar om wat er tegelijk aanstaat. Load balancing en slim plannen, zoals 's nachts laden, voorkomen vaak een verzwaring.</p>`],
         ["verzwaren", "Hoe verloopt verzwaren?", `<p>Verzwaren bestaat uit twee delen, met twee partijen.</p>
-<p><strong>De netbeheerder verzwaart de aansluiting.</strong> U vraagt dat aan via mijnaansluiting.nl. De netbeheerder past de hoofdzekering en zo nodig de meter en de kabel aan. Daarvoor betaalt u eenmalige kosten, die per netbeheerder verschillen. De vaste jaarlijkse kosten blijven tot en met 3x25 A bij de meeste netbeheerders gelijk. In gebieden waar het stroomnet vol is, kan voor een zwaardere aansluiting een wachtlijst gelden. Uw netbeheerder vertelt of dat bij u zo is.</p>
-<p><strong>Een installateur past de groepenkast aan.</strong> De hoofdschakelaar en de aardlekschakelaars worden vervangen door 3-fase uitvoeringen en de groepen worden over de drie fasen verdeeld. Zonder die aanpassing heeft u niets aan de zwaardere aansluiting.</p>`],
-        ["volgorde", "In welke volgorde regelt u het?", `<p>Vraag eerst een installateur wat u werkelijk nodig heeft. Blijkt 3-fase nodig, dan doet u de aanvraag bij de netbeheerder en wordt het werk aan de groepenkast daarop afgestemd. Zo zit u niet onnodig lang zonder stroom en betaalt u niet voor een verzwaring die niet nodig was.</p>`]
+<p><strong>De netbeheerder verzwaart de aansluiting.</strong> U vraagt dat aan via mijnaansluiting.nl. De netbeheerder past de hoofdzekering en zo nodig de meter en de kabel aan. Daarvoor betaalt u eenmalige kosten, die per netbeheerder verschillen. De vaste jaarlijkse kosten blijven tot en met 3x25 A bij de meeste netbeheerders gelijk. In gebieden waar het stroomnet vol is, geldt een wachtlijst. Dat is sinds 1 juli 2026 zo in een groot deel van de provincie Utrecht, ook voor huishoudens. Uw netbeheerder vertelt wat er op uw adres kan. Lees ook <a href="/meterkast/3-fase/">wat er wel kan zonder verzwaring</a>.</p>
+<p><strong>Een installateur past de groepenkast aan.</strong> De hoofdschakelaar en de aardlekschakelaars worden vervangen door 3-fase uitvoeringen en de groepen worden over de drie fasen verdeeld. Dit moet klaar zijn vóór de afspraak met de netbeheerder. Zonder de juiste hoofdschakelaar voert die de verzwaring meestal niet uit.</p>`],
+        ["volgorde", "In welke volgorde regelt u het?", `<p>Vraag eerst een installateur wat u werkelijk nodig heeft. Blijkt 3-fase nodig, vraag dan bij de netbeheerder na of het op uw adres kan en doe de aanvraag. Is er een datum, dan maakt de installateur de groepenkast vooraf klaar. Zo betaalt u niet voor een verzwaring die niet nodig was of nu niet kan.</p>`]
       ],
-      bellen: ["U wilt een laadpaal, kookplaat, warmtepomp of batterij laten aansluiten en weet niet of het past.", "Groepen vallen uit als er veel tegelijk aanstaat.", "Uw aansluiting is verzwaard, maar de groepenkast is nog niet aangepast.", "De hoofdzekering van de netbeheerder is uitgevallen: bel 0800-9009."] },
+      bellen: ["U wilt een laadpaal, kookplaat, warmtepomp of batterij laten aansluiten en weet niet of het past.", "Groepen vallen uit als er veel tegelijk aanstaat.", "U krijgt een zwaardere aansluiting en de groepenkast moet daarvoor worden aangepast.", "De hoofdzekering van de netbeheerder is uitgevallen: bel 0800-9009."] },
 
     /* ---------- K3 ---------- */
     { slug: "aardlekschakelaar-valt-uit", cluster: "storingen", datum: "2026-12-26",
@@ -141,7 +141,7 @@ module.exports = function (c) {
       bellen: ["De aardlekschakelaar valt direct weer uit terwijl alle groepen uit staan.", "U ruikt een brandlucht of onderdelen in de kast worden heet: zet de hoofdschakelaar uit en bel een storingsdienst.", "Hij valt na elke regenbui opnieuw uit.", "Hij reageert niet op de testknop.", "U vindt de oorzaak niet met het stappenplan."] },
 
     /* ---------- K4 ---------- */
-    { slug: "inductie-koken-aparte-groep", cluster: "verduurzamen", datum,
+    { slug: "inductie-koken-aparte-groep", cluster: "verduurzamen", datum: "2026-12-28",
       kort_titel: "Inductie koken: aparte groep nodig?",
       h1: "Inductie koken: heeft u een aparte groep nodig?",
       title: "Inductie koken: heeft u een aparte groep nodig?",
@@ -156,7 +156,7 @@ module.exports = function (c) {
         ["controleren", "Hoe ziet u of er al een kookgroep is?", `<ul class="checks"><li><strong>In de meterkast:</strong> twee schakelaars naast elkaar die met een beugel aan elkaar zijn gekoppeld, vaak met de aanduiding koken of fornuis.</li><li><strong>In de keuken:</strong> een groter stopcontact met vijf gaten achter het fornuis of in het keukenkastje ernaast. Dat is een perilex-stopcontact, bedoeld voor een kookplaat of fornuis.</li></ul>
 <p>Heeft u beide, dan is de kookgroep er al. Kookt u nu op gas, dan ontbreekt hij in de meeste woningen.</p>`],
         ["varianten", "De drie manieren van aansluiten", `<p>Op de sticker onder of achter op de kookplaat en in de handleiding staat hoe het toestel kan worden aangesloten.</p>
-<ul class="checks"><li><strong>Op 1 fase.</strong> Kleine kookplaten en modellen met een gewone stekker. Het vermogen is beperkt tot ongeveer 3,7 kilowatt, dus op meerdere zones tegelijk kookt u langzamer.</li><li><strong>Op 2 fasen.</strong> De meest gebruikte aansluiting in Nederland: twee groepen van 16 ampère, samen ongeveer 7,4 kilowatt. Dit kan ook in een woning met een 1-fase aansluiting.</li><li><strong>Op 3 fasen.</strong> Voor brede kookplaten en fornuizen, tot ongeveer 11 kilowatt. Dit kan alleen als uw woning een 3-fase aansluiting heeft.</li></ul>
+<ul class="checks"><li><strong>Op 1 fase.</strong> Kleine kookplaten en modellen met een gewone stekker. Het vermogen is beperkt tot ongeveer 3,7 kilowatt, dus op meerdere zones tegelijk kookt u langzamer.</li><li><strong>Op 2 fasen.</strong> De meest gebruikte aansluiting in Nederland: twee groepen van 16 ampère, samen ongeveer 7,4 kilowatt. Dit kan ook in een woning met een 1-fase aansluiting. Bij een kleine hoofdzekering, zoals 25 ampère, moet het vermogen van de kookplaat worden begrensd.</li><li><strong>Op 3 fasen.</strong> Voor brede kookplaten en fornuizen, tot ongeveer 11 kilowatt. Dit kan alleen als uw woning een 3-fase aansluiting heeft.</li></ul>
 <p>Veel kookplaten hebben vermogensbeheer: de plaat verdeelt het beschikbare vermogen zelf over de zones. Bij de installatie kan het maximale vermogen worden begrensd, zodat de kookplaat ook op een lichtere aansluiting werkt. U kookt dan iets langzamer als alle zones tegelijk op de hoogste stand staan.</p>
 <p>Wat u heeft, leest u in <a href="/kennisbank/1-fase-of-3-fase/">1-fase of 3-fase</a>.</p>`],
         ["installateur", "Wat doet de installateur?", `<ul class="checks"><li>Een kookgroep bijplaatsen in de meterkast.</li><li>Een eigen leiding leggen van de meterkast naar de keuken.</li><li>Een perilex-stopcontact plaatsen en de kookplaat aansluiten volgens het schema van de fabrikant.</li><li>De aansluiting testen.</li></ul>

@@ -15,7 +15,7 @@ module.exports = function (cfg) {
     en: " en ", omgeving: " en omgeving",
     regio: "Provincie Utrecht",
     form: {
-      overig: "Overig", overigOptie: "Elektra aanleggen of renovatie, overig", inhuur: "Zakelijke inhuur", stage: "Stage",
+      overig: "Overig", overigOptie: "Elektra aanleggen of renovatie, overig", inhuur: "Onderaanneming", stage: "Stage",
       ikBen: "Type aanvraag", particulier: "Particulier", bedrijf: "Zakelijk", onderwerp: "Onderwerp", kies: "Maak een keuze",
       bedrijfsnaam: "Bedrijfsnaam", contactpersoon: "Contactpersoon",
       naam: st => st ? "Je naam" : "Uw naam", mail: st => st ? "Je e-mailadres" : "Uw e-mailadres", tel: st => st ? "Je telefoonnummer" : "Uw telefoonnummer",
@@ -33,7 +33,7 @@ module.exports = function (cfg) {
       privacyLink: "privacyverklaring",
       kop: {
         st: ["Stage", "Meld je aan voor een stage", "Vertel kort welke opleiding je volgt en wanneer je stage wilt lopen. Wij reageren op je aanmelding."],
-        zk: ["Zakelijke aanvraag", "Leg uw project of opdracht voor", "Beschrijf de werkzaamheden, de locatie en de gewenste periode. U ontvangt een reactie met beschikbaarheid en tarief."],
+        zk: ["Zakelijke aanvraag", "Leg uw project of opdracht voor", "Beschrijf de werkzaamheden, de locatie en de gewenste periode. U ontvangt een reactie met beschikbaarheid en prijs."],
         std: ["Vrijblijvend", "Offerte aanvragen", "Vertel in een paar zinnen wat u wilt laten doen. Wij nemen contact met u op voor een afspraak of sturen u een vrijblijvende offerte met de werkzaamheden, de materialen en een vaste prijs."]
       },
       reageren: t => ` Wij reageren ${t}.`,
@@ -48,7 +48,7 @@ module.exports = function (cfg) {
     waTekst: "Goedendag, ik heb een vraag over ",
     mbar: { terug: "Bel mij terug", mail: "E-mail", afspraak: "Offerte", aanmelden: "Aanmelden" },
     footer: {
-      over: omg => `${cfg.handelsnaam} verzorgt elektrotechnische installaties voor particulieren en levert capaciteit in onderaanneming. Particulier: ${omg}. Zakelijk: landelijk op projectbasis.`,
+      over: omg => `${cfg.handelsnaam} legt elektra aan en installeert groepenkasten, laadpalen en thuisbatterijen. Particulier: ${omg}. Zakelijk: landelijk op projectbasis.`,
       diensten: "Diensten", dienstLinks: [["Laadpaal installeren", "/laadpaal/"], ["Thuisbatterij installeren", "/thuisbatterij/"], ["Zakelijk en utiliteitsbouw", "/zakelijk/"], ["Onze normen", "/keurmerk/"]],
       info: "Informatie", infoLinks: [["Over ons", "/over/"], ["Werkwijze", "/#werkwijze"], ["Veelgestelde vragen", "/#faq"], ["Kennisbank", "/kennisbank/"]],
       stage: ["Stage", "/stage/"], legal: [["Garantie en bedenktijd", "/algemene-voorwaarden/"], ["Privacyverklaring", "/privacyverklaring/"]],
@@ -70,7 +70,7 @@ module.exports = function (cfg) {
     en: " and ", omgeving: " and surrounding areas",
     regio: "Province of Utrecht",
     form: {
-      overig: "Other", overigOptie: "Other electrical or renovation work", inhuur: "Subcontracting / electrician hire", stage: "Internship",
+      overig: "Other", overigOptie: "Other electrical or renovation work", inhuur: "Subcontracting", stage: "Internship",
       ikBen: "Enquiring as", particulier: "Private individual", bedrijf: "Business", onderwerp: "Service", kies: "Select a service",
       bedrijfsnaam: "Company name", contactpersoon: "Contact name",
       naam: () => "Your name", mail: () => "Your email address", tel: () => "Your phone number", pc: () => "Your postcode",
@@ -87,7 +87,7 @@ module.exports = function (cfg) {
       privacyLink: "privacy statement",
       kop: {
         st: ["Internship", "Apply for an internship", "Tell us briefly which course you are following and when you would like to start. We will respond to every application."],
-        zk: ["Business enquiry", "Tell us about your project", "Describe the work, the location and your preferred dates. We'll come back to you with our availability and rate."],
+        zk: ["Business enquiry", "Tell us about your project", "Describe the work, the location and your preferred dates. We'll come back to you with our availability and price."],
         std: ["No obligation", "Request a quote", "Tell us briefly what you need. We'll get in touch to arrange an appointment, or send you a no-obligation quote setting out the work, the materials and a fixed price."]
       },
       reageren: t => ` We respond ${t}.`,
@@ -102,7 +102,7 @@ module.exports = function (cfg) {
     waTekst: "Hello AET Solutions, I have a question about ",
     mbar: { terug: "Callback", mail: "Email", afspraak: "Quote", aanmelden: "Apply" },
     footer: {
-      over: omg => `${cfg.handelsnaam} carries out electrical installations for residential clients and works as a subcontractor for the trade. Residential: ${omg}. Business: nationwide, on a project basis.`,
+      over: omg => `${cfg.handelsnaam} carries out electrical work and installs fuse boxes, EV chargers and home batteries. Residential: ${omg}. Business: nationwide, on a project basis.`,
       diensten: "Services", dienstLinks: [["EV charger installation", "/en/ev-charger/"], ["Home battery installation", "/en/home-battery/"], ["Business and commercial buildings", "/en/business/"], ["Our standards", "/en/standards/"]],
       info: "Information", infoLinks: [["About us", "/en/about/"], ["How we work", "/en/#how-we-work"], ["FAQ", "/en/#faq"], ["Knowledge base", "/en/knowledge-base/"]],
       stage: ["Internships", "/en/internship/"], legal: [["Guarantee and cooling-off period", "/en/terms-and-conditions/"], ["Privacy statement", "/en/privacy-statement/"]],
