@@ -137,7 +137,7 @@ ${normen}` });
 ${callout("<strong>Can you smell burning, or do components feel hot?</strong> Turn off the main switch and call an emergency electrician. If you see smoke or fire, call 112. If components are only discoloured, have the fuse box inspected soon.")}
 
 <h2>The grid operator's role, and ours</h2>
-<p>The grid operator owns the service cable, the main fuse and the meter. You apply for a heavier connection or three-phase via mijnaansluiting.nl. Everything behind the meter is our responsibility: the main switch, RCDs, circuits and wiring.</p>
+<p>The grid operator owns the service cable, the main fuse and the meter. You apply for a heavier connection or three-phase via mijnaansluiting.nl. There is currently a <a href="/en/fuse-box/three-phase/">waiting list</a> for this in a large part of the province of Utrecht. Everything behind the meter is our responsibility: the main switch, RCDs, circuits and wiring.</p>
 
 <h2>Having your meter cupboard assessed</h2>
 <p>Much can be assessed remotely from a photo. Email a photo of the fuse box with the door open to <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>, and tell us what you would like to connect and your postcode.</p>
@@ -291,9 +291,9 @@ ${cfg.erkendLeerbedrijf ? `
   /* ---------- Business ---------- */
   const zakelijk = svc({ key: "zakelijk", crumb: "Business", knop: "Discuss your project",
     h1: "Electrical subcontracting, per job or per project",
-    lead: `Need extra skilled capacity for a while? ${naam} works as a subcontractor for installation companies, project organisations and suppliers of EV chargers, solar PV systems and home batteries. We work independently and hand over with a test report.`,
-    kort: ["Electricians for hire, per job or per project", "Nationwide, on a project basis", "Independent working, as agreed", "Test report on completion"],
-    body: `<h2>What you can hire us for</h2>
+    lead: `Looking for a skilled contractor for part of your project? ${naam} works as a subcontractor for installation companies, project organisations and suppliers of EV chargers, solar PV systems and home batteries. We work independently and hand over with a test report.`,
+    kort: ["Subcontracting, per job or per project", "Nationwide, on a project basis", "Independent working, as agreed", "Test report on completion"],
+    body: `<h2>What you can outsource to us</h2>
 <h3>Fuse boxes and distribution boards</h3>
 <p>Replacement and extension of fuse boxes and distribution boards, in homes and commercial premises.</p>
 <h3>EV chargers</h3>
@@ -311,12 +311,12 @@ ${cfg.erkendLeerbedrijf ? `
 <p>Experience with distribution boards, EV charger installations, home batteries, lighting and switchgear.</p>
 
 <h2>Typical projects</h2>
-<ul class="checks"><li>EV charger and home battery roll-outs for suppliers.</li><li>Replacement and extension of distribution boards.</li><li>Installation work for new-build, renovation and refurbishment projects.</li><li>Temporary reinforcement of your own installation team.</li></ul>
+<ul class="checks"><li>EV charger and home battery roll-outs for suppliers.</li><li>Replacement and extension of distribution boards.</li><li>Installation work for new-build, renovation and refurbishment projects.</li><li>Clearly defined work packages within your project, each with its own handover.</li></ul>
 
 <h2>How an assignment works</h2>
 <ol class="steps v">
 <li><b>Briefing</b><span>You share the scope, location, drawings and preferred period. Together we agree what needs to be done and who supplies the materials.</span></li>
-<li><b>Planning</b><span>You receive a proposal covering capacity, schedule and rate. Extra work is only carried out with your approval.</span></li>
+<li><b>Planning</b><span>You receive a proposal covering the work, schedule and price. Extra work is only carried out with your approval.</span></li>
 <li><b>Execution</b><span>Independent working, as agreed and to NEN 1010. You deal with us directly throughout.</span></li>
 <li><b>Completion</b><span>The installation is fully tested. You receive the test report and the agreed completion records.</span></li>
 </ol>
@@ -494,9 +494,9 @@ ${groepRelated}`;
     { id: "contact/", path: "en/contact/", form: true, crumb: "Contact", body: contact,
       title: `Contact: request a quote or a callback | ${H}`,
       desc: `Request a quote or ask ${H} to call you back. Residential clients in Utrecht, Amersfoort, Amsterdam; businesses nationwide.` },
-    { id: "zakelijk/", path: "en/business/", form: true, zakelijk: true, dienst: "Subcontracting / electrician hire", type: "bedrijf", service: "Electrical subcontracting", crumb: "Business", body: zakelijk,
+    { id: "zakelijk/", path: "en/business/", form: true, zakelijk: true, dienst: "Subcontracting", type: "bedrijf", service: "Electrical subcontracting", crumb: "Business", body: zakelijk,
       title: `Electrical subcontracting & commercial | ${H}`,
-      desc: `Electricians for hire and electrical work in commercial buildings. Subcontracting for installation companies and suppliers, per job or project, nationwide.` },
+      desc: `Electrical subcontractor, also for commercial buildings. We work for installation companies and suppliers, per job or project, nationwide.` },
   ].concat(!cfg.stageOpen ? [
     { id: "stage/", path: "en/internship/", noindex: true, crumb: "Internship", body: kaal("No internship available at the moment", `We are not looking for an intern right now. ${naam} remains an SBB-accredited training company.`, "", "Back to the homepage"),
       title: `Internship | ${H}`, desc: "We have no internship available at the moment." }

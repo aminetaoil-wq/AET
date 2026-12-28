@@ -137,7 +137,7 @@ ${normen}` });
 ${callout("<strong>Ruikt u een brandlucht of worden onderdelen heet?</strong> Zet de hoofdschakelaar uit en bel een storingsdienst. Ziet u rook of vuur, bel dan 112. Zijn onderdelen alleen verkleurd, laat de kast dan snel controleren.")}
 
 <h2>Wat doet de netbeheerder en wat doen wij?</h2>
-<p>De netbeheerder is eigenaar van de aansluitkabel, de hoofdzekering en de meter. Een zwaardere aansluiting of 3-fase vraagt u aan via mijnaansluiting.nl. Alles achter de meter is ons werk: hoofdschakelaar, aardlekschakelaars, groepen en bedrading.</p>
+<p>De netbeheerder is eigenaar van de aansluitkabel, de hoofdzekering en de meter. Een zwaardere aansluiting of 3-fase vraagt u aan via mijnaansluiting.nl. In een groot deel van de provincie Utrecht geldt daarvoor nu een <a href="/meterkast/3-fase/">wachtlijst</a>. Alles achter de meter is ons werk: hoofdschakelaar, aardlekschakelaars, groepen en bedrading.</p>
 
 <h2>Uw meterkast laten beoordelen</h2>
 <p>Met een foto is veel al op afstand te beoordelen. Mail een foto van de kast met de deur open naar <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>. Zet erbij wat u wilt aansluiten en wat uw postcode is.</p>
@@ -180,7 +180,7 @@ ${projecten.length > 3 ? `<div class="cta"><a class="btn line" href="/projecten/
 <h1>Elektricien in Utrecht<br><em>en omgeving</em></h1>
 <p class="lead">Groepenkast, laadpaal of thuisbatterij: u weet vooraf wat het kost, en u krijgt een installatie die bij oplevering is doorgemeten.${cfg.reactietijd ? " U krijgt " + esc(cfg.reactietijd) + " een reactie." : ""}</p>
 <div class="cta"><a class="btn" href="#offerte">Offerte aanvragen</a><a class="btn ghost" href="/contact/#terugbellen">Bel mij terug</a></div>
-<p class="heronoot">Installatiebedrijf? <a href="/zakelijk/">Bekijk zakelijke inhuur</a></p>
+<p class="heronoot">Installatiebedrijf? <a href="/zakelijk/">Bekijk onderaanneming</a></p>
 </div>
 </div></div>
 
@@ -220,7 +220,7 @@ ${groepen.map(groepBlok).join("\n")}
 <section class="alt" id="voor-wie"><div class="wrap">
 <div class="shead"><span class="kicker">Zakelijk</span><h2>Ook voor installatiebedrijven en leveranciers</h2>
 <p class="sub">Wij werken als onderaannemer voor installatiebedrijven, projectorganisaties en leveranciers van laadpalen en thuisbatterijen. Dat kan per klus of per project, door heel Nederland, ook in de <a href="/zakelijk/#utiliteitsbouw">utiliteitsbouw</a>.</p></div>
-<div class="cta"><a class="btn" href="/zakelijk/#offerte">Project bespreken</a><a class="btn line" href="/zakelijk/">Bekijk zakelijke inhuur</a></div>
+<div class="cta"><a class="btn" href="/zakelijk/#offerte">Project bespreken</a><a class="btn line" href="/zakelijk/">Bekijk onderaanneming</a></div>
 </div></section>
 
 ${reviewsBlok}${projectenBlok}${merkenBlok}
@@ -292,9 +292,9 @@ ${cfg.erkendLeerbedrijf ? `
   /* ---------- Zakelijk ---------- */
   const zakelijk = svc({ key: "zakelijk", crumb: "Zakelijk", knop: "Project bespreken",
     h1: "Onderaanneming elektrotechniek, per klus of per project",
-    lead: `Heeft u tijdelijk extra vakbekwame capaciteit nodig? ${naam} werkt als onderaannemer voor installatiebedrijven, projectorganisaties en leveranciers van laadpalen, zonnestroomsystemen en thuisbatterijen. Wij werken zelfstandig en leveren op met een meetrapport.`,
-    kort: ["Elektromonteur inhuren per klus of per project", "Landelijk op projectbasis", "Zelfstandige uitvoering volgens afspraak", "Meetrapport bij oplevering"],
-    body: `<h2>Wat u kunt inhuren</h2>
+    lead: `Zoekt u een vakbekwame partij voor een deel van uw project? ${naam} werkt als onderaannemer voor installatiebedrijven, projectorganisaties en leveranciers van laadpalen, zonnestroomsystemen en thuisbatterijen. Wij werken zelfstandig en leveren op met een meetrapport.`,
+    kort: ["Onderaanneming per klus of per project", "Landelijk op projectbasis", "Zelfstandige uitvoering volgens afspraak", "Meetrapport bij oplevering"],
+    body: `<h2>Wat u kunt uitbesteden</h2>
 <h3>Groepenkasten en verdeelinrichtingen</h3>
 <p>Vervangen en uitbreiden van groepenkasten en verdeelinrichtingen, in woningen en bedrijfspanden.</p>
 <h3>Laadpalen</h3>
@@ -312,12 +312,12 @@ ${cfg.erkendLeerbedrijf ? `
 <p>Ervaring met verdeelinrichtingen, laadpaalinstallaties, thuisbatterijen, verlichting en schakelmateriaal.</p>
 
 <h2>Type projecten</h2>
-<ul class="checks"><li>Uitrol van laadpalen en thuisbatterijen voor leveranciers.</li><li>Vervanging en uitbreiding van verdeelinrichtingen.</li><li>Installatiewerk bij nieuwbouw, renovatie en verbouwing.</li><li>Tijdelijke versterking van uw eigen montageploeg.</li></ul>
+<ul class="checks"><li>Uitrol van laadpalen en thuisbatterijen voor leveranciers.</li><li>Vervanging en uitbreiding van verdeelinrichtingen.</li><li>Installatiewerk bij nieuwbouw, renovatie en verbouwing.</li><li>Afgebakende deelopdrachten binnen uw project, met een eigen oplevering.</li></ul>
 
 <h2>Verloop van een inzet</h2>
 <ol class="steps v">
 <li><b>Intake</b><span>U deelt de opdracht, de locatie, tekeningen en de gewenste periode. Wij stemmen af wat er moet gebeuren en wie het materiaal levert.</span></li>
-<li><b>Planning</b><span>U ontvangt een voorstel met inzet, planning en tarief. Meerwerk voeren wij alleen uit na uw akkoord.</span></li>
+<li><b>Planning</b><span>U ontvangt een voorstel met werkzaamheden, planning en prijs. Meerwerk voeren wij alleen uit na uw akkoord.</span></li>
 <li><b>Uitvoering</b><span>Zelfstandige uitvoering volgens afspraak en volgens NEN 1010. U heeft persoonlijk contact over de voortgang.</span></li>
 <li><b>Oplevering</b><span>De installatie wordt doorgemeten en getest. U ontvangt het meetrapport en de afgesproken opleverdocumentatie.</span></li>
 </ol>
@@ -493,9 +493,9 @@ ${groepRelated}`;
     { path: "contact/", form: true, crumb: "Contact", body: contact,
       title: `Contact: offerte of terugbelverzoek | ${H}`,
       desc: `Vraag een vrijblijvende offerte aan of laat u terugbellen door ${H}. Particulier in Utrecht, Amersfoort en Amsterdam, zakelijk landelijk.` },
-    { path: "zakelijk/", form: true, zakelijk: true, dienst: "Zakelijke inhuur", type: "bedrijf", service: "Elektromonteur inhuren als onderaannemer", crumb: "Zakelijk", body: zakelijk,
-      title: `Elektromonteur inhuren en utiliteitsbouw | ${H}`,
-      desc: `Elektromonteur inhuren of elektra in de utiliteitsbouw? Onderaanneming voor installatiebedrijven en leveranciers, per klus of project, landelijk.` },
+    { path: "zakelijk/", form: true, zakelijk: true, dienst: "Onderaanneming", type: "bedrijf", service: "Onderaanneming elektrotechniek", crumb: "Zakelijk", body: zakelijk,
+      title: `Onderaannemer elektra en utiliteitsbouw | ${H}`,
+      desc: `Onderaannemer elektrotechniek nodig, ook in de utiliteitsbouw? Wij werken voor installatiebedrijven en leveranciers, per klus of project, landelijk.` },
   ].concat(!cfg.stageOpen ? [
     { path: "stage/", noindex: true, crumb: "Stage", body: kaal("Op dit moment geen stageplek", `Wij zoeken nu geen stagiair. ${naam} blijft wel een door SBB erkend leerbedrijf.`, "", "Naar de homepage"),
       title: `Stage | ${H}`, desc: "Op dit moment hebben wij geen stageplek." }

@@ -79,7 +79,7 @@ module.exports = function (c) {
       bellen: ["There is no RCD in the fuse box.", "The fuse box still has screw-in fuses.", "You can see scorch marks, discolouration or loose parts.", "The grid operator's seal is broken: report this to your grid operator."] },
 
     /* ---------- K2 ---------- */
-    { id: "1-fase-of-3-fase", slug: "single-phase-or-three-phase", cluster: "meterkast", datum: "2026-12-26",
+    { id: "1-fase-of-3-fase", slug: "single-phase-or-three-phase", cluster: "meterkast", datum: "2026-12-28",
       kort_titel: "Single-phase or three-phase?",
       h1: "Single-phase or three-phase: what do I have, and when should I upgrade?",
       title: "Single-phase or three-phase: what do I have?",
@@ -104,11 +104,11 @@ module.exports = function (c) {
 </tbody></table></div>
 <p>It is not about a single appliance, but about what is running at the same time. Load balancing and smart scheduling, such as charging overnight, often avoid the need for an upgrade.</p>`],
         ["upgrade", "How does an upgrade work?", `<p>An upgrade has two parts, carried out by two parties.</p>
-<p><strong>The grid operator upgrades the connection.</strong> You apply via mijnaansluiting.nl. The grid operator changes the main fuse and, if necessary, the meter and the cable. You pay a one-off fee, which varies by grid operator. Up to and including 3x25 A, most grid operators keep the fixed annual charge the same. In areas where the grid is at capacity, there may be a waiting list for a heavier connection. Your grid operator will tell you if this applies.</p>
-<p><strong>An installer adapts the fuse box.</strong> The main switch and RCDs are replaced with three-phase versions and the circuits are distributed across the three phases. Without this work, the heavier connection is of no use to you.</p>`],
-        ["order", "In what order should you arrange it?", `<p>Start by asking an installer what you actually need. If three-phase turns out to be necessary, you apply to the grid operator and the work on the fuse box is scheduled to match. That way you are not without power for longer than necessary, and you don't pay for an upgrade you didn't need.</p>`]
+<p><strong>The grid operator upgrades the connection.</strong> You apply via mijnaansluiting.nl. The grid operator changes the main fuse and, if necessary, the meter and the cable. You pay a one-off fee, which varies by grid operator. Up to and including 3x25 A, most grid operators keep the fixed annual charge the same. In areas where the grid is at capacity, there is a waiting list. Since 1 July 2026, this has been the case in a large part of the province of Utrecht, for households too. Your grid operator can tell you what is possible at your address. Read also <a href="/en/fuse-box/three-phase/">what is possible without an upgrade</a>.</p>
+<p><strong>An installer adapts the fuse box.</strong> The main switch and RCDs are replaced with three-phase versions and the circuits are distributed across the three phases. This must be ready before the grid operator's visit. Without the correct main switch, the grid operator will usually not carry out the upgrade.</p>`],
+        ["order", "In what order should you arrange it?", `<p>Start by asking an installer what you actually need. If three-phase turns out to be necessary, ask the grid operator whether it is possible at your address and submit your application. Once there is a date, the installer gets the fuse box ready beforehand. That way you don't pay for an upgrade you didn't need or can't get yet.</p>`]
       ],
-      bellen: ["You want to connect an EV charger, hob, heat pump or battery and aren't sure it will fit.", "Circuits trip when a lot is on at once.", "Your connection has been upgraded, but the fuse box hasn't been adapted yet.", "The grid operator's main fuse has blown: call 0800-9009."] },
+      bellen: ["You want to connect an EV charger, hob, heat pump or battery and aren't sure it will fit.", "Circuits trip when a lot is on at once.", "You are getting a heavier connection and the fuse box needs to be adapted for it.", "The grid operator's main fuse has blown: call 0800-9009."] },
 
     /* ---------- K3 ---------- */
     { id: "aardlekschakelaar-valt-uit", slug: "rcd-keeps-tripping", cluster: "storingen", datum: "2026-12-26",
@@ -141,7 +141,7 @@ module.exports = function (c) {
       bellen: ["The RCD trips again immediately with every circuit switched off.", "You can smell burning, or components in the fuse box feel hot: turn off the main switch and call an emergency electrician.", "It trips again after every rain shower.", "It does not respond to the test button.", "You cannot find the cause using the steps above."] },
 
     /* ---------- K4 ---------- */
-    { id: "inductie-koken-aparte-groep", slug: "induction-hob-separate-circuit", cluster: "verduurzamen", datum,
+    { id: "inductie-koken-aparte-groep", slug: "induction-hob-separate-circuit", cluster: "verduurzamen", datum: "2026-12-28",
       kort_titel: "Does an induction hob need its own circuit?",
       h1: "Induction cooking: do you need a separate circuit?",
       title: "Induction cooking: do you need a separate circuit?",
@@ -156,7 +156,7 @@ module.exports = function (c) {
         ["check", "How to tell whether you already have a cooker circuit", `<ul class="checks"><li><strong>In the meter cupboard:</strong> two switches side by side, joined by a bar and often labelled koken (cooking) or fornuis (cooker).</li><li><strong>In the kitchen:</strong> a larger five-pin socket behind the cooker or in the adjacent cupboard. This is a perilex socket, designed for a hob or cooker.</li></ul>
 <p>If you have both, the cooker circuit is already in place. If you currently cook on gas, most homes will not have one.</p>`],
         ["variants", "Three ways to connect a hob", `<p>The rating plate under or on the back of the hob, and the manual, show how it can be connected.</p>
-<ul class="checks"><li><strong>Single phase.</strong> Small hobs and plug-in models. Power is limited to about 3.7 kilowatts, so cooking on several zones at once is slower.</li><li><strong>Two phases.</strong> The most common connection in the Netherlands: two 16-amp circuits, together about 7.4 kilowatts. This also works in a home with a single-phase supply.</li><li><strong>Three phases.</strong> For wide hobs and range cookers, up to about 11 kilowatts. Only possible if your home has a three-phase supply.</li></ul>
+<ul class="checks"><li><strong>Single phase.</strong> Small hobs and plug-in models. Power is limited to about 3.7 kilowatts, so cooking on several zones at once is slower.</li><li><strong>Two phases.</strong> The most common connection in the Netherlands: two 16-amp circuits, together about 7.4 kilowatts. This also works in a home with a single-phase supply. If the main fuse is small, such as 25 amps, the power of the hob must be limited.</li><li><strong>Three phases.</strong> For wide hobs and range cookers, up to about 11 kilowatts. Only possible if your home has a three-phase supply.</li></ul>
 <p>Many hobs have built-in power management, distributing the available power across the zones. During installation the maximum power can be limited, so the hob also works on a lighter supply. You will then cook slightly more slowly when every zone is on full at the same time.</p>
 <p>Our article <a href="/en/knowledge-base/single-phase-or-three-phase/">single-phase or three-phase</a> explains how to tell which supply you have.</p>`],
         ["installer", "What does the installer do?", `<ul class="checks"><li>Adds a cooker circuit in the meter cupboard.</li><li>Runs a dedicated cable from the meter cupboard to the kitchen.</li><li>Fits a perilex socket and connects the hob according to the manufacturer's diagram.</li><li>Tests the connection.</li></ul>
